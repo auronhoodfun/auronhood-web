@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Portfolio</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="portfolio" class="chub">
+<main class="wrap">
+  <div id="mineView"><div id="mcRoot"></div></div>
+</main>
+<!-- Auron scripts (classic, dependency order; main.js last) -->
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<!-- Official Privy login modal (React via CDN) -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/stocks.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auron-web3.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/stock-trade.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/ui/portfolio.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/holdings.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/mycollection.js?v=20260714pf2"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+(function(){
+  function go(){try{if(window.AuronMyCollection)window.AuronMyCollection.render();}catch(e){}}
+  try{if(window.AURON&&AURON.ready&&AURON.ready.then){AURON.ready.then(go);}}catch(e){}
+  if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+  window.addEventListener('load',go);
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

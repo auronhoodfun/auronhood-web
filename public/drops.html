@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Drops</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="drops">
+<main class="wrap">
+  <section class="feat-hero">
+    <div class="feat-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+      <div><h2>Drops</h2><div class="sub">Upcoming token launches on Auron — set a reminder before they go live.</div></div>
+      <button class="btn btn-primary" onclick="createDrop()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Create Drop</button>
+    </div>
+  </section>
+  <section class="section">
+    <div class="market-bar">
+      <div class="seg soft" id="dfilters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="soon">Launching soon</button>
+        <button data-f="scheduled">Scheduled</button>
+      </div>
+    </div>
+    <div class="drop-list" id="drops"></div>
+    <div id="dropnote" class="placeholder-note" style="display:none;margin-top:16px">⚠ Drop creation is coming in a later session — you’ll schedule launches right here.</div>
+  </section>
+</main>
+<!-- Auron scripts (classic, dependency order; main.js last) -->
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<!-- Official Privy login modal (React via CDN) -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+AURON.ready.then(()=>{
+  $('#drops').innerHTML='<div class="empty">No drops scheduled yet — create one to build hype before launch.</div>';
+  $$('#dfilters button').forEach(b=>b.onclick=()=>{$$('#dfilters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+});
+function createDrop(){const n=$('#dropnote');if(n){n.style.display='block';n.scrollIntoView({behavior:'smooth',block:'center'});}}
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

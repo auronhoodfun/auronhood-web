@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Explore Collections</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+
+<style>
+.nb-slide{overflow:hidden}
+.nb-slide>.auron-banner-video{
+  position:absolute!important;
+  inset:0!important;
+  left:0!important;
+  right:0!important;
+  top:0!important;
+  bottom:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  z-index:0!important;
+  border-radius:inherit!important;
+  pointer-events:none!important
+}
+.nb-slide>.nb-shade,
+.nb-slide>.nbs-tag,
+.nb-slide>.nbs-btm{
+  position:absolute;
+  z-index:2
+}
+
+.nb-slide,.nb-card,.nft-hero [style*="background-image"],.t6{background-size:cover!important;background-position:var(--media-position,center)!important;background-repeat:no-repeat!important}
+@media(max-width:760px){.col-table{display:grid!important;gap:10px}.col-table .col-row,.col-table .col-head{display:none!important}.auron-mobile-nft-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--panel);text-decoration:none;color:var(--txt)}.auron-mobile-nft-card .im{width:62px;height:62px;border-radius:12px;background-size:cover;background-position:center;flex:none}.auron-mobile-nft-card .nm{font-weight:800}.auron-mobile-nft-card .sub{font-size:12px;color:var(--txt-2);margin-top:3px}.auron-mobile-nft-card .pill{margin-left:auto;font-size:12px;font-weight:800;white-space:nowrap}}
+.col-mobile-cards{display:none}@media(max-width:760px){.col-table{display:none!important}.col-mobile-cards{display:grid;gap:12px}}
+</style>
+<style id="auron-collections-mobile-hero-height">
+@media(max-width:760px){
+  body[data-page="collections"] .nb-slider{
+    height:300px!important;
+    border-radius:20px!important;
+  }
+
+  body[data-page="collections"] .nb-track{
+    height:100%!important;
+  }
+
+  body[data-page="collections"] .nb-slide{
+    height:300px!important;
+    min-height:300px!important;
+  }
+
+  body[data-page="collections"] .auron-banner-video{
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+}
+</style>
+
+
+
+<style id="auron-nfts-hero-final">
+.nb-slide>.auron-banner-video{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  display:block!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  z-index:0!important;
+  pointer-events:none!important
+}
+
+@media(max-width:760px){
+  body[data-page="collections"] .nb-slider,
+  body[data-page="collections"] .nb-slide{
+    height:300px!important;
+    min-height:300px!important;
+    aspect-ratio:auto!important;
+  }
+
+  body[data-page="collections"] .nb-slide{
+    position:relative!important;
+    overflow:hidden!important;
+    background-color:#0d0f15!important;
+  }
+
+  body[data-page="collections"] .nb-slide>.auron-banner-video{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:center center!important;
+    z-index:0!important;
+  }
+
+  body[data-page="collections"] .nb-slide::before{
+    display:none!important;
+  }
+
+  body[data-page="collections"] .nb-slide .nb-shade{
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    background:linear-gradient(
+      180deg,
+      rgba(0,0,0,.05) 0%,
+      rgba(0,0,0,.08) 38%,
+      rgba(0,0,0,.78) 100%
+    )!important;
+    z-index:1!important;
+  }
+
+  body[data-page="collections"] .nbs-tag{
+    position:absolute!important;
+    top:14px!important;
+    left:14px!important;
+    bottom:auto!important;
+    z-index:6!important;
+  }
+
+  body[data-page="collections"] .nbs-btm{
+    position:absolute!important;
+    left:14px!important;
+    right:14px!important;
+    bottom:14px!important;
+    top:auto!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:end!important;
+    gap:10px!important;
+    padding:0!important;
+    z-index:5!important;
+  }
+
+  body[data-page="collections"] .nbs-left{
+    min-width:0!important;
+    max-width:none!important;
+  }
+
+  body[data-page="collections"] .nbs-name{
+    max-width:100%!important;
+    margin:0!important;
+    font-size:22px!important;
+    line-height:1.08!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+
+  body[data-page="collections"] .nbs-by{
+    margin-top:5px!important;
+    font-size:12px!important;
+    color:rgba(255,255,255,.75)!important;
+  }
+
+  body[data-page="collections"] .nbs-strip{
+    display:inline-flex!important;
+    margin-top:10px!important;
+    border-radius:11px!important;
+    background:rgba(0,0,0,.48)!important;
+    overflow:hidden!important;
+  }
+
+  body[data-page="collections"] .nbs-col{
+    min-width:86px!important;
+    padding:7px 10px!important;
+  }
+
+  body[data-page="collections"] .nbs-col .l{
+    display:block!important;
+    font-size:9px!important;
+    line-height:1.1!important;
+    text-transform:uppercase!important;
+    color:rgba(255,255,255,.58)!important;
+  }
+
+  body[data-page="collections"] .nbs-col .v{
+    display:block!important;
+    margin-top:4px!important;
+    font-size:13px!important;
+    line-height:1.1!important;
+    font-weight:800!important;
+    color:#fff!important;
+  }
+
+  body[data-page="collections"] .nbs-right{
+    display:flex!important;
+    align-items:flex-end!important;
+    gap:8px!important;
+    flex:none!important;
+  }
+
+  body[data-page="collections"] .nbs-mint{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    height:40px!important;
+    padding:0 16px!important;
+    border-radius:999px!important;
+    font-size:12px!important;
+    white-space:nowrap!important;
+  }
+
+  body[data-page="collections"] .nbs-ava{
+    width:46px!important;
+    height:46px!important;
+    border-radius:13px!important;
+    flex:none!important;
+  }
+
+  body[data-page="collections"] .nb-nav{
+    top:14px!important;
+    bottom:auto!important;
+    transform:none!important;
+    z-index:8!important;
+  }
+}
+
+@media(max-width:480px){
+  body[data-page="collections"] .nbs-name{
+    font-size:19px!important;
+  }
+
+  body[data-page="collections"] .nbs-col{
+    min-width:72px!important;
+    padding:7px 8px!important;
+  }
+
+  body[data-page="collections"] .nbs-mint{
+    height:38px!important;
+    padding:0 13px!important;
+    font-size:11px!important;
+  }
+
+  body[data-page="collections"] .nbs-ava{
+    width:42px!important;
+    height:42px!important;
+  }
+}
+</style>
+
+
+<style id="auron-mobile-carousel-width-fix">
+@media(max-width:760px){
+  body[data-page="collections"] #nbTrack{
+    display:flex!important;
+    width:100%!important;
+    min-width:100%!important;
+    gap:0!important;
+  }
+
+  body[data-page="collections"] #nbTrack>.nb-slide{
+    flex:0 0 100%!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    background-size:cover!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+  }
+}
+</style>
+
+</head>
+<body data-page="collections">
+<main class="wrap">
+  <!-- Moved from Explore: NFT banners (2) + trending-6 -->
+  <section class="nft-hero">
+    <div class="nb-slider" id="nbSlider"><button class="nb-nav prev" aria-label="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><div class="nb-track" id="nbTrack"></div><button class="nb-nav next" aria-label="next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="nb-prog" id="nbProg"></div>
+  </section>
+  <section class="section trend6-sec">
+    <div class="trend6" id="trend6"></div>
+  </section>
+
+  <div class="shead"><h2>Explore Collections</h2><div class="sub">NFT collections on Auron · Robinhood</div></div>
+
+  <div class="col-cats" id="colCats">
+    <button class="on" data-c="All">All</button><button data-c="PFPs">PFPs</button><button data-c="Art">Art</button><button data-c="Gaming">Gaming</button><button data-c="Sports Collectibles">Sports</button><button data-c="Photography">Photography</button>
+    <div class="seg soft" id="colRange"><button data-r="1d" class="on">1D</button><button data-r="7d">7D</button><button data-r="all">All</button></div>
+  </div>
+
+  <div class="market-bar">
+    <div class="seg soft" id="colTabs">
+      <button class="on" data-t="trending">Trending</button>
+      <button data-t="new">Newly Created</button>
+      <button data-t="mint">Mint Now</button>
+      <button data-t="bonding">Bonding Token</button>
+    </div>
+    <div class="grow"></div>
+  </div>
+
+  <div class="col-table" id="colTable"></div><div class="col-mobile-cards" id="colMobileCards"></div>
+
+  <section class="section nft-mint-sec">
+    <div class="shead"><h2>Trending &amp; New Collections</h2><div class="sub">Trending ERC-721 collections and ERC-1155 bonding NFTs first, followed by newly created launches.</div></div>
+    <div class="nftmint2" id="nftMintGrid"></div>
+  </section>
+</main>
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/data/nft-sample.js?v=20260714fix2"></script>
+<script src="assets/js/data/collections-sample.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-supply-reveal-gallery-fix.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-reveal-after-mint-option.js?v=20260730mainnet2"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+/* Local-test mode: show every collection the user creates (on-chain + local
+   drafts). Normalization + ordering is handled in collections-sample.js. */
+/* Moved from Explore: NFT banners (2) + trending-6 */
+(function(){
+  var host2=document.getElementById('trend6');
+  var _chk='<svg class="vchk" width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#00C805"/><path d="M7 12.4l3.2 3.1 6.8-6.9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function itemMedia(c){var i=c&&c.items&&c.items[0]||{};return i.thumb||i.art||i.image||i.imageUri||'';}
+  function isArt(c){return !!(c&&(c.mode==='B'||String(c.standard||'').toUpperCase()==='ERC721'||c.collection_type==='art'));}
+  window.AuronCollectionBanner=function(c){if(!c)return 'assets/img/og-image.svg';return c.bannerImage||c.banner||c.coverImage||(isArt(c)?(c.art||itemMedia(c)||c.logoImage||c.logo):(c.mysteryImage||c.mystery||itemMedia(c)||c.art||c.thumb||c.logoImage||c.logo))||'assets/img/og-image.svg';};
+  window.AuronCollectionTile=function(c){if(!c)return 'assets/img/og-image.svg';var u=c.logoImage||c.logo||c.profileImage||c.avatarImage||c.thumb||c.art||itemMedia(c)||window.AuronCollectionBanner(c);return window.AuronThumb?AuronThumb(u,320):u;};
+  window.AuronCollectionBannerPosition=function(c){return String(c&&c.bannerPos||'center').replace(/[^0-9.% a-z-]/gi,'')||'center';};
+  window.AuronCollectionLogoPosition=function(c){return String(c&&c.logoPos||'center').replace(/[^0-9.% a-z-]/gi,'')||'center';};
+  window.AuronCollectionIsTrending=function(c){return ((+c.vol1d||0)>0)||((+c.sales1d||0)>0)||Math.abs(+c.chg1d||0)>0;};
+  window.AuronRankCollections=function(source){var all=(source||[]).filter(Boolean),seen={};var trending=all.filter(window.AuronCollectionIsTrending).sort(function(a,b){var av=(+a.vol1d||0)*1000+(+a.sales1d||0)*10+Math.abs(+a.chg1d||0),bv=(+b.vol1d||0)*1000+(+b.sales1d||0)*10+Math.abs(+b.chg1d||0);return bv-av||((+b.createdAt||+b.ts||0)-(+a.createdAt||+a.ts||0));});var recent=all.slice().sort(function(a,b){return (+b.createdAt||+b.ts||0)-(+a.createdAt||+a.ts||0);});return trending.concat(recent).filter(function(c){var id=String(c.contract||c.slug||c.name||'').toLowerCase();if(seen[id])return false;seen[id]=1;return true;});};
+  function renderTrend(){
+    if(!host2)return;
+    var list=window.AuronRankCollections(window.AURON_COLLECTIONS||[]).slice(0,6);
+    host2.innerHTML=list.length?list.map(function(c){var up=(+c.chg1d||0)>=0;
+      var im=window.AuronCollectionTile(c);var kind=isArt(c)?'ERC-721 Collection':'ERC-1155 NFT';return '<a class="t6" href="/collection?c='+c.slug+'" style="background-image:url(\''+im+'\')!important;--media-position:'+AuronCollectionLogoPosition(c)+'">'+
+        '<div class="t6-info"><div class="t6-left"><div class="t6-nm">'+c.name+(c.official?_chk:'')+'</div>'+
+        '<div class="t6-val">'+kind+' · '+(c.vol1dTxt||'—')+'</div></div>'+
+        '<div class="t6-chg '+(up?'pos':'neg')+'">'+(up?'+':'')+c.chg1d+'%</div>'+
+        '</div></a>';}).join(''):'<div class="feat-empty">No NFT collections yet.</div>';
+  }
+  renderTrend();
+  window.addEventListener('auron:collections-updated',renderTrend);
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var chk='<svg class="vchk" width="14" height="14" viewBox="0 0 24 24" style="vertical-align:-2px"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="M7 12.4l3.2 3.1 6.8-6.9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var cat='All',tab='trending';
+  function data(){return (window.AURON_COLLECTIONS||[]).slice();}
+  function validAddr(a){return /^0x[0-9a-fA-F]{40}$/.test(String(a||''));}
+  function bondingTokenAddress(c){
+    if(!c||c.mode!=='A')return '';
+    var graduated=c.graduated===true||c.graduationStatus==='graduated'||c.graduation_status==='graduated';
+    if(!graduated)return '';
+    var candidates=[c.graduatedToken,c.tokenAddress];
+    for(var i=0;i<candidates.length;i++){
+      if(validAddr(candidates[i]))return String(candidates[i]).toLowerCase();
+    }
+    return '';
+  }
+  function isGraduatedBonding(c){
+    return !!bondingTokenAddress(c);
+  }
+  function feeNum(v){if(v==null||v==='')return null;if(typeof v==='string')v=v.replace('%','').trim();var n=parseFloat(v);return isFinite(n)?n:null;}
+  function feeBpsFromCollection(c){
+    var t=(c&&c.token&&typeof c.token==='object')?c.token:{};
+    var bpsKeys=['creatorFeeBps','routerFeeBps','feeBps','tradingFeeBps','royaltyBps'];
+    for(var si=0;si<2;si++){var src=si?(c||{}):t;for(var bi=0;bi<bpsKeys.length;bi++){var b=feeNum(src[bpsKeys[bi]]);if(b!=null)return Math.max(0,Math.round(b));}}
+    var pctKeys=['fee','creatorFee','creatorFeePercent','creatorFeePct','baseFee','tradingFee','royalty','roy'];
+    for(var sj=0;sj<2;sj++){var src2=sj?(c||{}):t;for(var pi=0;pi<pctKeys.length;pi++){var p=feeNum(src2[pctKeys[pi]]);if(p!=null)return Math.max(0,Math.round(p*100));}}
+    return null;
+  }
+  function fallbackBondingToken(c){
+    var t=(c&&c.token&&typeof c.token==='object')?c.token:{};
+    var addr=bondingTokenAddress(c);
+    if(!addr)return null;
+    var sym=String(t.symbol||c.symbol||String(c.slug||c.name||'BOND').replace(/[^a-z0-9]/gi,'').slice(0,8)||'BOND').toUpperCase();
+    var fee=feeBpsFromCollection(c);
+    return {id:addr,address:addr,name:t.name||c.tokenName||((c.name||'Bonding')+' Token'),symbol:sym,image:t.image||c.logo||c.art||c.thumb||c.banner||null,
+      price:+t.price||0,liq:+c.liq||0,mc:+(t.mcap||0),h1:0,h6:0,h24:+c.chg1d||0,createdMs:+c.graduatedAt||+c.createdAt||+c.ts||Date.now(),ageMs:+c.createdAt||+c.ts||Date.now(),
+      routerFeeBps:fee,creatorFeeBps:fee,bonding:true,graduated:true,cardStatus:'Bonded',collectionSlug:c.slug||'',collectionName:c.name||'',auron:true,onchain:!!(c.contract||c.graduatedToken)};
+  }
+  function bondingTokenForCollection(c){
+    if(!isGraduatedBonding(c))return null;
+    var out=null,arr=(window.AURON&&AURON.bondingTokens)?AURON.bondingTokens():[];
+    var slug=String(c.slug||''),contract=String(c.contract||'').toLowerCase(),g=String(c.graduatedToken||'').toLowerCase();
+    for(var i=0;i<arr.length;i++){
+      var t=arr[i]||{};
+      if((slug&&t.collectionSlug===slug)||(contract&&String(t.contract||'').toLowerCase()===contract)||(g&&String(t.address||'').toLowerCase()===g)){out=t;break;}
+    }
+    if(!out)out=fallbackBondingToken(c);
+    if(!out)return null;
+    var actualAddress=bondingTokenAddress(c);
+    if(actualAddress){out.address=actualAddress;out.id=actualAddress;}
+    if(!validAddr(out.address||out.id))return null;
+    out.bonding=true;out.graduated=true;out.cardStatus='Bonded';out.origin='nft-bonding';out.collection={name:c.name,slug:c.slug,creatorFeeBps:feeBpsFromCollection(c),token:c.token};
+    out.collectionSlug=c.slug||out.collectionSlug||'';out.collectionName=c.name||out.collectionName||'';
+    out.image=out.image||c.logo||c.thumb||c.art||c.banner||null;
+    var fee=feeBpsFromCollection(c);if(fee!=null&&out.routerFeeBps==null){out.routerFeeBps=fee;out.creatorFeeBps=fee;}
+    return out;
+  }
+  function bondingCard(t){
+    if(window.tokenCard)return window.tokenCard(t);
+    var addr=String(t.address||t.id||''),short=addr.slice(0,7)+'\u2026'+addr.slice(-5),fee=feeBpsFromCollection(t.collection||{});
+    var image=t.image?'<span class="tc-av" style="background-image:url(\''+t.image+'\')"></span>':'<span class="tc-av glass">'+String(t.symbol||'?').slice(0,3)+'</span>';
+    return '<div class="tok-card tok-card-rich auron" onclick="location.href=\'/token?t='+encodeURIComponent(addr)+'\'">'
+      +'<div class="tcr-head">'+image+'<div class="tcr-id"><div class="tcr-nm"><span class="tcr-name">'+(t.name||'Bonding Token')+'</span><span class="tcr-sym">$'+(t.symbol||'')+'</span></div><div class="tcr-badges"><span class="tc-badge tc-trading">Bonded</span><span class="tc-badge tc-ver">NFT Bonding</span></div></div></div>'
+      +'<div class="tcr-addr"><span class="tcr-addr-t">'+short+'</span></div>'
+      +'<div class="tcr-metrics"><div class="tcr-m"><label>COLLECTION</label><b>'+(t.collectionName||'NFT Bonding')+'</b></div><div class="tcr-m"><label>STATUS</label><b>Graduated</b></div><div class="tcr-m"><label>CREATOR FEE</label><b>'+(fee==null?'\u2014':(fee/100)+'%')+'</b></div></div>'
+      +'</div>';
+  }
+  function bondingCollectionCard(c){
+    var minted=+c.minted||0,supply=+c.supply||0,ready=!!(c.graduationReady||(supply>0&&minted>=supply));
+    var fee=feeBpsFromCollection(c),address=String(c.contract||''),short=validAddr(address)?address.slice(0,7)+'\u2026'+address.slice(-5):'Collection setup';
+    var image=c.logo||c.thumb||c.art||c.banner||'';
+    var media=image?'<span class="tc-av" style="background-image:url(\''+image+'\')"></span>':'<span class="tc-av glass">NFT</span>';
+    return '<div class="tok-card tok-card-rich auron" onclick="location.href=\'/collection?c='+encodeURIComponent(c.slug||c.contract||'')+'\'">'
+      +'<div class="tcr-head">'+media+'<div class="tcr-id"><div class="tcr-nm"><span class="tcr-name">'+(c.name||'Bonding NFT')+'</span><span class="tcr-sym">ERC-1155</span></div><div class="tcr-badges"><span class="tc-badge tc-trading">'+(ready?'Ready to Graduate':'Bonding Live')+'</span><span class="tc-badge tc-ver">NFT Bonding</span></div></div></div>'
+      +'<div class="tcr-addr"><span class="tcr-addr-t">'+short+'</span></div>'
+      +'<div class="tcr-metrics"><div class="tcr-m"><label>MINTED</label><b>'+minted.toLocaleString()+' / '+supply.toLocaleString()+'</b></div><div class="tcr-m"><label>MINT PRICE</label><b>'+(c.floor||((+c.floorNum||0)+' ETH'))+'</b></div><div class="tcr-m"><label>CREATOR FEE</label><b>'+(fee==null?'\u2014':(fee/100)+'%')+'</b></div></div>'
+      +'<div class="tcr-foot"><div class="tcr-m"><label>STATUS</label><b>'+(ready?'Graduation ready':'Bonding curve active')+'</b></div><div class="tcr-m"><label>NETWORK</label><b>Robinhood Chain</b></div><span class="tc-buy tcr-buy">View Collection</span></div></div>';
+  }
+  function spark(vals,up){var w=88,h=28,mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals),r=(mx-mn)||1;var pts=vals.map(function(v,i){return (i/(vals.length-1)*w).toFixed(1)+','+(h-((v-mn)/r)*h).toFixed(1);}).join(' ');return '<svg class="col-spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+(up?'var(--green)':'var(--red)')+'" stroke-width="1.6"/></svg>';}
+  var _shown=15;
+  function render(keepPage){
+    if(!keepPage)_shown=15;
+    var table=$('colTable');
+    if(table)table.classList.toggle('bonding-tokens',tab==='bonding');
+    var list=data().filter(function(c){return cat==='All'||c.cat===cat;});
+    if(tab==='bonding'){
+      var bonding=list.filter(function(c){return c&&c.mode==='A';}).sort(function(a,b){return (+b.graduatedAt||+b.createdAt||+b.ts||0)-(+a.graduatedAt||+a.createdAt||+a.ts||0);});
+      var entries=bonding.map(function(c){
+        return {collection:c,token:isGraduatedBonding(c)?bondingTokenForCollection(c):null};
+      }).filter(function(x){
+        return !!x.token;
+      });
+
+      window._colFull=entries.length;
+
+      if(!entries.length){
+        table.innerHTML='<div class="feat-empty">No graduated NFT bonding tokens yet.</div>';
+        return;
+      }
+
+      var shown=entries.slice(0,_shown);
+
+      table.innerHTML='<div class="bonding-token-intro"><b>NFT Bonding Tokens</b><span>'+entries.length+' graduated token'+(entries.length===1?'':'s')+'</span></div><div class="tok-cards bonding-token-cards">'+shown.map(function(x){return bondingCard(x.token);}).join('')+'</div>';
+      return;
+    }
+    if(tab==='mint'){
+      list=list.filter(function(c){
+        var supply=+c.supply||0,minted=+c.minted||0;
+        return supply>0&&minted<supply&&!c.paused;
+      });
+    }
+    window._colFull=list.length;
+    if(tab==='trending')list.sort(function(a,b){
+      var av=Number(a.vol1d)||0,bv=Number(b.vol1d)||0;
+      if(bv!==av)return bv-av;
+      return (+b.createdAt||+b.ts||0)-(+a.createdAt||+a.ts||0);
+    });
+    else if(tab==='new')list.sort(function(a,b){return (+b.createdAt||+b.ts||0)-(+a.createdAt||+a.ts||0);});
+    else if(tab==='mint')list.sort(function(a,b){
+      var ap=(+a.supply||0)?((+a.minted||0)/(+a.supply||1)):0;
+      var bp=(+b.supply||0)?((+b.minted||0)/(+b.supply||1)):0;
+      return bp-ap;
+    });
+    var rows=list.slice(0,_shown).map(function(c,i){var up=c.chg1d>=0;var c7=(typeof c.chg7d==='number')?c.chg7d:Math.round((c.chg1d||0)*1.7);var u7=c7>=0;
+      return '<a class="col-row" href="/collection?c='+c.slug+'">'+
+        '<span class="col-rank">'+(i+1)+'</span>'+
+        '<span class="col-nm"><span class="col-av" style="background-image:url(\''+(window.AuronCollectionTile?AuronCollectionTile(c):(c.thumb||c.logo||c.art))+'\')"></span><b>'+c.name+'</b>'+(c.official?chk:'')+'</span>'+
+        '<span class="col-c">'+c.floor+'</span>'+
+        '<span class="col-c '+(up?'up':'dn')+'">'+(up?'+':'')+c.chg1d+'%</span>'+
+        '<span class="col-c '+(u7?'up':'dn')+'">'+(u7?'+':'')+c7+'%</span>'+
+        '<span class="col-c">'+c.topOffer+'</span>'+
+        '<span class="col-c">'+c.vol1dTxt+'</span>'+
+        '<span class="col-c hide-sm">'+c.sales1d+'</span>'+
+        '<span class="col-c hide-sm">'+c.owners.toLocaleString()+'</span>'+
+        '<span class="col-c hide-sm">'+(c.mode==='B'?Math.max((c.items||[]).length,+c.minted||0):(+c.supply||0)).toLocaleString()+'</span>'+ 
+      '</a>';}).join('');
+    var head='<div class="col-row col-head"><span class="col-rank">#</span><span class="col-nm">Collection</span><span class="col-c">Floor</span><span class="col-c">1D %</span><span class="col-c">7D %</span><span class="col-c">Top offer</span><span class="col-c">1D vol</span><span class="col-c hide-sm">Sales</span><span class="col-c hide-sm">Owners</span><span class="col-c hide-sm">Supply</span></div>';
+    if(!list.length){
+      var empty=tab==='mint'?'No collections are minting right now.':'No on-chain collections yet. Deploy a collection on Robinhood Chain to see it here.';
+      table.innerHTML='<div class="feat-empty">'+empty+'</div>';
+      return;
+    }
+    var _dispN=Math.min(_shown,list.length);
+    var _pad='';for(var _q=_dispN;_q<15;_q++){_pad+='<div class="col-row col-ph"><span class="col-rank">'+(_q+1)+'</span><span class="col-nm"><span class="col-av ph"></span><b class="dim">\u2014</b></span><span class="col-c dim">\u2014</span><span class="col-c dim">\u2014</span><span class="col-c dim">\u2014</span><span class="col-c dim">\u2014</span><span class="col-c dim">\u2014</span><span class="col-c hide-sm dim">\u2014</span><span class="col-c hide-sm dim">\u2014</span><span class="col-c hide-sm dim">\u2014</span></div>';}
+    table.innerHTML=head+rows+_pad;
+  }
+  $('colCats').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('colCats').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cat=b.dataset.c;render();});
+  $('colTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('colTabs').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');tab=b.dataset.t;render();});
+  $('colRange').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('colRange').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');render();});
+  render();
+  window.addEventListener('auron:route',function(){render();});
+  window.addEventListener('auron:collections-updated',function(){render();});
+  window.addEventListener('scroll',function(){var f=window._colFull||0;if(_shown>=f)return;if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-500){_shown+=15;render(true);}});
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('nbTrack'),prog=document.getElementById('nbProg'),mint=document.getElementById('nftMintGrid'),timer=null,idx=0,slides=[];
+  var _chk='<svg class="vchk" width="16" height="16" viewBox="0 0 24 24" style="margin-left:2px"><circle cx="12" cy="12" r="11" fill="#00C805"/><path d="M7 12.4l3.2 3.1 6.8-6.9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function go(k){var nn=slides.length;if(!nn)return;idx=(k+nn)%nn;track.style.transform='translateX(-'+(idx*100)+'%)';var bars=prog.querySelectorAll('i');for(var b=0;b<bars.length;b++)bars[b].classList.remove('on');void prog.offsetWidth;if(bars[idx])bars[idx].classList.add('on');}
+  function reset(){clearInterval(timer);if(slides.length>1)timer=setInterval(function(){go(idx+1);},5000);}
+  function renderDiscovery(){
+    var C=window.AURON_COLLECTIONS||[];
+    var _rankedAll=(window.AuronRankCollections?AuronRankCollections(C):C.slice());
+    /* video banners lead the carousel (requested 2026-07-16) */
+    var _vidBan=function(c){var u=String((window.AuronCollectionBanner?AuronCollectionBanner(c):(c.banner||c.art))||'');return /\.(mp4|webm|mov)(\?|#|$)/i.test(u)||/\/nft\/videos\//i.test(u);};
+    slides=_rankedAll.filter(_vidBan).concat(_rankedAll.filter(function(c){return !_vidBan(c);})).slice(0,5);idx=0;clearInterval(timer);
+    if(track){
+      if(!slides.length){track.innerHTML='<div class="nb-slide nbs-empty">No NFT collections yet.</div>';if(prog)prog.innerHTML='';}
+      else{
+    track.innerHTML=slides.map(function(c){var sold=((+c.minted||0)>=(+c.supply||0)&&(+c.supply||0)>0);
+      var art=(c.mode==='B'||String(c.standard||'').toUpperCase()==='ERC721');
+      var artItems=Math.max((c.items||[]).length,+c.minted||0);
+      var col1=art?{l:'Collection',v:artItems.toLocaleString()+' '+(artItems===1?'item':'items')}:(sold?{l:'Listed',v:(+c.supply||0).toLocaleString()}:{l:'Minted',v:(+c.minted||0).toLocaleString()+' / '+(+c.supply||0).toLocaleString()});
+      var free=(+c.floorNum===0);
+      var col2=art?{l:'Floor Price',v:c.floor||'—'}:(free?{l:'Status',v:'Free Mint'}:(sold?{l:'Floor Price',v:c.floor}:{l:'Mint Price',v:c.floor}));
+      var strip='<div class="nbs-strip"><div class="nbs-col"><span class="l">'+col1.l+'</span><span class="v">'+col1.v+'</span></div><div class="nbs-col"><span class="l">'+col2.l+'</span><span class="v">'+col2.v+'</span></div></div>';
+      var _vid2=function(u){u=String(u||'');return /\.(mp4|webm|mov)(\?|#|$)/i.test(u)||/\/nft\/videos\//i.test(u);};
+      var _bimg=window.AuronCollectionBanner?AuronCollectionBanner(c):(c.banner||c.art);
+      var _isBannerVideo=_vid2(_bimg);
+      /* mobile skips banner videos (multi-MB) and shows the collection art instead */
+      var _mob=window.matchMedia&&window.matchMedia('(max-width:760px)').matches;
+      var _useVideo=_isBannerVideo&&!_mob;
+      var _still=_isBannerVideo?([c.art,c.thumb,c.logoImage,c.logo,c.mysteryImage,c.mystery].filter(function(u){return u&&!_vid2(u);})[0]||''):_bimg;
+      var _bg=_still?('url('+_still+')'):'linear-gradient(135deg,#2a2f3a,#12141a)';
+      var _videoHtml=_useVideo?'<video class="auron-banner-video" src="'+_bimg+'" muted autoplay loop playsinline preload="metadata"></video>':'';
+      return '<a class="nb-slide" href="/collection?c='+c.slug+'" style="background-image:'+_bg+';--media-position:'+(window.AuronCollectionBannerPosition?AuronCollectionBannerPosition(c):'center')+'">'+_videoHtml+'<div class="nb-shade"></div>'+
+        '<span class="nbs-tag">'+(window.AuronCollectionIsTrending&&AuronCollectionIsTrending(c)?'Trending':(art?'New collection':(sold?'Sold out':'Live mint')))+'</span>'+
+        '<div class="nbs-btm"><div class="nbs-left">'+
+        '<div class="nbs-name">'+c.name+(c.official?_chk:'')+'</div>'+
+        '<div class="nbs-by">By '+c.by+'</div>'+strip+
+        '</div>'+
+        '<div class="nbs-right"><span class="nbs-mint">'+(art?'Explore Collection':(sold?'Open NFT':'Mint Now'))+'</span>'+
+        '<div class="nbs-ava" style="background-image:url('+(window.AuronCollectionTile?AuronCollectionTile(c):(c.thumb||c.logo||c.art||c.banner))+')"></div></div>'+
+        '</div></a>';}).join('');
+    prog.innerHTML=slides.map(function(_,j){return '<i data-j="'+j+'"></i>';}).join('');
+        go(0);reset();
+      }
+    }
+    if(mint){
+    var ranked=(window.AuronRankCollections?AuronRankCollections(C):C.slice()).slice(0,10);
+    mint.innerHTML=ranked.length?ranked.map(function(c){
+      var standard=c.mode==='A'?'ERC-1155':'ERC-721';
+      var type=c.mode==='A'?'Bonding NFT':'Art collection';
+      var minted=(+c.minted||0),supply=(+c.supply||0),artCount=Math.max((c.items||[]).length,minted);
+      var price=c.floor||((+c.floorNum||0).toFixed(4)+' ETH');
+      return '<a class="nfc" href="/collection?c='+encodeURIComponent(c.slug||c.contract)+'">'+
+        '<div class="nfc-img" style="background-image:url('+(window.AuronCollectionTile?AuronCollectionTile(c):(c.thumb||c.logo||c.art||c.banner||''))+')"></div>'+
+        '<div class="nfc-body"><div class="nfc-by">'+type+' · '+standard+'</div>'+
+        '<div class="nfc-ttl">'+(c.name||'Untitled Collection')+'</div>'+
+        '<div class="nfc-foot"><span class="nfc-cell"><span class="lbl">'+(c.mode==='B'?'Items':'Minted')+'</span><span class="val">'+(c.mode==='B'?artCount.toLocaleString():(minted.toLocaleString()+' / '+supply.toLocaleString()))+'</span></span>'+ 
+        '<span class="nfc-cell r"><span class="lbl">Mint price</span><span class="val">'+price+'</span></span></div></div></a>';
+    }).join(''):'<div class="feat-empty">No on-chain collections yet.</div>';
+    }
+  }
+  if(prog)prog.addEventListener('click',function(e){var t=e.target.closest('i');if(!t)return;go(+t.getAttribute('data-j'));reset();});
+  var _sl=document.getElementById('nbSlider');if(_sl){var _pv=_sl.querySelector('.nb-nav.prev'),_nx=_sl.querySelector('.nb-nav.next');if(_pv)_pv.onclick=function(e){e.preventDefault();e.stopPropagation();go(idx-1);reset();};if(_nx)_nx.onclick=function(e){e.preventDefault();e.stopPropagation();go(idx+1);reset();};
+    /* mobile swipe: drag the banner sideways to change slides */
+    var _tx=0,_ty=0,_tt=0,_sw=false;
+    _sl.addEventListener('touchstart',function(e){var t=e.changedTouches[0];_tx=t.clientX;_ty=t.clientY;_tt=Date.now();_sw=false;},{passive:true});
+    _sl.addEventListener('touchmove',function(e){var t=e.changedTouches[0];if(Math.abs(t.clientX-_tx)>Math.abs(t.clientY-_ty)+6)_sw=true;},{passive:true});
+    _sl.addEventListener('touchend',function(e){if(slides.length<2)return;var t=e.changedTouches[0];var dx=t.clientX-_tx,dy=t.clientY-_ty,dt=Date.now()-_tt;if(_sw&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)&&dt<800){go(idx+(dx<0?1:-1));reset();}},{passive:true});
+  }
+  function refreshDiscovery(){
+    /* setTimeout, not rAF: rAF is throttled/paused in background tabs, so the banner
+       could stay on the empty state until the user interacted with the page */
+    setTimeout(function(){
+      renderDiscovery();
+      go(0);
+    },0);
+  }
+
+  renderDiscovery();
+
+  window.addEventListener('auron:collections-updated',refreshDiscovery);
+  window.addEventListener('auron:route',refreshDiscovery);
+  window.addEventListener('pageshow',refreshDiscovery);
+
+  try{
+    if(window.AURON&&AURON.ready&&typeof AURON.ready.then==='function'){
+      AURON.ready.then(refreshDiscovery);
+    }
+  }catch(e){}
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+
+<script>
+(function(){
+  function cardify(){var host=document.getElementById('colMobileCards');if(!host)return;var raw=window.AURON_COLLECTIONS||[];var C=(window.AuronRankCollections?AuronRankCollections(raw):raw.slice()).slice(0,40);host.innerHTML=C.map(function(c){var img=window.AuronCollectionTile?AuronCollectionTile(c):(c.thumb||c.banner||c.art||c.logo||'assets/img/og-image.svg');var count=c.mode==='B'?Math.max((c.items||[]).length,+c.minted||0)+' items':((+c.minted||0)+' / '+(+c.supply||+c.maxSupply||0)+' minted');var floor=c.floor||((+c.price||0)>0?(+c.price+' ETH'):'Free');return '<a class="auron-mobile-nft-card" href="/collection?c='+encodeURIComponent(c.slug||'')+'"><span class="im" style="background-image:url(\''+img+'\')"></span><span><div class="nm">'+(c.name||'Collection')+'</div><div class="sub">'+floor+' · '+count+' · '+(c.mode==='A'?'ERC-1155 NFT':'ERC-721 Collection')+'</div></span><span class="pill">'+(c.owners||0)+' owners</span></a>';}).join('');}
+  cardify();window.addEventListener('auron:collections-updated',cardify);window.addEventListener('resize',cardify);
+})();
+</script>
+</body>
+</html>

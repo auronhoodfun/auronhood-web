@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Bonding Collection</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+<style>.cn-fixedbox{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:rgba(255,255,255,.04);font-weight:800}.cn-locked-vault{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cn-locked-vault div{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.04)}.cn-locked-vault span{display:block;color:var(--txt-2);font-size:11px;text-transform:uppercase}.cn-locked-vault b{font-size:18px}.up-loading{backdrop-filter:blur(18px);background:var(--glass,rgba(255,255,255,.16))!important;border:1px solid var(--line,rgba(255,255,255,.35))!important;color:var(--txt)!important}.up-spin{display:none!important}@media(max-width:760px){.cn-locked-vault{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body data-page="create-nft">
+<main class="wrap">
+  <a class="cn-back" href="/create-nft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to type</a>
+  <div class="cn-head"><h1>Bonding Collection</h1><div class="sub">Mode A · ERC-1155 — mint on a curve, then graduate into a live token when the sale ends.</div></div>
+  <div class="cn-steps cn-steps-v2">
+    <div class="cn-stp on" id="stp1"><span class="num">1</span><span class="tx">Mint Economics</span></div>
+    <div class="cn-sbar"></div>
+    <div class="cn-stp" id="stp2"><span class="num">2</span><span class="tx">Token Economics</span></div>
+    <div class="cn-sbar"></div>
+    <div class="cn-stp" id="stp3"><span class="num">3</span><span class="tx">Review</span></div>
+  </div>
+  <div class="cn-grid">
+    <div class="cn-form">
+
+      <div class="cn-panel on" id="pan1">
+        <div class="cn-card">
+          <h4>Artwork &amp; details</h4><div class="ch">Upload every item that will be minted — 10 to 1,000 files. The side preview shows your first image. Metadata reveal follows the option below. Formats: PNG · JPG · GIF · WEBP · SVG · MP4 (max 15MB each).</div>
+          <label class="up-drop" id="drop">
+            <input type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,.svg,video/mp4" hidden id="file" multiple>
+            <div class="up-empty" id="upEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <div class="up-t">Drag &amp; drop or click to upload</div>
+              <div class="up-s">PNG · JPG · GIF · WEBP · SVG · MP4 — max 15MB each · 10–1,000 items</div>
+            </div>
+            <div class="up-loading" id="upLoading" style="display:none">
+              <div class="up-spin" aria-hidden="true"></div>
+              <div class="up-ld-tx"><div class="up-count" id="upCount">Pictures loaded 0/0</div><div class="up-bar"><span id="upBar"></span></div></div>
+            </div>
+            <div class="up-prev" id="upPrev" style="display:none">
+              <div class="up-thumb" id="upThumb"></div>
+              <div class="up-meta"><div class="up-name" id="upName"></div><div class="up-size" id="upSize"></div></div>
+              <button type="button" class="up-rm" id="upRemove" aria-label="Remove">&times;</button>
+            </div>
+          </label>
+          <div class="up-note" id="upNote" style="display:none"></div>
+          <div class="field" style="margin-top:16px"><label>Name</label><input id="f-name" placeholder="Collection name" autocomplete="off" value=""></div>
+          <div class="field"><label>Collection symbol</label><input id="f-symbol" placeholder="COLLECT" autocomplete="off" maxlength="12"></div>
+          <div class="field"><label>Category</label><div class="nft-category-selector" data-nft-category data-target="f-category" role="radiogroup" aria-label="Collection category"><button type="button" data-value="PFPs" aria-checked="true" class="on">PFPs</button><button type="button" data-value="Art" aria-checked="false">Art</button><button type="button" data-value="Gaming" aria-checked="false">Gaming</button><button type="button" data-value="Sports" aria-checked="false">Sports</button><button type="button" data-value="Photography" aria-checked="false">Photography</button></div><input id="f-category" type="hidden" value="PFPs"></div>
+          <div class="field"><label>Supply cap (10–1,000)</label><input id="f-cap" type="number" value="1000" max="1000" min="10"></div>
+          <div class="field"><label>Max mint per wallet <span class="cn-opt">0 = unlimited</span></label><input id="f-maxwallet" type="number" value="0" min="0"></div>
+          <div class="field"><label>Description</label><textarea id="f-desc" rows="2" placeholder="Describe your collection"></textarea></div>
+          <div class="field"><label>External link <span class="cn-opt">optional</span></label><input id="f-ext" placeholder="https://yoursite.xyz"></div>
+        </div>
+
+        <div class="cn-card">
+          <h4>Unrevealed / Mystery cover</h4><div class="ch">Shown while the mint is live. After the mint ends it's replaced by the revealed artwork. Leave empty to use your first uploaded image as the cover. Image · GIF · Video (max 15MB).</div>
+          <label class="up-drop" id="mysDrop">
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4" hidden id="mysFile">
+            <div class="up-empty" id="mysEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <div class="up-t">Upload mystery cover <span class="cn-opt">optional</span></div>
+              <div class="up-s">Image · GIF · MP4 — max 15MB</div>
+            </div>
+            <div class="up-prev" id="mysPrev" style="display:none">
+              <div class="up-thumb" id="mysThumb"></div>
+              <div class="up-meta"><div class="up-name" id="mysName"></div><div class="up-size" id="mysSize"></div></div>
+              <button type="button" class="up-rm" id="mysRemove" aria-label="Remove">&times;</button>
+            </div>
+          </label>
+          <div class="field" style="margin-top:14px"><label>Reveal artwork</label><select id="f-reveal" class="cn-sel"><option value="mint" selected>Right after mint</option><option value="end">Right after mint ends</option><option value="1h">1 hour after mint ends</option><option value="24h">24 hours after mint ends</option><option value="now">Immediately (no mystery)</option></select></div>
+          <div class="cn-help" style="margin-top:8px">Before reveal, buyers see this cover (or your first image if empty). After the mint ends, the real artwork reveals automatically.</div>
+        </div>
+
+        <div class="cn-card">
+          <h4>Bonding curve</h4><div class="ch">How the mint price scales as items sell. The starting price comes from Mint Economics below.</div>
+          <div class="seg soft" id="curveSeg"><button class="on" data-c="Fixed">Fixed</button><button data-c="Linear">Linear</button></div>
+          <div class="cn-cparams" id="cparams"></div>
+          <div class="cn-curve-state" id="curveState" role="status" aria-live="polite"></div>
+          <div class="cn-chart"><svg id="curveChart" viewBox="0 0 340 120" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <div class="cn-cpts">
+            <div><span>First mint</span><b id="cFirst">—</b></div>
+            <div><span>Midpoint</span><b id="cMid">—</b></div>
+            <div><span>Last mint</span><b id="cLast">—</b></div>
+            <div><span>Est. total raise</span><b id="cRaise">—</b></div>
+          </div>
+        </div>
+
+        <div class="cn-card">
+          <h4>Listing expiration</h4><div class="ch">How long the mint stays open. When it expires or sells out, the creator can graduate the collection.</div>
+          <div class="field"><label>Date of listing expiration</label>
+            <select id="f-dur" class="cn-sel"><option value="1">1 Day</option><option value="7" selected>7 Days</option><option value="30">1 Month</option><option value="90">3 Months</option><option value="custom">Custom…</option></select>
+          </div>
+          <div class="field" id="durCustom" style="display:none"><label>Pick an end date</label><input id="f-durdate" type="date"></div>
+          <div class="cn-help" id="durHint">Mint stays open for 7 days. Minimum 24 hours.</div>
+        </div>
+
+        <div class="cn-card">
+          <h4>Mint Economics</h4><div class="ch">Turn on to charge for the mint and route proceeds. Off = free mint.</div>
+          <label class="cn-switch cn-sw-neu"><input type="checkbox" id="f-paid" checked><span class="track"></span> Mint Economics</label>
+
+          <div id="paidBlock" style="margin-top:16px">
+            <div class="field"><label>Mint price (ETH)</label><input id="f-price" type="number" value="0.05" step="0.0001" min="0"></div>
+            <div class="cn-help" style="margin-bottom:6px">Every successful mint splits its ETH on-chain:</div>
+            <div class="cn-splitbar"><span style="width:80%;background:var(--txt)"></span><span style="width:10%;background:var(--txt-2)"></span><span style="width:10%;background:var(--txt-3)"></span></div>
+            <div class="cn-legend"><span><i style="background:var(--txt)"></i>Creator 80%</span><span><i style="background:var(--txt-2)"></i>Liquidity Funding 10%</span><span><i style="background:var(--txt-3)"></i>Auron Treasury 10%</span></div>
+            <div class="cn-help" style="margin-top:12px">Your collection automatically becomes a live token. The creator also receives a 10% token allocation, released through a vesting schedule.</div>
+          </div>
+
+          <div id="freeBlock" style="display:none;margin-top:16px">
+            <div class="mflow">
+              <div class="mf-row"><div class="mf-ic">1</div><div class="mf-tx"><b>Mint</b><span>Users mint NFTs at the price you set.</span></div></div>
+              <div class="mf-conn"><i></i></div>
+              <div class="mf-row"><div class="mf-ic">2</div><div class="mf-tx"><b>Reveal</b><span>NFT metadata becomes visible after mint ends.</span></div></div>
+              <div class="mf-conn"><i></i></div>
+              <div class="mf-row"><div class="mf-ic">3</div><div class="mf-tx"><b>Token Launch</b><span>Your collection automatically becomes a live token.</span></div></div>
+              <div class="mf-conn"><i></i></div>
+              <div class="mf-row"><div class="mf-ic">4</div><div class="mf-tx"><b>Liquidity</b><span>10% of mint proceeds fund the initial token liquidity.</span></div></div>
+            </div>
+            <div class="hiw">
+              <span class="hiw-link" id="hiwLink">How it works? <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+              <div class="hiw-body" id="hiwBody">
+                <div class="cn-help" style="line-height:1.7">Your collection runs as a bonding sale. Once minting ends, the artwork reveals and the collection can graduate into a Robinhood token with permanent single-sided token liquidity. The 10% liquidity allocation is sent on-chain to the configured liquidity-funding wallet.</div>
+                <a class="docs-arrow" href="/docs#mint-nft" target="_blank" rel="noopener">More details <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cn-card">
+          <h4>Rarity tiers</h4><div class="ch">Reward multiplier per tier (used for airdrop weighting). Choose how tiers get assigned.</div>
+          <div class="seg soft" id="tierSeg" style="margin-bottom:14px"><button class="on" data-m="auto">Auto (%)</button><button data-m="manual">Manual (CSV)</button></div>
+          <div class="tier-head"><span>Tier</span><span>Share</span><span>Items</span><span>Reward×</span></div>
+          <div class="cn-tiers">
+            <div class="cn-tier-v2" data-i="0"><span class="tnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>Common</span><span class="tpct">—</span><span class="tcnt">—</span><input type="number" value="1"></div>
+            <div class="cn-tier-v2" data-i="1"><span class="tnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l8 15H4z"/></svg>Rare</span><span class="tpct">—</span><span class="tcnt">—</span><input type="number" value="2"></div>
+            <div class="cn-tier-v2" data-i="2"><span class="tnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 9-8 9-8-9z"/></svg>Epic</span><span class="tpct">—</span><span class="tcnt">—</span><input type="number" value="4"></div>
+            <div class="cn-tier-v2" data-i="3"><span class="tnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 4h11l3.5 6-9 10-9-10z"/></svg>Legendary</span><span class="tpct">—</span><span class="tcnt">—</span><input type="number" value="8"></div>
+            <div class="cn-tier-v2" data-i="4"><span class="tnm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>Mythic</span><span class="tpct">—</span><span class="tcnt">—</span><input type="number" value="20"></div>
+          </div>
+          <div id="csvBlock" style="display:none;margin-top:12px">
+            <label class="csv-drop" id="csvDrop"><input type="file" accept=".csv,text/csv" hidden id="tierCsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg><span id="csvNote">Upload a CSV mapping each item to a tier</span></label>
+          </div>
+          <div class="cn-help" id="tierHint" style="margin-top:10px">Auto: each tier is filled by share of your supply cap on reveal.</div>
+        </div>
+
+        <div class="cn-card">
+          <h4>Properties <span class="cn-opt">optional</span></h4><div class="ch">Traits stored in metadata (e.g. Background · Green).</div>
+          <div id="traits" class="cn-traits"></div>
+          <button class="cn-addtrait" type="button" onclick="addTrait()">+ Add property</button>
+        </div>
+
+        <div class="cn-card">
+          <h4>Advanced</h4>
+          <label class="cn-switch cn-sw-neu"><input type="checkbox" id="f-unlock"><span class="track"></span> Unlockable content</label>
+          <div class="cn-help" style="margin:6px 0 0">Attach a secret message, link, or code that only the NFT owner can see after minting (e.g. a redeem link, Discord invite, or download).</div>
+          <div id="unlockBox" style="display:none;margin-top:12px"><div class="field" style="margin:0"><label>Owner-only content</label><textarea id="f-unlocktext" rows="2" placeholder="Visible only to holders after mint…"></textarea></div></div>
+          <div style="height:14px"></div>
+          <label class="cn-switch cn-sw-neu"><input type="checkbox" id="f-explicit"><span class="track"></span> Explicit / sensitive content</label>
+        </div>
+
+        <div class="cn-actions"><a class="btn btn-ghost" href="/create-nft">Cancel</a><button class="btn btn-primary" onclick="cnStep(2)">Next: Token Economics</button></div>
+      </div>
+
+      <div class="cn-panel" id="pan2">
+        <div class="cn-card">
+          <h4>Graduation token</h4><div class="ch">Created automatically when the mint ends. Same fields as Create Token, tuned for a bonding collection.</div>
+          <div class="field two"><div><label>Token name</label><input id="t-name" placeholder="Token name" autocomplete="off" value=""></div><div><label>Token symbol</label><input id="t-sym" placeholder="TOKEN" autocomplete="off" value=""></div></div>
+          <div class="field"><label>Total supply</label><div class="cn-supply-display"><span><span class="cn-supply-number">1,000,000,000</span> tokens</span><span class="cn-supply-status"><i></i>Fixed supply</span></div><div class="cn-help">The graduation token supply is permanently fixed at launch.</div><input id="t-supply" type="hidden" value="1000000000"></div>
+          <div class="field"><label>Description <span class="cn-opt">optional</span></label><textarea id="t-desc" rows="2" placeholder="What is the token about?"></textarea></div>
+          <div class="field" style="margin:0"><label>Dev buy (ETH) <span class="cn-opt">optional</span></label><input id="t-devbuy" type="number" value="0" step="0.0001" min="0"></div>
+
+          <div class="cn-coll">
+            <button type="button" class="cn-coll-h"><span>Social Links</span><span class="cn-coll-ic">+</span></button>
+            <div class="cn-coll-b">
+              <div class="field"><label>X (Twitter)</label><input id="t-x" placeholder="https://x.com/…"></div>
+              <div class="field"><label>Telegram</label><input id="t-tg" placeholder="https://t.me/…"></div>
+              <div class="field"><label>Website</label><input id="t-web" placeholder="https://…"></div>
+              <div class="field" style="margin:0"><label>Discord</label><input id="t-dc" placeholder="https://discord.gg/…"></div>
+            </div>
+          </div>
+
+          <div class="cn-coll">
+            <button type="button" class="cn-coll-h"><span>Advanced Settings</span><span class="cn-coll-ic">+</span></button>
+            <div class="cn-coll-b">
+              <div class="field"><label>Creator trading fee (%)</label><div class="seg soft fee-seg" id="feeSeg"><button class="on" data-fee="1.5">1.5%</button><button data-fee="2">2%</button><button data-fee="2.5">2.5%</button><button data-fee="3">3%</button><button data-fee="4">4%</button><button data-fee="5">5%</button></div><input id="t-fee" type="hidden" value="1.5"></div>
+              <div class="cn-vest-note"><div class="cn-vest-l"><span class="cn-vest-b">10%</span> Creator vesting</div><div class="cn-vest-r">60-day cliff · 18-month linear</div></div>
+              <div class="cn-locked-vault"><div><span>Liquidity</span><b>60%</b></div><div><span>Airdrop</span><b id="airV">10%</b></div><div><span>Creator vesting</span><b>10%</b></div><div><span>Burn vault</span><b id="burnV">20%</b></div><div><span>Total vault</span><b id="vaultV">30%</b></div></div><input type="hidden" id="v-vault" value="30"><input type="hidden" id="v-air" value="10"><div class="cn-help" style="margin-top:10px">Locked token allocation: 60% liquidity, 10% airdrop, 10% creator vesting, and 20% permanent burn.</div>
+              <div class="cn-help" style="margin-top:10px">Total supply = Liquidity + Vault Lock + Creator Vesting (10%). NFT bonding airdrop is measured from total supply, then the remaining vault is permanently burned.</div>
+            </div>
+          </div>
+
+          <div class="cn-coll">
+            <button type="button" class="cn-coll-h"><span>Airdrop Community</span><span class="cn-coll-ic">+</span></button>
+            <div class="cn-coll-b">
+              <div class="cn-airpool">
+                <div class="cn-airpool-row"><span>Vault Lock</span><b id="apVault">30% of supply</b></div>
+                <div class="cn-airpool-row"><span>Airdrop pool</span><b id="apAir">10% of supply</b></div>
+                <div class="cn-airpool-row"><span>Burn permanent 🔥</span><b id="apBurn">20% of supply</b></div>
+                <a class="ad-details-link" id="apDetailsLink">details <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+                <div class="ad-details-body" id="apDetailsBody">
+                  <div class="cn-airpool-row"><span>Vault</span><b id="apdVault">30% of supply</b></div>
+                  <div class="cn-airpool-row"><span>Community (airdrop)</span><b id="apdComm">10% of supply</b></div>
+                  <div class="cn-airpool-row"><span>Distribution</span><b>10 epochs · every 10 days</b></div>
+                  <div class="cn-airpool-row"><span>Per-epoch split</span><b>NFT 80% · Token 20%</b></div>
+                  <div class="cn-airpool-row"><span>Burn permanent</span><b id="apdBurn">20% of supply</b></div>
+                  <div id="apEpoch" class="cn-epoch"></div>
+                  <a class="ad-more" href="/docs#airdrop-nft" target="_blank" rel="noopener">More details</a>
+                </div>
+              </div>
+
+              <div style="margin-top:16px">
+                <div style="font-family:var(--display);font-weight:700;font-size:13.5px;margin-bottom:4px">Holder NFT Allocation (80%)</div>
+                <div class="cn-help" style="margin-bottom:10px">80% of each epoch's airdrop goes to NFT holders, split by rarity tier.</div>
+                <a class="ad-details-link tier-head-2" id="nftTierLink" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer">Weighted by rarity tier <span style="display:inline-flex;align-items:center;gap:4px">details <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></a>
+                <div class="ad-details-body" id="nftTierBody">
+                  <div class="tier-head-2"><span>Tier</span><span>Weight</span><span>Share of NFT airdrop</span></div>
+                  <div class="cn-tiers" id="nftTierTable"></div>
+                  <a class="ad-more" href="/docs#airdrop-nft" target="_blank" rel="noopener">More details <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </div>
+
+              <div style="margin-top:18px">
+                <div style="font-family:var(--display);font-weight:700;font-size:13.5px;margin-bottom:4px">Holder Token Allocation (20%)</div>
+                <div class="cn-help" style="margin-bottom:12px">20% of each epoch's airdrop is reserved for token holders. Set the weight per category (should total 100%).</div>
+                <div class="field two"><div><label>Trading Incentives %</label><input id="c1" class="cw" type="number" value="40"></div><div><label>Loss Protection %</label><input id="c2" class="cw" type="number" value="20"></div></div>
+                <div class="field two" style="margin-bottom:0"><div><label>Holder Rewards %</label><input id="c3" class="cw" type="number" value="25"></div><div><label>Trading Rebates %</label><input id="c4" class="cw" type="number" value="15"></div></div>
+                <div class="cn-help" id="catTot" style="margin-top:10px">Total: 100%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cn-actions"><button class="btn btn-ghost" onclick="cnStep(1)">Back</button><button class="btn btn-primary" onclick="cnStep(3)">Next: Review</button></div>
+      </div>
+
+      <div class="cn-panel" id="pan3">
+        <div id="reviewBox"></div>
+        <div class="sig-card">
+          <div class="sig-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21s3-1 6-4 3-6 5-6 3 3 1 5"/><path d="M14 6l4 4"/><path d="M16 4l4 4-9 9-4 1 1-4z"/></svg></div>
+          <h4>Deploy &amp; create</h4>
+          <p>Confirm this bonding collection with your wallet to deploy it on Robinhood Chain. This sends an on-chain transaction that creates your ERC-1155 bonding contract &mdash; it requires a small amount of gas.</p>
+          <button class="btn btn-primary" id="sigBtn" onclick="signAndCreate()">Deploy &amp; create collection</button>
+          <div class="sig-status" id="sigStatus"></div>
+        </div>
+        <div class="cn-actions"><button class="btn btn-ghost" onclick="cnStep(2)">Back</button></div>
+        <div class="placeholder-note">⚡ Deploys your bonding ERC-1155 collection on Robinhood Chain the moment you sign. Gas required.</div>
+      </div>
+
+    </div>
+    <div class="cn-side">
+      <div class="cn-pv">
+        <div class="img" id="pv-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5-8 8"/></svg></div>
+        <div class="pv-nm" id="pv-nm">Collection name</div>
+        <div class="pv-by">Bonding · ERC-1155</div>
+        <div class="pv-foot"><div><div class="l" id="pv-pl">Mint price</div><div class="v" id="pv-price">0.05 ETH</div></div><div style="text-align:right"><div class="l">Supply</div><div class="v" id="pv-cap">1,000</div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/web3/artifacts.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/nft-web3.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-supply-reveal-gallery-fix.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-reveal-after-mint-option.js?v=20260730mainnet2"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var paid=$('f-paid');
+  var curve='Fixed';
+  var TIERPCT=[60,25,10,4,1];
+  window.__tierMode='auto';window.__curve='Fixed';window.__nftArts=window.__nftArts||[];window.__mysteryMedia=window.__mysteryMedia||'';window.__mysteryIsVid=false;
+  function val(id){var e=$(id);return e?(+e.value||0):0;}
+  function fmtE(v){if(!isFinite(v))return '\u2014';if(v>=1000)return Math.round(v).toLocaleString()+' ETH';return (Math.round(v*10000)/10000)+' ETH';}
+
+  window.cnStep=function(n){for(var i=1;i<=3;i++){var s=$('stp'+i),p=$('pan'+i);if(s){s.classList.toggle('on',i===n);s.classList.toggle('done',i<n);}if(p)p.classList.toggle('on',i===n);}if(n===3)renderReview();window.scrollTo({top:0,behavior:'smooth'});};
+
+  function priceAt(i){var s=+$('f-price').value||0;if(!paid.checked)return 0;if(curve==='Linear')return s+val('cInc')*i;return s;}
+  function drawCurve(anim){
+    var chart=$('curveChart');if(!chart)return;
+    var cap=Math.max(+$('f-cap').value||1,1);var N=Math.min(cap,60);
+    var pts=[],mx=0,s,idx,p;
+    for(s=0;s<N;s++){idx=N<=1?0:Math.round(s*(cap-1)/(N-1));p=priceAt(idx);pts.push([N<=1?0:s/(N-1),p]);if(p>mx)mx=p;}
+    mx=mx||1;var W=340,H=120,pad=8;
+    var coords=pts.map(function(pt){var x=pad+pt[0]*(W-2*pad);var y=H-pad-(pt[1]/mx)*(H-2*pad);return [x,y];});
+    var d='M'+coords.map(function(c){return c[0].toFixed(1)+','+c[1].toFixed(1);}).join(' L');
+    var area=d+' L'+(W-pad).toFixed(1)+','+(H-pad)+' L'+pad+','+(H-pad)+' Z';
+    var grid='';for(var g=1;g<4;g++){var gy=(H*g/4).toFixed(1);grid+='<line x1="'+pad+'" y1="'+gy+'" x2="'+(W-pad)+'" y2="'+gy+'" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/>';}
+    chart.innerHTML=grid+'<path class="cn-cv-area" d="'+area+'"></path><path class="curve-path" d="'+d+'"></path><circle class="curve-dot" r="3.6" style="offset-path:path(\''+d+'\')"></circle>';
+    var _pth=chart.querySelector('.curve-path');
+    if(_pth){var _pl=0;try{_pl=_pth.getTotalLength();}catch(e){_pl=0;}_pth.style.setProperty('--plen',_pl);var _dot=chart.querySelector('.curve-dot');if(_dot)_dot.style.setProperty('--plen',_pl);}
+    if(anim){var _wrap=chart.closest('.cn-chart');if(_wrap){_wrap.classList.remove('cn-fade');void _wrap.offsetWidth;_wrap.classList.add('cn-fade');}}
+    var total=0;for(var i=0;i<cap;i++)total+=priceAt(i);
+    if($('cFirst'))$('cFirst').textContent=fmtE(priceAt(0));
+    if($('cMid'))$('cMid').textContent=fmtE(priceAt(Math.floor(cap/2)));
+    if($('cLast'))$('cLast').textContent=fmtE(priceAt(cap-1));
+    if($('cRaise'))$('cRaise').textContent=fmtE(total);
+  }
+  function renderCParams(){var box=$('cparams');if(!box)return;if(curve==='Fixed')box.innerHTML='<div class="cn-help">Constant price \u2014 every mint costs the starting price.</div>';else if(curve==='Linear')box.innerHTML='<div class="field"><label>Increment per mint (ETH)</label><input id="cInc" class="cpar" type="number" value="0.0005" step="0.0001" min="0"></div>';box.querySelectorAll('.cpar').forEach(function(el){el.addEventListener('input',function(){drawCurve(false);});});}
+  var cs=document.querySelectorAll('#curveSeg button');cs.forEach(function(b){b.onclick=function(){cs.forEach(function(x){x.classList.remove('on');});b.classList.add('on');curve=b.dataset.c;window.__curve=curve;renderCParams();drawCurve(true);};});
+
+  var tierMode='auto';
+  var ts=document.querySelectorAll('#tierSeg button');ts.forEach(function(b){b.onclick=function(){ts.forEach(function(x){x.classList.remove('on');});b.classList.add('on');tierMode=b.dataset.m;window.__tierMode=tierMode;$('csvBlock').style.display=tierMode==='manual'?'':'none';$('tierHint').textContent=tierMode==='manual'?'Manual: upload a CSV with two columns \u2014 item id and tier name (Common/Rare/Epic/Legendary/Mythic). Each row assigns one item to a tier; the reward\u00d7 still applies per tier.':'Auto: each tier is filled by share of your supply cap on reveal.';tiers();};});
+  function tiers(){var cap=+$('f-cap').value||0;var rows=document.querySelectorAll('.cn-tier-v2');rows.forEach(function(r,i){var pctEl=r.querySelector('.tpct'),cntEl=r.querySelector('.tcnt');if(tierMode==='auto'){pctEl.textContent=TIERPCT[i]+'%';cntEl.textContent=Math.round(TIERPCT[i]/100*cap)+' items';}else{pctEl.textContent='CSV';cntEl.textContent=window.__csvCount!=null?(window.__csvCount+' rows'):'\u2014';}});}
+
+  var durSel=$('f-dur');
+  function durLabel(){var v=durSel.value;if(v==='custom'){var d=$('f-durdate').value;return d?('Custom \u00b7 ends '+d):'Custom';}return ({'1':'1 Day','7':'7 Days','30':'1 Month','90':'3 Months'}[v]||'7 Days');}
+  function updDurHint(){var v=durSel.value;var el=$('durHint');if(v==='custom'){var d=$('f-durdate').value;el.textContent=d?('Mint ends '+d+'. Minimum 24 hours from creation.'):'Pick an end date (at least 24 hours from today).';}else{var days={'1':1,'7':7,'30':30,'90':90}[v]||7;var end=new Date(Date.now()+days*86400000);el.textContent='Mint stays open for '+durLabel()+' (ends '+end.toDateString()+'). Minimum 24 hours.';}}
+  durSel.addEventListener('change',function(){$('durCustom').style.display=durSel.value==='custom'?'':'none';updDurHint();});
+  $('f-durdate').addEventListener('change',updDurHint);
+  (function(){var t=new Date(Date.now()+86400000);var mm=('0'+(t.getMonth()+1)).slice(-2),dd=('0'+t.getDate()).slice(-2);$('f-durdate').min=t.getFullYear()+'-'+mm+'-'+dd;})();
+
+  function mint(){var on=paid.checked;$('paidBlock').style.display=on?'':'none';$('freeBlock').style.display=on?'none':'';$('pv-pl').textContent=on?'Mint price':'Mint';drawCurve(false);pv();}
+  paid.addEventListener('change',mint);
+  $('hiwLink').onclick=function(){$('hiwBody').classList.toggle('open');};
+  var _ntl=$('nftTierLink');if(_ntl)_ntl.onclick=function(){$('nftTierBody').classList.toggle('open');this.classList.toggle('open');};
+
+  function pv(){$('pv-nm').textContent=$('f-name').value||'Collection name';$('pv-price').textContent=paid.checked?fmtE(+$('f-price').value||0):'Free';$('pv-cap').textContent=(+$('f-cap').value||0).toLocaleString();}
+  $('f-name').addEventListener('input',pv);
+  $('f-price').addEventListener('input',function(){pv();drawCurve(false);});
+  $('f-cap').addEventListener('input',function(){pv();drawCurve(false);tiers();});
+
+  window.addTrait=function(t,v){var box=$('traits');if(!box)return;var row=document.createElement('div');row.className='cn-trait';var i1=document.createElement('input');i1.placeholder='Type (e.g. Background)';i1.value=t||'';var i2=document.createElement('input');i2.placeholder='Value (e.g. Green)';i2.value=v||'';var rm=document.createElement('button');rm.type='button';rm.className='cn-trm';rm.setAttribute('aria-label','Remove');rm.innerHTML='&times;';rm.onclick=function(){row.remove();};row.appendChild(i1);row.appendChild(i2);row.appendChild(rm);box.appendChild(row);};
+  addTrait();
+
+  $('f-unlock').addEventListener('change',function(){$('unlockBox').style.display=this.checked?'':'none';});
+
+  document.querySelectorAll('.cn-coll-h').forEach(function(h){h.onclick=function(){h.parentNode.classList.toggle('open');};});
+
+  /* NFT airdrop is distributed per rarity tier — see the Holder NFT per Tier table. */
+
+  function cats(){var t=0;document.querySelectorAll('.cw').forEach(function(el){t+=(+el.value||0);});$('catTot').textContent='Total: '+t+'%'+(t!==100?' (should be 100%)':'');$('catTot').style.color=t===100?'':'var(--red)';}
+  document.querySelectorAll('.cw').forEach(function(el){el.addEventListener('input',cats);});
+
+  function fmtPct(n){return (Math.round(n*100)/100)+'%';}
+  var TIERNAMES=['Common','Rare','Epic','Legendary','Mythic'];
+  function nftTierMults(){var m=[];document.querySelectorAll('.cn-tier-v2 input').forEach(function(el){m.push(+el.value||0);});if(m.length<5)m=[1,2,4,8,20];return m;}
+  function nftTierShares(){var m=nftTierMults();var w=TIERPCT.map(function(p,i){return p*(m[i]||0);});var tot=w.reduce(function(a,b){return a+b;},0)||1;return w.map(function(x){return x/tot*100;});}
+  function renderNftTierTable(){var box=$('nftTierTable');if(!box)return;var sh=nftTierShares();var m=nftTierMults();box.innerHTML=TIERNAMES.map(function(nm,i){return '<div class="cn-ntier-row"><span class="tnm">'+nm+'</span><span class="tpct">'+TIERPCT[i]+'% ×'+(m[i]||0)+'</span><span class="tcnt">'+fmtPct(sh[i])+'</span></div>';}).join('');}
+  function econ(){var v=+$('v-vault').value;var airEl=$('v-air');var ashare=+(airEl?airEl.value:10);ashare=Math.max(5,Math.min(20,ashare));if(airEl)airEl.value=ashare;var a=Math.min(ashare,v);var burn=Math.max(v-a,0);var lp=Math.max(100-v-10,0);if($('vaultV'))$('vaultV').textContent=v+'%';if($('airV'))$('airV').textContent=ashare+'%';if($('burnV'))$('burnV').textContent=fmtPct(burn);if($('burnFill'))$('burnFill').style.width=burn+'%';if($('burnThumb'))$('burnThumb').style.left=burn+'%';if($('apVault'))$('apVault').textContent=v+'% of supply';if($('apAir'))$('apAir').textContent=fmtPct(a)+' of supply';if($('apBurn'))$('apBurn').textContent=fmtPct(burn)+' of supply';if($('apdVault'))$('apdVault').textContent=v+'% of supply';if($('apdComm'))$('apdComm').textContent=fmtPct(a)+' of supply';if($('apdBurn'))$('apdBurn').textContent=fmtPct(burn)+' of supply';var perEp=a/10,nftEp=perEp*0.8,tokEp=perEp*0.2;if($('apEpoch'))$('apEpoch').innerHTML='<div class="cn-epoch-t">Per epoch · 10 epochs · every 10 days</div><div class="cn-airpool-row"><span>Airdrop / epoch</span><b>'+fmtPct(perEp)+' of supply</b></div><div class="cn-airpool-row"><span>&nbsp;&nbsp;NFT holders (80%)</span><b>'+fmtPct(nftEp)+' of supply</b></div><div class="cn-airpool-row"><span>&nbsp;&nbsp;Token holders (20%)</span><b>'+fmtPct(tokEp)+' of supply</b></div>';renderNftTierTable();}
+  if($('v-vault'))$('v-vault').addEventListener('input',econ);if($('v-air'))$('v-air').addEventListener('input',econ);
+  if($('apDetailsLink'))$('apDetailsLink').onclick=function(){$('apDetailsBody').classList.toggle('open');this.classList.toggle('open');};
+
+  function bytes(n){if(n>1048576)return (n/1048576).toFixed(1)+' MB';if(n>1024)return (n/1024).toFixed(0)+' KB';return n+' B';}
+  var MAX_ART=15*1024*1024,MAX_MYS=15*1024*1024;
+  var DEF_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5-8 8"/></svg>';
+  function setCoverMedia(src,isVid){var im=$('pv-img');if(!im)return;if(isVid){im.style.backgroundImage='';im.innerHTML='<video src="'+src+'" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover"></video>';}else{im.innerHTML='';im.style.backgroundImage="url('"+src+"')";}}
+  function refreshCover(){if(window.__mysteryMedia){setCoverMedia(window.__mysteryMedia,window.__mysteryIsVid);}else if(window.__nftArts&&window.__nftArts.length){setCoverMedia(window.__nftArts[0],false);}else{var im=$('pv-img');if(im){im.style.backgroundImage='';im.innerHTML=DEF_SVG;}}}
+  window.__refreshCover=refreshCover;
+  function handleFiles(list){var files=Array.prototype.slice.call(list||[]).filter(function(f){return f;});if(!files.length)return;if(files.length>1000){AuronDialog({type:'error',title:'Too many items',message:'Bonding collections support a maximum of 1,000 items.'});files=files.slice(0,1000);}var big=files.filter(function(f){return f.size>MAX_ART;});if(big.length){AuronDialog({type:'info',title:'Some files skipped',message:big.length+' file(s) were over 15MB and skipped. Each artwork file must be 15MB or smaller.'});files=files.filter(function(f){return f.size<=MAX_ART;});}if(!files.length)return;var total=files.length,loaded=0,arts=[],firstSrc='',firstIsVid=false,firstName=files[0].name,totBytes=0;if($('upEmpty'))$('upEmpty').style.display='none';if($('upPrev'))$('upPrev').style.display='none';if($('upLoading'))$('upLoading').style.display='flex';if($('upCount'))$('upCount').textContent='Preparing artwork';if($('upBar'))$('upBar').style.width='0%';function done(){window.__nftArts=arts;window.__nftArt=arts[0]||'';try{if($('f-cap')){$('f-cap').value=String(total);$('f-cap').dispatchEvent(new Event('input',{bubbles:true}));}}catch(_e){}if($('upLoading'))$('upLoading').style.display='none';if($('upPrev'))$('upPrev').style.display='flex';var th=$('upThumb');if(th){if(firstIsVid){th.style.backgroundImage='';th.innerHTML='<video src="'+firstSrc+'" muted></video>';}else{th.innerHTML='';th.style.backgroundImage="url('"+firstSrc+"')";}}if($('upName'))$('upName').textContent=total+(total===1?' item':' items')+' · '+firstName;if($('upSize'))$('upSize').textContent=bytes(totBytes);var note=$('upNote');if(note){note.style.display='';var bad=(total<10||total>1000);note.className='up-note'+(bad?' warn':'');note.textContent=total<10?('Add at least 10 items (currently '+total+').'):(total>1000?('Max 1,000 items (currently '+total+').'):(total+' items ready · preview shows the first image.'));}refreshCover();try{window.dispatchEvent(new Event('auron:artwork-ready'));}catch(_e){}}files.forEach(function(f,idx){var r=new FileReader();r.onload=function(){arts[idx]=r.result;totBytes+=f.size;if(idx===0){firstSrc=r.result;firstIsVid=/^video\//.test(f.type||'');firstName=f.name;}loaded++;if($('upCount'))$('upCount').textContent=Math.round(loaded/total*100)+'%';if($('upBar'))$('upBar').style.width=Math.round(loaded/total*100)+'%';if(loaded===total)setTimeout(done,150);};r.onerror=function(){loaded++;if(loaded===total)setTimeout(done,150);};r.readAsDataURL(f);});}
+  window.__handleNftFile=handleFiles;
+  var drop=$('drop');
+  ['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('drag');});});
+  ['dragleave','dragend'].forEach(function(ev){drop.addEventListener(ev,function(){drop.classList.remove('drag');});});
+  drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('drag');if(e.dataTransfer&&e.dataTransfer.files)handleFiles(e.dataTransfer.files);});
+  $('file').addEventListener('change',function(e){handleFiles(e.target.files);});
+  $('upRemove').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();window.__nftArts=[];window.__nftArt='';$('file').value='';if($('upEmpty'))$('upEmpty').style.display='';if($('upPrev'))$('upPrev').style.display='none';if($('upLoading'))$('upLoading').style.display='none';var note=$('upNote');if(note)note.style.display='none';refreshCover();});
+  function handleMystery(f){if(!f)return;if(f.size>MAX_MYS){AuronDialog({type:'error',title:'File too large',message:'The mystery cover must be 15MB or smaller. Try a lighter image, GIF, or video.',fields:['mysDrop']});if($('mysFile'))$('mysFile').value='';return;}var isVid=/^video\//.test(f.type||'');var r=new FileReader();r.onload=function(){window.__mysteryMedia=r.result;window.__mysteryIsVid=isVid;var th=$('mysThumb');if(th){if(isVid){th.style.backgroundImage='';th.innerHTML='<video src="'+r.result+'" muted></video>';}else{th.innerHTML='';th.style.backgroundImage="url('"+r.result+"')";}}if($('mysName'))$('mysName').textContent=f.name;if($('mysSize'))$('mysSize').textContent=bytes(f.size)+(f.type?(' · '+f.type):'');if($('mysEmpty'))$('mysEmpty').style.display='none';if($('mysPrev'))$('mysPrev').style.display='flex';refreshCover();};r.readAsDataURL(f);}
+  var mysDrop=$('mysDrop');
+  if(mysDrop){['dragover','dragenter'].forEach(function(ev){mysDrop.addEventListener(ev,function(e){e.preventDefault();mysDrop.classList.add('drag');});});['dragleave','dragend'].forEach(function(ev){mysDrop.addEventListener(ev,function(){mysDrop.classList.remove('drag');});});mysDrop.addEventListener('drop',function(e){e.preventDefault();mysDrop.classList.remove('drag');if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])handleMystery(e.dataTransfer.files[0]);});}
+  if($('mysFile'))$('mysFile').addEventListener('change',function(e){handleMystery(e.target.files[0]);});
+  if($('mysRemove'))$('mysRemove').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();window.__mysteryMedia='';window.__mysteryIsVid=false;if($('mysFile'))$('mysFile').value='';if($('mysEmpty'))$('mysEmpty').style.display='';if($('mysPrev'))$('mysPrev').style.display='none';refreshCover();});
+  $('tierCsv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var lines=(r.result||'').split(/\r?\n/).filter(function(l){return l.trim();});window.__csvCount=Math.max(lines.length-1,0);window.__csvName=f.name;$('csvNote').textContent=f.name+' \u2014 '+window.__csvCount+' items mapped';tiers();};r.readAsText(f);});
+
+  function kv(k,v){return '<div class="rv-kv"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+  function esc(s){return (s==null?'':String(s)).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  window.setBondMcap=function(v){try{renderReview();}catch(e){}};
+  function renderReview(){
+    var box=$('reviewBox');if(!box)return;
+    var art=window.__nftArt||'';var nm=$('f-name').value||'Untitled';
+    var sym=($('t-sym').value||$('f-symbol').value||'').toUpperCase();var cap=+$('f-cap').value||0;
+    var paidOn=paid.checked;var price=+$('f-price').value||0;
+    var tName=$('t-name').value||nm;var tSup=+$('t-supply').value||0;var devbuy=+$('t-devbuy').value||0;var startMcap=5000;var startPrice=(tSup>0?startMcap/tSup:0);
+    var v=+$('v-vault').value,ashare=+$('v-air').value||10,a=Math.min(ashare,v);var burn=Math.max(v-a,0);var lp=Math.max(100-v-10,0);
+    var c1=val('c1'),c2=val('c2'),c3=val('c3'),c4=val('c4');
+    var thumb=art?(' style="background-image:url(\''+art+'\')"'):'';
+    var badges='<span>ERC-1155</span><span>'+esc(curve)+' curve</span><span>Robinhood Chain</span>'+(window.__tierMode==='manual'?'<span>Manual tiers</span>':'<span>Auto tiers</span>');
+    var h='';
+    h+='<div class="rv-card"><div class="rv-hero"><div class="rv-img"'+thumb+'></div><div><div class="rv-nm">'+esc(nm)+'</div><div class="rv-sub">Bonding Collection \u00b7 graduates into '+esc(tName)+(sym?(' ('+esc(sym)+')'):'')+'</div><div class="rv-badges">'+badges+'</div></div></div></div>';
+    h+='<div class="rv-grid">';
+    h+='<div class="rv-card"><h5>Mint</h5>'+kv('Supply cap',cap.toLocaleString())+kv('Mint type',paidOn?'Paid':'Free')+kv('Start price',paidOn?fmtE(price):'Free')+kv('Curve',esc(curve))+kv('Listing expires',esc(durLabel()))+kv('Max / wallet',($('f-maxwallet')&&+$('f-maxwallet').value>0)?$('f-maxwallet').value:'Unlimited')+kv('Reveal',({end:'After mint ends','1h':'1h after mint','24h':'24h after mint',now:'Immediate'})[($('f-reveal')?$('f-reveal').value:'end')]||'After mint ends')+'</div>';
+    h+='<div class="rv-card"><h5>Proceeds split</h5>'+(paidOn?(kv('Creator','80%')+kv('Liquidity funding','10%')+kv('Auron treasury','10%')+kv('Creator token','10% vested')):('<div class="cn-help">Free mint \u2014 no proceeds split. NFTs still reveal, graduate &amp; trade.</div>'))+'</div>';
+    h+='<div class="rv-card"><h5>Token</h5>'+kv('Name',esc(tName))+kv('Symbol',sym||'\u2014')+kv('Total supply',tSup.toLocaleString())+kv('Starting FDV',fmtUsd(startMcap))+kv('Start price',fmtPrice(startPrice))+kv('Dev buy',devbuy?fmtE(devbuy):'\u2014')+'</div>';
+    h+='<div class="rv-card"><h5>Vault &amp; airdrop</h5>'+kv('Vault Lock',v+'% of supply')+kv('Airdrop',fmtPct(a)+' of total supply')+kv('Burn permanent',fmtPct(burn)+' of supply')+kv('Creator vesting','10% · 60d cliff · 18mo')+kv('Liquidity',fmtPct(lp)+' of supply')+kv('NFT holders','80% (per tier)')+kv('Token holders','20%')+'</div>';
+    h+='<div class="rv-card"><h5>Token holder split (of 20%)</h5>'+kv('Trading Incentives',c1+'%')+kv('Loss Protection',c2+'%')+kv('Holder Rewards',c3+'%')+kv('Trading Rebates',c4+'%')+kv('Total',(c1+c2+c3+c4)+'%')+'</div>';
+    var extras=[];if($('f-unlock').checked)extras.push('Unlockable content');if($('f-explicit').checked)extras.push('Explicit / sensitive');
+    h+='<div class="rv-card"><h5>Options</h5>'+kv('Rarity mode',window.__tierMode==='manual'?'Manual (CSV)':'Auto (%)')+kv('Extras',extras.length?extras.join(', '):'\u2014')+'</div>';
+    h+='</div>';
+    box.innerHTML=h;
+  }
+  window.__renderReview=renderReview;
+
+  var symEl=$('t-sym');if(symEl)symEl.addEventListener('input',function(){var s=this.value.replace(/[^a-zA-Z]/g,'').toUpperCase();if(s!==this.value)this.value=s;});
+  document.querySelectorAll('.cn-tier-v2 input').forEach(function(el){el.addEventListener('input',function(){if(typeof renderNftTierTable==='function')renderNftTierTable();});});
+  var fs=$('f-symbol');if(fs)fs.addEventListener('input',function(){this.value=this.value.replace(/[^a-zA-Z0-9]/g,'').toUpperCase();if($('t-sym')&&!$('t-sym').value)$('t-sym').value=this.value;});document.querySelectorAll('#feeSeg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#feeSeg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if($('t-fee'))$('t-fee').value=b.dataset.fee||'1.5';};});renderCParams();drawCurve(true);mint();cats();econ();tiers();pv();updDurHint();
+})();
+</script>
+<script>
+/* ---- collection prefill + local-storage save + signature (simulation) ---- */
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var MODE='A';
+  function slugify(s){return (s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  var slug=(new URLSearchParams(location.search)).get('c');
+  var arr=[];try{arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');if(!Array.isArray(arr))arr=[];}catch(e){arr=[];}
+  var cur=arr.filter(function(c){return c.slug===slug;})[0]||null;
+  if(cur){
+    if($('f-desc'))$('f-desc').value=cur.desc||'';
+    if($('t-name')&&!$('t-name').value)$('t-name').value=cur.name||'';
+    if($('t-sym')&&!$('t-sym').value)$('t-sym').value=(cur.symbol||(cur.slug||'').replace(/-/g,'').slice(0,6)).toUpperCase();
+    if(cur.art&&$('pv-img')){$('pv-img').innerHTML='';$('pv-img').style.backgroundImage="url('"+cur.art+"')";window.__nftArt=cur.art;}
+    try{$('f-name').dispatchEvent(new Event('input'));}catch(e){}
+  }
+  function buildRec(){
+    var name=($('f-name')?$('f-name').value:'').trim()||(cur&&cur.name)||'Untitled';
+    var sl=slug||slugify(name);
+    var rec=cur?JSON.parse(JSON.stringify(cur)):{by:'you',owner:'',cat:'PFPs',created:Date.now()};
+    rec.slug=sl;rec.name=name;rec.mode=MODE;rec.configured=true;rec.cat=($('f-category')&&$('f-category').value)||rec.cat||'PFPs';
+    if($('f-desc'))rec.desc=$('f-desc').value;
+    if($('f-ext'))rec.ext=$('f-ext').value;
+    if($('f-cap'))rec.supply=+$('f-cap').value||rec.supply||100;
+    rec.symbol=($('f-symbol')?($('f-symbol').value||'').trim().toUpperCase():'')||($('t-sym')?($('t-sym').value||'').trim().toUpperCase():'')||rec.symbol||'';
+    if(window.__nftArt)rec.art=window.__nftArt;
+    rec.imageCount=(window.__nftArts&&window.__nftArts.length)||rec.imageCount||0;
+    if(window.__mysteryMedia)rec.mystery=window.__mysteryMedia;rec.mysteryIsVid=!!window.__mysteryIsVid;
+    var paidOn=($('f-paid')&&$('f-paid').checked);
+    rec.price=paidOn?(+($('f-price')?$('f-price').value:0)||0):0;
+    rec.paid=paidOn;rec.standard='ERC1155';rec.graduationStandard='Robinhood Token';rec.curve=(window.__curve||'Fixed');rec.curveConfig={type:rec.curve,increment:+($('cInc')?$('cInc').value:0)||0,stepEvery:+($('cStep')?$('cStep').value:0)||0,stepIncrease:+($('cIncS')?$('cIncS').value:0)||0,growthPct:+($('cGrow')?$('cGrow').value:0)||0};rec.minted=0;
+    rec.duration=$('f-dur')?$('f-dur').value:'7';rec.durationDate=$('f-durdate')?$('f-durdate').value:'';
+    rec.maxPerWallet=+($('f-maxwallet')?$('f-maxwallet').value:0)||0;
+    rec.revealMode=$('f-reveal')?$('f-reveal').value:'end';
+    rec.revealAfterMint=(rec.revealMode!=='now');
+    if(paidOn)rec.split={creator:80,liquidityFunding:10,treasury:10,creatorToken:10};
+    rec.token={name:($('t-name')?$('t-name').value:'')||name,symbol:rec.symbol,supply:+($('t-supply')?$('t-supply').value:0)||0,desc:$('t-desc')?$('t-desc').value:'',devbuy:+($('t-devbuy')?$('t-devbuy').value:0)||0,fee:+($('t-fee')?$('t-fee').value:0)||0,mcap:5000,mcapWeth:0,socials:{x:$('t-x')?$('t-x').value:'',tg:$('t-tg')?$('t-tg').value:'',web:$('t-web')?$('t-web').value:'',dc:$('t-dc')?$('t-dc').value:''}};
+    var _v=+($('v-vault')?$('v-vault').value:30)||30;var _share=+($('v-air')?$('v-air').value:10)||10;var _a=Math.min(_share,_v);
+    rec.vault=_v;rec.vaultLock=_v;rec.airdropVaultShare=_v?Math.floor((_a*10000)/_v)/100:0;rec.airdropVault=_a;rec.airdropOfSupply=_a;rec.airdropBps=Math.round(_a*100);rec.burnPct=Math.max(_v-_a,0);rec.lp=Math.max(100-_v-10,0);
+    rec.creatorVesting={pct:10,cliffDays:60,linearMonths:18};rec.epochs=10;rec.epochDays=10;
+    rec.nftAlloc='pertier';rec.nftPerTier=true;
+    rec.tokenCats={tradingIncentives:+($('c1')?$('c1').value:0)||0,lossProtection:+($('c2')?$('c2').value:0)||0,holderRewards:+($('c3')?$('c3').value:0)||0,tradingRebates:+($('c4')?$('c4').value:0)||0};
+    rec.rarityMode=window.__tierMode||'auto';rec.rarityCsv=window.__csvName||'';
+    rec.unlockable=($('f-unlock')&&$('f-unlock').checked)?($('f-unlocktext')?$('f-unlocktext').value:''):'';
+    rec.explicit=!!($('f-explicit')&&$('f-explicit').checked);
+    return {rec:rec};
+  }
+  function persist(rec){
+    function isDataUrl(s){return /^data:/i.test(String(s||''));}
+    function scrub(r){if(isDataUrl(r.art))r.art='';if(isDataUrl(r.thumb))r.thumb='';if(isDataUrl(r.logo))r.logo='';if(isDataUrl(r.mystery))r.mystery='';return r;}
+    function save(withArt){var r=JSON.parse(JSON.stringify(rec));if(!withArt)r=scrub(r);var next=arr.slice();var j=next.findIndex(function(c){return c.slug===r.slug;});if(j>=0)next[j]=r;else next.push(r);try{localStorage.setItem('auron-collections-v1',JSON.stringify(next));}catch(e){next=next.map(function(c){return scrub(JSON.parse(JSON.stringify(c||{})));});localStorage.setItem('auron-collections-v1',JSON.stringify(next));}arr=next;try{if(window.AURON&&AURON.saveCollection)AURON.saveCollection(r);}catch(e){}try{localStorage.setItem('auron-active-collection',r.slug);}catch(e){}}
+    try{save(true);}catch(e){try{save(false);}catch(e2){AuronDialog({type:'error',title:'Could not save',message:'Your browser storage is full. Try fewer or smaller images, then create again.'});return false;}}
+    return true;
+  }
+  window.signAndCreate=async function(){
+    var st=$('sigStatus'),btn=$('sigBtn');
+    var w=(window.AuronWallet?window.AuronWallet():{})||{};
+    var addr=w.address||'';
+    if(!addr){st.className='sig-status';st.textContent='Connect your wallet first.';if(window.connectWallet)window.connectWallet();return;}
+    if(!window.AuronNFTWeb3||!window.AuronNFTWeb3.ready()){st.className='sig-status';st.textContent='NFT Factory is not deployed on Robinhood Chain.';return;}
+    btn.disabled=true;st.className='sig-status';st.textContent='Preparing Robinhood Chain deployment\u2026';
+    var name=($('f-name')?$('f-name').value:'').trim()||'Untitled';
+    var sym=($('f-symbol')?$('f-symbol').value:'').trim().toUpperCase()||($('t-sym')?$('t-sym').value:'').trim().toUpperCase();
+    var supply=+($('f-cap')?$('f-cap').value:0)||0;
+    if(!sym){btn.disabled=false;st.textContent='Collection symbol is required.';return;}
+    if(!/^[A-Z0-9]{2,12}$/.test(sym)){btn.disabled=false;st.textContent='Use 2-12 uppercase letters or numbers for the collection symbol.';return;}
+    if(supply<10||supply>1000){btn.disabled=false;st.textContent='Supply must be between 10 and 1,000.';return;}
+    var paidOn=($('f-paid')&&$('f-paid').checked);
+    var startPrice=paidOn?((+($('f-price')?$('f-price').value:0))||0):0;
+    if(paidOn&&startPrice<=0){btn.disabled=false;st.className='sig-status';st.textContent='Enter a starting mint price above 0 ETH.';return;}
+    var selectedCurve=window.__curve||'Fixed';
+    var step=0;if(paidOn&&(window.__curve||'')==='Linear')step=(+($('cInc')?$('cInc').value:0))||0;
+    var royalty=Math.round(((+($('f-roy')?$('f-roy').value:0))||0)*100);
+    try{
+      st.textContent='Verifying NFT Factory V20…';
+      await window.AuronNFTWeb3.assertFactoryV20();
+      var _arts=(window.__nftArts||[]).slice(0,supply);
+      if(!_arts.length)throw new Error('Upload all NFT artwork before creating the collection.');
+      st.textContent='Uploading permanent NFT media before wallet signature…';
+      var _uploaded=new Array(_arts.length),_coverThumb='';
+      for(var _i=0;_i<_arts.length;_i+=4){
+        var _batch=_arts.slice(_i,_i+4);
+        var _done=await Promise.all(_batch.map(function(src){
+          if(/^https?:\/\//i.test(String(src||'')))return Promise.resolve({url:src,thumbUrl:src});
+          return window.AuronNFTWeb3.uploadImage(src,{maxFull:1920,maxThumb:640,fullQuality:.90,thumbQuality:.84});
+        }));
+        _done.forEach(function(v,j){_uploaded[_i+j]=v.url;window.__nftThumbs=window.__nftThumbs||[];window.__nftThumbs[_i+j]=v.thumbUrl||v.url;if((_i+j)===0)_coverThumb=v.thumbUrl||v.url;});
+        st.textContent='Uploading permanent NFT media… '+Math.min(_i+4,_arts.length)+'/'+_arts.length;
+      }
+      window.__nftArts=_uploaded;window.__nftArt=_uploaded[0]||'';
+      if(window.__mysteryMedia&&!/^https?:\/\//i.test(String(window.__mysteryMedia||''))){
+        st.textContent='Uploading permanent collection cover…';
+        var _m=await window.AuronNFTWeb3.uploadImage(window.__mysteryMedia,{maxFull:1920,maxThumb:640,fullQuality:.90,thumbQuality:.84});
+        window.__mysteryMedia=_m.url;
+      }
+      var _metadata={name:name,symbol:sym,collection_symbol:sym,description:($('f-desc')?$('f-desc').value:''),image:window.__nftArt,cover_image:window.__mysteryMedia||window.__nftArt,item_images:_uploaded,standard:'ERC1155',collection_type:'bonding',supply:supply,bonding_curve:{type:selectedCurve,start_price_eth:startPrice,increment_eth:step,step_every:+($('cStep')?$('cStep').value:0)||0,step_increase_eth:+($('cIncS')?$('cIncS').value:0)||0,growth_pct:+($('cGrow')?$('cGrow').value:0)||0},creator_fee_bps:Math.max(150,Math.min(500,Math.round(((+$('t-fee').value)||1.5)*100))),allocation:{liquidity_bps:6000,airdrop_bps:1000,burn_bps:2000,vesting_bps:1000}};
+      st.textContent='Uploading permanent metadata…';
+      var _bOrigin=(window.location&&window.location.origin)||'';
+      var _bSlug=String(name||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+      if(_bOrigin&&_bSlug)_metadata.external_url=_bOrigin+'/collection.html?c='+_bSlug;
+      if(window.__mysteryIsVid&&window.__mysteryMedia&&/^https?:\/\//i.test(String(window.__mysteryMedia||'')))_metadata.animation_url=window.__mysteryMedia;
+      var _metadataUrl=await window.AuronNFTWeb3.uploadMetadata(_metadata);
+      if(!/^https?:\/\//i.test(String(_metadataUrl||'')))throw new Error('Upload failed. Check your connection and try again.');
+      st.textContent='Media verified. Confirm collection deployment in wallet…';
+      var _maxWallet=Math.max(0,Math.min(supply,Math.floor(+($('f-maxwallet')?$('f-maxwallet').value:0)||0)));
+      var _dur=String($('f-dur')?$('f-dur').value:'7'),_mintEndsAt=0;
+      if(_dur==='custom'){
+        var _custom=String($('f-durdate')?$('f-durdate').value:'');
+        _mintEndsAt=_custom?Math.floor(new Date(_custom+'T23:59:59').getTime()/1000):0;
+      }else _mintEndsAt=Math.floor(Date.now()/1000)+(Math.max(1,+_dur||7)*86400);
+      if(!_mintEndsAt||_mintEndsAt<=Math.floor(Date.now()/1000)){throw new Error('Listing expiration must be in the future.');}
+      var deployed=await window.AuronNFTWeb3.createBondingCollection({name:name,symbol:sym,maxSupply:supply,startPriceEth:startPrice,priceStepEth:step,maxPerWallet:_maxWallet,mintEndsAt:_mintEndsAt,royaltyBps:royalty,uri:_metadataUrl});
+      try{var _tbOrigin=(window.location&&window.location.origin)||'';if(_tbOrigin&&deployed&&deployed.collection&&window.AuronNFTWeb3.setBondingTokenBaseURI){await window.AuronNFTWeb3.setBondingTokenBaseURI({collection:deployed.collection,tokenBase:_tbOrigin+'/api/nft/'+deployed.collection+'/'});}}catch(_tbErr){}
+      st.className='sig-status ok';st.textContent='Collection confirmed on Robinhood Chain.';
+      var out=buildRec();
+      if(_coverThumb)out.rec.thumb=_coverThumb;
+      // Keep every display surface synced: profile logo, banner/cover, collection card, minted item image.
+      out.rec.itemImage=out.rec.art||window.__nftArt||out.rec.itemImage||'';
+      out.rec.imageUri=out.rec.itemImage;
+      out.rec.logoImage=out.rec.logo||out.rec.thumb||out.rec.itemImage||'';
+      out.rec.logo=out.rec.logoImage;
+      out.rec.bannerImage=out.rec.banner||out.rec.mystery||out.rec.itemImage||out.rec.logoImage||'';
+      out.rec.banner=out.rec.bannerImage;
+      out.rec.coverImage=out.rec.bannerImage;
+      out.rec.metadataLabel='Metadata';
+      out.rec.owner=addr;out.rec.creator=addr;out.rec.contract=deployed.collection;
+      out.rec.txHash=deployed.hash;out.rec.chainId=4663;out.rec.onchain=true;out.rec.metadataUrl=_metadataUrl;
+      out.rec.graduated=false;out.rec.graduationReady=false;
+    if(!persist(out.rec)){btn.disabled=false;return;}
+    try{
+      st.textContent='Syncing verified collection data…';
+      var _rarNames=['Common','Rare','Epic','Legendary','Mythic'],_rarPct=[60,25,10,4,1],_mult=[];document.querySelectorAll('.cn-tier-v2 input').forEach(function(el){_mult.push(+el.value||1);});var _cuts=[],_acc=0;_rarPct.forEach(function(p){_acc+=p;_cuts.push(_acc);});var _items=(window.__nftArts||[]).map(function(img,idx){var pct=((idx+0.5)/Math.max(1,(window.__nftArts||[]).length))*100,ri=0;for(var q=0;q<_cuts.length;q++){if(pct<=_cuts[q]){ri=q;break;}}var tier=_rarNames[ri]||'Common',mul=_mult[ri]||1;return {tokenId:String(idx+1),imageUrl:img,thumbnailUrl:(window.__nftThumbs&&window.__nftThumbs[idx])||img,name:name+' #'+String(idx+1),rarityTier:tier,rewardMultiplier:mul,attributes:[{trait_type:'Rarity',value:tier},{trait_type:'Reward Multiplier',value:String(mul)+'x'}],traits:{Rarity:tier,'Reward Multiplier':String(mul)+'x'},minted:false};});
+      var _sync=await fetch('/api/v20/collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chainId:4663,factoryAddress:deployed.factory||window.AuronNFTWeb3.factoryAddress(),collectionAddress:deployed.collection,creatorAddress:addr,txHash:deployed.hash,name:name,symbol:sym,description:out.rec.desc||'',imageUrl:out.rec.logoImage||window.__nftArt,bannerUrl:out.rec.bannerImage||window.__mysteryMedia||window.__nftArt,coverUrl:window.__mysteryMedia||window.__nftArt,metadataUrl:_metadataUrl,hookFeeBps:Math.max(150,Math.min(500,Math.round(((+out.rec.token.fee)||1.5)*100))),metadata:{slug:out.rec.slug,epochs:10,epochDays:10,nftHolderShareBps:8000,tokenHolderShareBps:2000,revealMode:out.rec.revealMode||'end',revealAfterMint:out.rec.revealAfterMint!==false,revealRightAfterMint:out.rec.revealMode==='afterMint'},items:_items})});
+      if(!_sync.ok)throw new Error('SYNC_PENDING');
+      st.className='sig-status ok';st.textContent='Collection and permanent metadata are live.';
+    }catch(_syncErr){out.rec.syncPending=true;persist(out.rec);st.className='sig-status ok';st.textContent='Collection is live on-chain. Data sync will retry.';}
+    window.location.href='/collection?c='+encodeURIComponent(out.rec.slug);
+    }catch(e){
+      btn.disabled=false;st.className='sig-status';st.textContent=e&&e.shortMessage||e&&e.message||'Collection deployment failed.';
+      if(window.AuronNotifyError)window.AuronNotifyError(e);
+    }
+  };
+  window.cnSubmit=function(){window.signAndCreate();};
+})();
+</script>
+
+<script>
+(function(){
+  var fresh=!new URLSearchParams(location.search).get('c');
+  if(!fresh)return;
+  function $(id){return document.getElementById(id)}
+  function clear(){['f-name','t-name','t-sym','f-desc','t-desc'].forEach(function(id){var el=$(id);if(el){el.value='';el.setAttribute('autocomplete','off');}});try{if($('pv-nm'))$('pv-nm').textContent='Collection name';}catch(_){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clear);else clear();
+  setTimeout(clear,300);
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-category-selector.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/auron-create-bonding-stable-v10.js?v=20260730mainnet2"></script>
+</body>
+</html>
+
+<!-- Paid NFT bonding split: 80% Creator, 10% LP / Liquidity Funding, 10% Auron Treasury. Free mint uses single-sided token liquidity. NFT bonding token allocation: default 60% liquidity, 30% vault, 10% creator vesting; vault = 10% total-supply airdrop + 20% native burn. -->

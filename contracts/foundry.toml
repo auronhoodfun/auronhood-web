@@ -1,0 +1,20 @@
+[profile.default]
+src = "src"
+test = "test_DISABLED_DO_NOT_BUILD"
+out = "out"
+cache_path = "cache"
+solc_version = "0.8.26"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+# base-forge users can enable this when simulating Auronhood precompiles:
+# base = true
+remappings = [
+  "base-std/=lib/base-std/src/",
+  "base-std-test/=lib/base-std/test/"
+]
+
+[rpc_endpoints]
+base_sepolia = "http://127.0.0.1:8545"
+base_mainnet = "https://rpc.mainnet.chain.robinhood.com"
+vibenet = "https://rpc.vibes.base.org/"

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Auron V20 — Admin Deployment Status</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+<style>
+  body{min-height:100vh;background:var(--bg);color:var(--txt)}
+  .admin{max-width:900px;margin:0 auto;padding:42px 18px 90px}.hero,.card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:20px;margin-bottom:14px}.hero h1{margin:0 0 8px;font-size:27px}.hero p,.muted{color:var(--muted);line-height:1.55}.badge{display:inline-flex;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font:700 12px var(--mono);margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border:1px solid var(--line);border-radius:15px;padding:12px}.item b{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.mono{font-family:var(--mono);word-break:break-all;font-size:12px}code,pre{font-family:var(--mono);font-size:12px}pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;overflow:auto}.ok{color:#36c98f}.warn{color:#f2b84b}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="admin">
+  <section class="hero">
+    <span class="badge">ADMIN ONLY</span>
+    <h1>Auron V20 Deployment Status</h1>
+    <p>Core contracts are deployed only through the server-side CLI. Public users cannot deploy contracts, configure creator fees, activate liquidity, or record graduations manually.</p>
+  </section>
+  <section class="card">
+    <h2>Platform contracts</h2>
+    <div id="status" class="muted">Reading deployment file…</div>
+    <div class="grid" id="contracts"></div>
+  </section>
+  <section class="card">
+    <h2>Deployment command</h2>
+    <p class="muted">Run from the project root. The private key must exist only in the terminal environment.</p>
+    <pre>export DEPLOYER_PRIVATE_KEY="0x..."
+export ROBINHOOD_RPC="https://rpc.mainnet.chain.robinhood.com"
+npm run deploy:v20</pre>
+    <p class="muted">After deployment, copy the generated addresses into the server environment and the public V20 config. Do not put a private key, Supabase service key, or storage secret in the browser.</p>
+  </section>
+</main>
+<script>
+(async function(){
+  const box=document.getElementById('contracts'),status=document.getElementById('status');
+  try{
+    const r=await fetch('/v20-deployment.json',{cache:'no-store'});
+    if(!r.ok)throw new Error('not deployed');
+    const d=await r.json();
+    const rows=[['Vault Factory',d.auronhoodVaultFactoryV20||d.vaultFactory],['Launch Orchestrator',d.auronhoodLaunchOrchestratorV20||d.launchOrchestrator],['NFT Graduation V20',d.nftGraduationOrchestrator],['Network',d.network||'Robinhood Chain'],['Chain ID',d.chainId],['Deployer',d.deployer]];
+    box.innerHTML=rows.map(([k,v])=>'<div class="item"><b>'+k+'</b><span class="mono">'+(v||'Not deployed')+'</span></div>').join('');
+    status.innerHTML='<span class="ok">Deployment file found.</span>';
+  }catch(e){status.innerHTML='<span class="warn">No V20 deployment file yet. Run the CLI command after completing contract review and tests.</span>';}
+})();
+</script>
+<script>
+(function(){var box=document.createElement('section');box.className='card pad';box.id='treasury-dashboard';box.innerHTML='<h2>Treasury dashboard</h2><div id="treasuryDashBody" class="mono dim">Loading…</div><button class="btn btn-primary" id="treasuryRefresh">Refresh</button>';document.querySelector('main,.wrap,body').appendChild(box);async function load(){var el=document.getElementById('treasuryDashBody');try{var j=await fetch('/api/treasury/status').then(r=>r.json());el.innerHTML='Treasury: '+j.treasury+'<br>Router: '+j.router+'<br>Creator fee hook: '+j.hook+'<br>Marketplace: '+j.marketplace+'<br><a target="_blank" href="https://robinhoodchain.blockscout.com/address/'+j.treasury+'">Open treasury explorer</a>';}catch(e){el.textContent='Treasury status unavailable.';}}document.getElementById('treasuryRefresh').onclick=load;load();})();
+</script></body>
+</html>

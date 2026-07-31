@@ -1,0 +1,59 @@
+/* Auron NFT Item-State Marketplace V8 — small UI patch, not a redesign */
+:root{
+  --nftv8-card: rgba(255,255,255,.055);
+  --nftv8-card-2: rgba(255,255,255,.035);
+  --nftv8-border: rgba(255,255,255,.12);
+  --nftv8-muted: rgba(255,255,255,.58);
+  --nftv8-text: #f7f8fb;
+  --nftv8-btn: rgba(255,255,255,.09);
+  --nftv8-btn-hover: rgba(255,255,255,.14);
+}
+html[data-theme="light"]{
+  --nftv8-card: #fff;
+  --nftv8-card-2: #f7f9fd;
+  --nftv8-border: #dfe6f0;
+  --nftv8-muted: #647084;
+  --nftv8-text: #0e1320;
+  --nftv8-btn: #eef2f7;
+  --nftv8-btn-hover: #e6ebf3;
+}
+
+.auron-market-v8{border:1px solid var(--nftv8-border);border-radius:22px;background:var(--nftv8-card);padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.auron-market-v8-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;font-weight:900;font-size:18px;color:var(--nftv8-text)}
+.auron-market-v8-chain{font-size:13px;font-weight:600;color:var(--nftv8-muted)}
+.auron-market-v8-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.auron-market-v8-cell{border:1px solid var(--nftv8-border);border-radius:16px;background:var(--nftv8-card-2);padding:14px 16px;min-height:74px}
+.auron-market-v8-label{font-size:12px;font-weight:800;color:var(--nftv8-muted);margin-bottom:8px}
+.auron-market-v8-value{font-size:18px;font-weight:900;color:var(--nftv8-text);word-break:break-word}
+.auron-market-v8-pricebox{border:1px solid var(--nftv8-border);border-radius:16px;background:var(--nftv8-card-2);padding:16px;margin:14px 0}
+.auron-market-v8-price{font-size:28px;font-weight:900;color:var(--nftv8-text);margin-top:4px}
+.auron-market-v8-form{border:1px solid var(--nftv8-border);border-radius:18px;background:var(--nftv8-card-2);padding:16px;margin-top:14px}
+.auron-market-v8-form-title{font-size:14px;font-weight:800;color:var(--nftv8-muted);margin-bottom:10px}
+.auron-market-v8-inputrow{display:flex;align-items:center;border:1px solid var(--nftv8-border);border-radius:16px;background:var(--nftv8-card);height:54px;overflow:hidden}
+.auron-market-v8-inputrow input{flex:1;border:0;background:transparent;color:var(--nftv8-text);font-size:20px;font-weight:800;padding:0 16px;outline:none;min-width:0}
+.auron-market-v8-suffix{padding:0 16px;font-size:14px;font-weight:900;color:var(--nftv8-muted)}
+.auron-market-v8-note{font-size:13px;color:var(--nftv8-muted);line-height:1.45;margin-top:10px}
+.auron-market-v8-btn{width:100%;height:52px;border:1px solid var(--nftv8-border);border-radius:16px;background:var(--nftv8-btn);color:var(--nftv8-text);font-weight:900;font-size:15px;cursor:pointer;margin-top:12px;transition:background .18s,transform .18s,border-color .18s}
+.auron-market-v8-btn:hover{background:var(--nftv8-btn-hover);transform:translateY(-1px)}
+.auron-market-v8-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.auron-market-v8-status{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--nftv8-muted);background:var(--nftv8-card-2);border:1px solid var(--nftv8-border)}
+.auron-market-v8-status.ok{color:#15b981}.auron-market-v8-status.err{color:#ef4444}.auron-market-v8-status.hide{display:none}
+
+.auron-rarity-v8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.auron-rarity-v8 .nd-trait{border:1px solid var(--nftv8-border)!important;background:var(--nftv8-card-2)!important;border-radius:14px!important;padding:12px!important}
+
+.nfc.is-listed{order:-10;border-color:rgba(130,140,160,.45)!important}
+.nfc .listed-badge,.auron-card-listed-badge{display:inline-flex;align-items:center;gap:4px;margin-left:8px;border:1px solid var(--nftv8-border);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;color:var(--nftv8-muted);background:var(--nftv8-card-2)}
+.nfc-action{margin-top:10px;border:1px solid var(--nftv8-border);border-radius:14px;background:var(--nftv8-btn);padding:10px 12px;text-align:center;font-weight:900;color:var(--nftv8-text);opacity:0;transform:translateY(4px);transition:.18s}
+.nfc.is-listed:hover .nfc-action{opacity:1;transform:translateY(0)}
+html[data-theme="light"] .nfc-action{background:#edf1f6;color:#0e1320}
+
+.cl-creator-toggle{border:1px solid var(--nftv8-border)!important;background:var(--nftv8-btn)!important;color:var(--nftv8-text)!important;border-radius:14px!important;font-weight:850!important;padding:10px 12px!important}
+.cl-creator-toggle.on{background:var(--nftv8-btn-hover)!important}
+.cl-creator-tools{border:1px solid var(--nftv8-border);background:var(--nftv8-card);border-radius:18px;padding:14px;margin:12px 0}
+.cl-creator-tools.is-hidden{display:none!important}
+.cl-ct-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cl-ct-row input{min-width:130px;height:44px;border:1px solid var(--nftv8-border);border-radius:14px;background:var(--nftv8-card-2);color:var(--nftv8-text);padding:0 12px;font-weight:800}.cl-ct-row button{height:44px;border:1px solid var(--nftv8-border);border-radius:14px;background:var(--nftv8-btn);color:var(--nftv8-text);font-weight:900;padding:0 14px}
+
+@media(max-width:700px){
+  .auron-market-v8{padding:14px;border-radius:18px}.auron-market-v8-grid{grid-template-columns:1fr}.auron-market-v8-price{font-size:23px}.auron-market-v8-btn:hover{transform:none}.nfc-action{opacity:1;transform:none;background:var(--nftv8-btn)}
+}

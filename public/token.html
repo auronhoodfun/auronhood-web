@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('auron-theme');if(t==='rare')t='dark';if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Token</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="explore">
+<main class="wrap" id="tk"><div class="td tk-skel" style="margin-top:30px"><div><div class="card skel-pad"><span class="skel skel-av-lg"></span><span class="skel skel-line" style="width:45%"></span><span class="skel skel-line" style="width:28%"></span></div><div class="card skel-pad" style="margin-top:18px"><span class="skel skel-box" style="aspect-ratio:auto;min-height:300px;width:100%"></span></div></div><div><div class="card skel-pad"><span class="skel skel-line" style="width:55%"></span><span class="skel skel-line"></span><span class="skel skel-line" style="width:80%"></span></div></div></div></main>
+
+<!-- Auron scripts (classic, dependency order; main.js last) -->
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<!-- Official Privy login modal (React via CDN) -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/stocks.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auron-web3.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/stock-trade.js?v=20260730mainnet2"></script>
+<script src="assets/js/web3/token-rewards-v19.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/auron-clean-console.js?v=20260714fix2"></script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+AURON.ready.then(()=>{
+  const id=new URLSearchParams(location.search).get('t');
+  const tk=AURON.get(id);
+  const root=document.getElementById('tk');
+  if(!tk){
+    // ROBINHOOD FIX (2026-07-13): server-indexed tokens load async after AURON.ready,
+    // so first paint can miss them. Wait for the token list once, then re-render.
+    var retryKey='tk-retry-'+String(id||'');
+    if(id&&!sessionStorage.getItem(retryKey)){
+      try{sessionStorage.setItem(retryKey,'1');}catch(e){}
+      root.innerHTML='<div class="empty" style="margin-top:30px">Syncing on-chain data…</div>';
+      window.addEventListener('auron-tokens-changed',function(){location.reload();},{once:true});
+      setTimeout(function(){if(AURON.get(id))location.reload();},2500);
+      return;
+    }
+    root.innerHTML='<div class="empty" style="margin-top:30px">Token not found.</div>';return;
+  }
+  if(id){try{sessionStorage.removeItem('tk-retry-'+String(id));}catch(e){}}
+  const GTH={headers:{'Accept':'application/json;version=20230203'}};
+  const GT='https://api.geckoterminal.com/api/v2/networks/base';
+  const chartSrc=tk.pool?('https://www.geckoterminal.com/base/pools/'+tk.pool+'?embed=1&info=0&swaps=0'):null;
+  const isChainTok=!!(tk.isUser||tk.onchain);
+  root.innerHTML=`
+  <div class="row" style="margin:22px 0 4px;gap:8px;font-size:13px"><a href="/index" class="muted">Explore</a><span class="dim">/</span><span>${tk.name}</span> ${(window.tokenTags?tokenTags(tk):(tk.auron?AUR_TAG:''))}</div>
+  <div class="td">
+    <div>
+      <div class="card"><div class="td-head">${avatar(tk,'av')}
+        <div style="flex:1"><div class="row" style="gap:10px"><h1>${tk.name}</h1>${(tk.official&&window.verifiedCheck)?verifiedCheck(18):''}<span class="badge">$${tk.symbol}</span><span class="born-inline">${bornBadge(tk)}</span>${tk.auronhood?'<span class="badge" id="auronhood-trading-badge">Checking trading…</span>':''}</div>
+          <div class="row" style="gap:14px;margin-top:6px"><span id="tk-price" class="mono" style="font-size:20px;font-weight:700">${isChainTok?'…':fmtPrice(tk.price)}</span><span id="tk-chg" class="mono ${isChainTok?'':chgCls(tk.h24)}" style="font-weight:700">${isChainTok?'—':fmtChg(tk.h24)}</span></div>
+          <div class="ca-row"><span class="ca-l">${t('contractAddress')}</span><span class="ca-v mono">${tk.address.slice(0,6)}…${tk.address.slice(-4)}</span><button class="ca-copy" onclick="copyCA(this,'${tk.address}')" title="${t('copy')}">${IC.copy}</button></div>
+          ${(tk.auron&&tk.creator)?`<div class="ca-row"><span class="ca-l">${t('creator')}</span><span class="ca-v mono">${tk.creatorName?tk.creatorName:(tk.creator.slice(0,6)+'…'+tk.creator.slice(-4))}</span><button class="ca-copy" onclick="copyCA(this,'${tk.creator}')" title="${t('copy')}">${IC.copy}</button></div>`:''}</div>
+        <div class="socials" id="tk-socials"><span class="dim mono" style="font-size:11px">…</span></div></div>
+        <div class="metrics">
+          <div class="metric"><div class="l">Market Cap</div><div class="v" id="m-mc">${isChainTok?'…':fmtUsd(tk.mc)}</div></div>
+          <div class="metric"><div class="l">24h Volume</div><div class="v" id="m-vol">${isChainTok?'—':fmtUsd(tk.vol)}</div></div>
+          <div class="metric"><div class="l">Liquidity</div><div class="v" id="m-liq">${isChainTok?'—':fmtUsd(tk.liq)}</div></div>
+          <div class="metric"><div class="l">Holders</div><div class="v" id="m-trading">${tk.holders==null?'—':fmtNum(tk.holders)}</div></div>
+        </div></div>
+      <div class="card" style="margin-top:18px;padding:18px">
+        <div class="row between mb16"><b style="font-family:var(--display)">Price chart</b><span class="badge">${baseSVG(12)} Robinhood</span></div>
+        <div class="chartbox">${chartSrc?('<iframe src="'+chartSrc+'" title="'+tk.symbol+' chart" frameborder="0" allow="clipboard-write" allowfullscreen loading="lazy" style="width:100%;height:100%;border:0"></iframe>'):'<div class="dim" style="padding:48px 0;text-align:center">Chart will appear after the pool is indexed.</div>'}</div>
+        <div class="row" style="gap:22px;margin-top:14px"><span class="mono dim" style="font-size:12px">1H <span id="tk-h1" class="${isChainTok?'':chgCls(tk.h1)}">${isChainTok?'—':fmtChg(tk.h1)}</span></span><span class="mono dim" style="font-size:12px">6H <span id="tk-h6" class="${isChainTok?'':chgCls(tk.h6)}">${isChainTok?'—':fmtChg(tk.h6)}</span></span><span class="mono dim" style="font-size:12px">24H <span id="tk-h24" class="${isChainTok?'':chgCls(tk.h24)}">${isChainTok?'—':fmtChg(tk.h24)}</span></span><span class="mono dim" style="font-size:12px">Age ${fmtAge(tk.ageMs)}</span></div>
+      </div>
+      <div class="td-lr" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px">
+        <div class="card"><div class="pad"><b style="font-family:var(--display)">About</b><p class="muted" id="tk-about" style="margin-top:8px;font-size:13.5px"><span class="skel skel-line"></span><span class="skel skel-line" style="width:80%"></span></p>
+          <div class="row" style="gap:10px;margin-top:12px;flex-wrap:wrap"><span class="badge">${baseSVG(12)} Robinhood</span><span class="badge mono">${tk.address.slice(0,6)}…${tk.address.slice(-4)}</span>${tk.auron?'<span class="badge" style="color:var(--accent);border-color:var(--accent)">Auron Launch</span>':''}</div></div></div>
+        <div class="card"><div class="pad" style="padding-bottom:0"><b style="font-family:var(--display)">Activity</b></div><table class="htable"><thead><tr><th>Type</th><th>Address</th><th class="r">Price</th><th class="r">Value</th><th class="r">Time</th></tr></thead><tbody id="tk-trades"><tr><td colspan="5" style="padding:11px 14px"><span class="skel skel-line"></span></td></tr><tr><td colspan="5" style="padding:11px 14px"><span class="skel skel-line"></span></td></tr><tr><td colspan="5" style="padding:11px 14px"><span class="skel skel-line"></span></td></tr></tbody></table></div>
+      </div>
+    </div>
+    <div>
+      <div class="card pad trade">
+        <div class="trade-top">
+          <div class="tabs"><button class="buy on" onclick="tdSide('buy')" id="td-buy">Buy</button><button class="sell" onclick="tdSide('sell')" id="td-sell">Sell</button></div>
+          <button class="slip-gear" id="slipGear" onclick="toggleSlip(event)" title="Slippage settings" aria-label="Slippage settings">${IC.settings}</button>
+          <div class="slip-pop" id="slipPop">
+            <div class="slip-row"><span class="slip-l">Max slippage</span><span class="slip-info" data-sliptip="Protects you from unexpected price changes. If the execution price moves beyond your slippage limit, the trade won't be completed."><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg></span></div>
+            <div class="slip-ctrl"><button class="slip-auto on" id="slipAuto" onclick="slipAutoSet()">AUTO</button><input id="slipVal" class="slip-input" value="1" inputmode="decimal" oninput="slipManual()"><span class="slip-pct">%</span></div>
+          </div>
+        </div>
+        <div class="amount"><div class="row between"><span class="mono dim" style="font-size:11px">YOU PAY</span><span class="mono dim" id="td-bal" style="font-size:11px">Balance 0.00</span></div><div class="row" style="gap:8px"><input value="0.1" id="td-in"><span class="mono pay-cur" id="td-pay-cur" onclick="tdPayMenu(event)" style="cursor:pointer">${ethSVG(14)} ETH <span style="opacity:.55;font-size:10px">▾</span></span></div></div>
+        <div class="chips" id="td-chips"><button onclick="tdSet('0.01')">0.01</button><button onclick="tdSet('0.05')">0.05</button><button onclick="tdSet('0.1')">0.1</button><button onclick="tdSet('0.5')">0.5</button><button onclick="tdSet('1')">1</button></div><div class="flip-wrap"><button class="flip-btn" onclick="tdFlip()" title="Flip direction" aria-label="Flip buy and sell"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4v15"/><path d="M20.5 15.5 17 19l-3.5-3.5"/><path d="M7 20V5"/><path d="M3.5 8.5 7 5l3.5 3.5"/></svg></button></div>
+        <div class="amount"><div class="row between"><span class="mono dim" style="font-size:11px">YOU RECEIVE ≈</span></div><div class="row" style="gap:8px"><input id="td-out" readonly><span class="mono" style="font-weight:700" id="td-out-cur">$${tk.symbol}</span></div></div><div id="td-fee-info" class="mono dim" style="font-size:11px;margin:-2px 0 8px;display:flex;justify-content:flex-end;gap:10px"><span>LP fee 1%</span></div>
+        <button class="btn btn-primary btn-lg" id="td-cta" style="width:100%;margin-top:4px" onclick="tdSwap(this)">Connect Wallet</button>
+        <div id="td-err" class="swap-err" hidden></div>
+      </div>
+    </div>
+  </div>`;
+  window.__buyTk=tk;
+  document.getElementById('td-in').oninput=tdCalc;tdCalc();tdBal();try{window.addEventListener('auron:wallet',function(){try{tdBal();}catch(e){}try{refreshCreatorFeeCard(tk.address);}catch(e){}try{renderAuronPanels(tk,root);}catch(e){}});}catch(e){}
+  try{window.addEventListener('auron-trades-changed',function(){try{renderLocalTrades();auronhoodApplyMetrics(window.__buyTk,null);}catch(e){}});}catch(e){}
+  try{setTimeout(function(){renderLocalTrades();if(window.AuronWeb3)hydrateChain();},800);}catch(e){}
+  try{renderAuronPanels(tk,root);}catch(e){}
+  try{if(window.AuronWallet&&AuronWallet().connected){var _cta=document.getElementById('td-cta');if(_cta)_cta.textContent='Swap';}}catch(e){}
+
+  /* real description + social links */
+  fetch(GT+'/tokens/'+tk.address+'/info',GTH).then(r=>r.json()).then(j=>{
+    const a=(j.data&&j.data.attributes)||{};
+    const about=document.getElementById('tk-about');if(about)about.textContent=a.description||tk.description||'No description available.';
+    const links=[];
+    if(a.twitter_handle)links.push(['x','https://x.com/'+String(a.twitter_handle).replace(/^@/,'')]);
+    if(a.telegram_handle)links.push(['tg','https://t.me/'+String(a.telegram_handle).replace(/^@/,'')]);
+    if(a.websites&&a.websites[0])links.push(['globe',a.websites[0]]);
+    if(a.discord_url)links.push(['dc',a.discord_url]);
+    const sc=document.getElementById('tk-socials');if(sc)sc.innerHTML=links.length?links.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+IC[l[0]]+'</a>').join(''):'<span class="dim mono" style="font-size:11px">No links</span>';
+  }).catch(()=>{const about=document.getElementById('tk-about');if(about)about.textContent=tk.description||'No description available.';const sc=document.getElementById('tk-socials');if(sc)sc.innerHTML='<span class="dim mono" style="font-size:11px">No links</span>';});
+
+  /* real live trades */
+  if(tk.pool){fetch(GT+'/pools/'+tk.pool+'/trades',GTH).then(r=>r.json()).then(j=>{
+    const rows=(j.data||[]).slice(0,15).map(d=>{const a=d.attributes||{};const buy=(a.kind||'')==='buy';const price=+a.price_to_in_usd||+a.price_from_in_usd||0;const val=+a.volume_in_usd||0;const ts=a.block_timestamp?Date.parse(a.block_timestamp):Date.now();
+      var maker=a.tx_from_address||a.from_address||a.maker||a.trader||'';return '<tr><td class="'+(buy?'pos':'neg')+'" style="font-family:var(--display);font-weight:700">'+(buy?'Buy':'Sell')+'</td><td>'+auronhoodAddrLink(maker)+'</td><td class="r mono">'+fmtPrice(price)+'</td><td class="r mono">'+fmtUsd(val)+'</td><td class="r dim">'+fmtAge(ts)+'</td></tr>';}).join('');
+    const tb=document.getElementById('tk-trades');if(tb)tb.innerHTML=rows||'<tr><td colspan="5" class="dim" style="padding:18px;text-align:center">No recent trades.</td></tr>';
+  }).catch(()=>{const tb=document.getElementById('tk-trades');if(tb)tb.innerHTML='<tr><td colspan="5" class="dim" style="padding:18px;text-align:center">Trades unavailable right now.</td></tr>';});}
+  else{renderLocalTrades();}
+  whenWeb3(function(){
+    hydrateChain();
+    if(window.__auronhoodStatsTicker)clearInterval(window.__auronhoodStatsTicker);
+    window.__auronhoodStatsTicker=setInterval(hydrateChain,12000);
+  });
+});
+function whenWeb3(cb,tries){tries=tries||0;if(window.AuronWeb3&&window.AuronWeb3.tokenStats)return cb();if(tries>8)return cb();setTimeout(function(){whenWeb3(cb,tries+1);},500);}
+function setChg(id,v){var el=document.getElementById(id);if(!el)return;if(v==null){el.textContent='—';el.className=(el.className||'').replace(/\b(pos|neg|up|dn)\b/g,'').trim();return;}el.textContent=(window.fmtChg?fmtChg(v):(v.toFixed(2)+'%'));el.className='mono '+(window.chgCls?chgCls(v):'');}
+
+function auronhoodCompactUsd(n){
+  n=+n||0;if(!(n>0))return '—';
+  if(n<0.01)return '<$0.01';
+  var u=[['T',1e12],['B',1e9],['M',1e6],['K',1e3]];
+  for(var i=0;i<u.length;i++){if(n>=u[i][1])return '$'+(n/u[i][1]).toLocaleString('en-US',{maximumFractionDigits:2})+u[i][0];}
+  return '$'+n.toLocaleString('en-US',{maximumFractionDigits:6});
+}
+function auronhoodUsdMetric(n){return auronhoodCompactUsd(n);}
+function auronhoodPriceMetric(n){n=+n||0;if(!(n>0))return '—';return (window.fmtPrice?fmtPrice(n):('$'+n.toPrecision(6)));}
+function auronhoodAllLocalTrades(tk){
+  var addr=String((tk&&tk.address)||'').toLowerCase();
+  var sym=String((tk&&tk.symbol)||'').replace(/^\$/,'').toUpperCase();
+  var out=[];
+  try{
+    // shared server trades (all users) merged with this browser's local trades, deduped by hash
+    var _srv=(window.__auronServerTrades||[]);
+    var _loc=JSON.parse(localStorage.getItem('auron-trades-v1')||'[]')||[];
+    var _seen={},a=[];
+    _srv.concat(Array.isArray(_loc)?_loc:[]).forEach(function(t){var h=String(t.hash||'').toLowerCase();if(h&&_seen[h])return;if(h)_seen[h]=1;a.push(t);});
+    (Array.isArray(a)?a:[]).forEach(function(x){
+      var xa=String(x.addr||'').toLowerCase();
+      var xs=String(x.sym||'').replace(/^\$/,'').toUpperCase();
+      if((addr&&xa===addr)||(!xa&&sym&&xs===sym))out.push(x);
+    });
+  }catch(e){}
+  try{
+    var b=JSON.parse(localStorage.getItem('auron-trades')||'[]')||[];
+    (Array.isArray(b)?b:[]).forEach(function(x){
+      var xa=String(x.addr||'').toLowerCase();
+      var xs=String(x.sym||'').replace(/^\$/,'').toUpperCase();
+      if((addr&&xa===addr)||(!xa&&sym&&xs===sym)){
+        var eth=+x.eth||0,tok=+x.tokens||+x.amt||0,px=+x.px||0;
+        if(!(eth>0)&&(+x.val||0)>0&&window.AuronEthUsd)eth=(+x.val)/(+AuronEthUsd()||1);
+        out.push({addr:addr,sym:sym,side:String(x.side||'buy').toLowerCase()==='sell'?'sell':'buy',eth:eth,tokens:tok,px:px,ts:+x.ts||+x.t||Date.now(),hash:x.hash||x.tx||null});
+      }
+    });
+  }catch(e){}
+  var seen={},ded=[];
+  out.sort(function(a,b){return (+b.ts||0)-(+a.ts||0);}).forEach(function(x){
+    var key=(x.hash?String(x.hash).toLowerCase():'')||[x.side,x.addr,x.sym,Math.round((+x.ts||0)/1000),(+x.eth||0).toPrecision(8),(+x.tokens||0).toPrecision(8)].join('|');
+    if(seen[key])return;seen[key]=1;ded.push(x);
+  });
+  return ded;
+}
+function auronhoodLocalTradeStats(tk){
+  var out={lastPx:0,vol24:0,count24:0,lastTs:0};
+  try{
+    var arr=auronhoodAllLocalTrades(tk);
+    var eu=(window.AuronEthUsd&&+AuronEthUsd())||1577;
+    var cut=Date.now()-86400000;
+    arr.forEach(function(x){
+      var eth=+x.eth||0,tok=+x.tokens||0,px=+x.px||0,ts=+x.ts||0;
+      if(!(px>0)&&eth>0&&tok>0&&eu>0)px=eth/tok*eu;
+      if(px>0&&(!out.lastTs||ts>out.lastTs)){out.lastPx=px;out.lastTs=ts;}
+      if(ts>=cut){out.vol24+=Math.max(0,eth*eu);out.count24++;}
+    });
+  }catch(e){}
+  return out;
+}
+function auronhoodStartMcap(tk){
+  var n=0;
+  try{n=+(tk&&tk.startMcap)||+(tk&&tk.startMarketCap)||+(tk&&tk.launchMcap)||0;}catch(e){}
+  // Existing Robinhood launches created before this UI field may only have the form value on mcap.
+  if(!(n>0)&&tk&&tk.auronhood){
+    var raw=+(tk.mcap||0);
+    if(raw>0&&raw<1000000000000)n=raw;
+  }
+  if(!(n>0)&&tk&&tk.auronhood)n=10*((window.AuronEthUsd&&+window.AuronEthUsd())||3500);
+  return Math.max(0,n);
+}
+function auronhoodLaunchPriceUsd(tk,stats){
+  var sup=auronhoodSupplyNum(tk,stats);
+  var mc=auronhoodStartMcap(tk);
+  return (mc>0&&sup>0)?mc/sup:0;
+}
+function auronhoodResolvedMetrics(tk,stats){
+  var local=auronhoodLocalTradeStats(tk);
+  var sup=auronhoodSupplyNum(tk,stats);
+  var startMc=auronhoodStartMcap(tk);
+  var startPx=auronhoodLaunchPriceUsd(tk,stats);
+  var px=0,mc=0,fdv=0,liq=0;
+  if(stats&&stats.ok&&stats.priceUsd>0&&sup>0){
+    px=+stats.priceUsd;
+    fdv=(+stats.fdvUsd>0)?+stats.fdvUsd:px*sup;
+    mc=(+stats.mcUsd>0)?+stats.mcUsd:fdv;
+    liq=(+stats.liquidityUsd>0)?+stats.liquidityUsd:0;
+  }else if(tk&&tk.liveStatsAt&&tk.price>0&&tk.mc>0){
+    px=+tk.price;
+    mc=px*sup;
+    fdv=px*sup;
+    liq=(+tk.liq>0)?+tk.liq:0;
+  }else if(tk&&tk.auronhood&&!tk.tradingActive&&!tk.liquidityActive&&startMc>0&&startPx>0){
+    // Use the launch value only until the live pool can provide a price.
+    px=startPx;
+    fdv=startMc;
+    mc=startMc;
+    liq=0;
+  }else{
+    px=(stats&&stats.priceUsd>0)?+stats.priceUsd:(local.lastPx>0?local.lastPx:(+tk.price||0));
+    fdv=(px>0&&sup>0)?px*sup:0;
+    mc=fdv*(auronhoodBps(tk,'liquidity',6000)/10000);
+    liq=0;
+  }
+  var vol=local.vol24>0?local.vol24:0;
+  return {priceUsd:px,supply:sup,mcUsd:mc,fdvUsd:fdv,liqUsd:liq,volUsd:vol,count24:local.count24,launchMcap:startMc};
+}
+function auronhoodApplyMetrics(tk,stats){
+  if(stats&&stats.ok&&stats.priceUsd>0)window.__auronhoodLiveStats=stats;
+  else if(window.__auronhoodLiveStats)stats=window.__auronhoodLiveStats;
+  var m=auronhoodResolvedMetrics(tk,stats||null);
+  var pe=document.getElementById('tk-price');if(pe)pe.textContent=m.priceUsd>0?auronhoodPriceMetric(m.priceUsd):'—';
+  var mc=document.getElementById('m-mc');if(mc)mc.textContent=auronhoodUsdMetric(m.mcUsd);
+  var vol=document.getElementById('m-vol');if(vol)vol.textContent=m.volUsd>0?auronhoodUsdMetric(m.volUsd):'—';
+  var liq=document.getElementById('m-liq');if(liq)liq.textContent=m.liqUsd>0?auronhoodUsdMetric(m.liqUsd):'—';
+  if(m.priceUsd>0){
+    tk.price=m.priceUsd;tk.mc=m.mcUsd;tk.fdv=m.fdvUsd;tk.liq=m.liqUsd;tk.vol=m.volUsd;tk.txns=m.count24;tk.traders=Math.max(+tk.traders||0,1);
+    try{if(window.AURON&&AURON.updateUserToken)AURON.updateUserToken(tk.address,{price:m.priceUsd,mc:m.mcUsd,fdv:m.fdvUsd,liq:m.liqUsd,vol:m.volUsd,txns:m.count24,traders:Math.max(+tk.traders||0,1),h24:0,liveStatsAt:Date.now(),statsSource:(stats&&stats.source)||'v4-slot0',liquidityActive:!!tk.liquidityActive,tradingActive:!!tk.tradingActive});}catch(e){}
+  }
+}
+
+function auronhoodSetTradingUi(tk){
+  var live=!!(tk&&(tk.tradingActive||tk.liquidityActive))&&!auronhoodTradingReason(tk);
+  var holders=(tk&&tk.holders!=null)?(+tk.holders||0):null;
+  var badge=document.getElementById('auronhood-trading-badge');
+  if(badge){badge.textContent='Holder';badge.style.color='var(--accent)';badge.style.borderColor='var(--accent)';}
+  var mt=document.getElementById('m-trading');if(mt)mt.textContent=holders==null?'—':holders.toLocaleString('en-US');
+  var st=document.getElementById('auronhood-trading-status');if(st)st.textContent=live?'Trading Active':'Preparing Liquidity';
+}
+function auronhoodSupplyNum(tk,stats){
+  if(stats&&stats.supply>0)return +stats.supply;
+  return +String((tk&&tk.supply)||'1000000000').replace(/,/g,'')||1000000000;
+}
+function auronhoodLiquidityUsd(tk,stats){
+  var px=stats&&stats.priceUsd>0?+stats.priceUsd:+(tk&&tk.price)||0;
+  var sup=auronhoodSupplyNum(tk,stats);
+  var bps=auronhoodBps(tk,'liquidity',6000);
+  var active=!!(tk&&(tk.liquidityActive||tk.tradingActive));
+  if(!(px>0)||!(sup>0))return active?null:0;
+  return px*sup*((+bps||0)/10000);
+}
+function auronhoodPolishStats(tk,stats){
+  if(!tk)return;
+  auronhoodSetTradingUi(tk);
+}
+async function hydrateChain(){
+  var tk=window.__buyTk;if(!tk||!(tk.isUser||tk.onchain))return;
+  if(window.__auronhoodHydrating)return;
+  window.__auronhoodHydrating=true;
+  try{
+  var W3=window.AuronWeb3;
+  if(W3&&W3.auronhoodLiquidityState&&tk.auronhood){
+    try{
+      var liq=await W3.auronhoodLiquidityState(tk.address);
+      if(liq&&liq.active){
+        tk.liquidityActive=true;tk.tradingActive=true;tk.liquidityPool=liq.poolId||tk.liquidityPool||'';
+        var btn=document.getElementById('td-cta');var err=document.getElementById('td-err');
+        if(btn){btn.disabled=false;btn.textContent=(window.AuronWallet&&AuronWallet().connected)?'Swap':'Connect Wallet';}
+        if(err){err.hidden=true;err.textContent='';}
+      }else if(tk.auronhood){
+        var err2=document.getElementById('td-err');
+        if(err2){err2.hidden=false;err2.textContent='Trading unlocks after liquidity activation.';}
+      }
+    }catch(e){}
+  }
+  auronhoodSetTradingUi(tk);
+  if(typeof tdCalc==='function')tdCalc();
+  var statsReader=(tk.fairStock&&window.AuronStockTrade&&window.AuronStockTrade.coinStats)
+    ?function(){return window.AuronStockTrade.coinStats(tk.address,tk.pairSymbol||tk.pairAddress);}
+    :(W3&&W3.tokenStats?function(){return W3.tokenStats(tk.address);}:null);
+  if(statsReader){
+    try{
+      var s=await statsReader();
+      if(s&&s.ok&&s.priceUsd>0&&window.AURON&&AURON.recordPrice)AURON.recordPrice(tk.address,s.priceUsd);
+      auronhoodApplyMetrics(tk,s||null);
+      auronhoodPolishStats(tk,s||null);
+    }catch(e){
+      auronhoodApplyMetrics(tk,null);
+      auronhoodPolishStats(tk,null);
+    }
+  }else{
+    auronhoodApplyMetrics(tk,null);
+    auronhoodPolishStats(tk,null);
+  }
+  try{if(window.AURON&&AURON.changePct){setChg('tk-h1',AURON.changePct(tk.address,3600e3));setChg('tk-h6',AURON.changePct(tk.address,6*3600e3));var c24=AURON.changePct(tk.address,24*3600e3);setChg('tk-h24',c24);setChg('tk-chg',c24);}}catch(e){}
+  }finally{window.__auronhoodHydrating=false;}
+}
+
+function auronhoodShortAddr(a){a=String(a||'');return /^0x[0-9a-fA-F]{40}$/.test(a)?(a.slice(0,6)+'…'+a.slice(-4)):'—';}
+function auronhoodAddrLink(a){a=String(a||'');if(!/^0x[0-9a-fA-F]{40}$/.test(a))return '<span class="dim mono">—</span>';return '<a class="mono" href="/portfolio?a='+encodeURIComponent(a)+'" title="Open profile" style="font-weight:700;text-decoration:none;color:var(--txt)">'+auronhoodShortAddr(a)+'</a>'; }
+function _tkFetchServerTrades(){
+  fetch('/api/trades?limit=1000',{headers:{'Accept':'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(j&&j.ok&&Array.isArray(j.items)){window.__auronServerTrades=j.items.map(function(t){return {addr:String(t.token_address||'').toLowerCase(),wallet:String(t.wallet_address||'').toLowerCase(),side:t.side,eth:+t.eth_amount||0,tokens:+t.token_amount||0,px:+t.price_usd||0,ts:+new Date(t.created_at)||0,hash:t.tx_hash};});try{renderLocalTrades();}catch(e){}}
+  }).catch(function(){});
+}
+try{_tkFetchServerTrades();setInterval(_tkFetchServerTrades,15000);}catch(e){}
+function renderLocalTrades(){var tk=window.__buyTk;var tb=document.getElementById('tk-trades');if(!tk||!tb)return;var mine=auronhoodAllLocalTrades(tk).filter(function(x){return (+x.eth||0)>0;}).slice(0,15);var eu=(window.AuronEthUsd&&+AuronEthUsd())||1577;var launchPx=auronhoodLaunchPriceUsd(tk,null);if(!mine.length){tb.innerHTML='<tr><td colspan="5" class="dim" style="padding:18px;text-align:center">No trades yet. Buy or sell once to populate activity.</td></tr>';return;}tb.innerHTML=mine.map(function(x){var buy=String(x.side||'buy').toLowerCase()!=='sell';var px=(tk&&tk.auronhood&&launchPx>0)?launchPx:((+x.tokens>0&&+x.eth>0&&eu>0)?(+x.eth/+x.tokens*eu):(+x.px||0));var val=(+x.eth||0)*eu;var wallet=String(x.wallet||'');return '<tr><td class="'+(buy?'pos':'neg')+'" style="font-family:var(--display);font-weight:700">'+(buy?'Buy':'Sell')+'</td><td>'+auronhoodAddrLink(wallet)+'</td><td class="r mono">'+(px>0?fmtPrice(px):'—')+'</td><td class="r mono">'+(val>0?fmtUsd(val):'—')+'</td><td class="r dim">'+fmtAge(+x.ts||Date.now())+'</td></tr>';}).join('');}
+function applyAuronhoodTradingGuard(tk){var reason=auronhoodTradingReason(tk);var btn=document.getElementById('td-cta');var err=document.getElementById('td-err');if(!btn||!reason)return;if(err){err.hidden=false;err.textContent=reason;}btn.disabled=true;btn.textContent='Preparing Liquidity';}
+function tdSide(s){var buy=s==='buy';var b=document.getElementById('td-buy'),sl=document.getElementById('td-sell');if(b)b.classList.toggle('on',buy);if(sl)sl.classList.toggle('on',!buy);tdSyncCur();tdCalc();applyAuronhoodTradingGuard(window.__buyTk);}
+function tdFlip(){var b=document.getElementById('td-buy');tdSide(b&&b.classList.contains('on')?'sell':'buy');}
+function tdSyncCur(){var tk=window.__buyTk;if(!tk)return;var b=document.getElementById('td-buy');var buy=!b||b.classList.contains('on');var payCur=document.getElementById('td-pay-cur'),outCur=document.getElementById('td-out-cur'),chips=document.getElementById('td-chips');if(buy){if(payCur){payCur.innerHTML=tdPayLabel(window.__tdPay||'eth')+' <span style="opacity:.55;font-size:10px">▾</span>';payCur.style.cursor='pointer';payCur.setAttribute('onclick','tdPayMenu(event)');}if(outCur)outCur.textContent='$'+tk.symbol;}else{if(payCur){payCur.textContent='$'+tk.symbol;payCur.removeAttribute('onclick');payCur.style.cursor='default';}if(outCur)outCur.innerHTML=ethSVG(14)+' ETH';}if(chips){if(buy){chips.innerHTML='<button onclick="tdSet(\'0.01\')">0.01</button><button onclick="tdSet(\'0.05\')">0.05</button><button onclick="tdSet(\'0.1\')">0.1</button><button onclick="tdSet(\'0.5\')">0.5</button><button onclick="tdSet(\'1\')">1</button>';}else{chips.innerHTML='<button onclick="tdSetPct(5)">5%</button><button onclick="tdSetPct(15)">15%</button><button onclick="tdSetPct(25)">25%</button><button onclick="tdSetPct(50)">50%</button><button onclick="tdSetPct(100)">MAX</button>';}chips.style.display='';}tdBal();}
+
+function tdPlainAmount(v){
+  var s=String(v==null?'0':v).trim().replace(/,/g,'');
+  if(!s||s==='.'){return '0';}
+  if(/e/i.test(s)){var n=Number(s);if(!isFinite(n)||n<=0)return '0';s=n.toFixed(18);}
+  if(s[0]==='.')s='0'+s;
+  if(!/^\d+(\.\d+)?$/.test(s))return '0';
+  if(s.indexOf('.')>=0){var a=s.split('.');s=a[0]+'.'+(a[1]||'').slice(0,18);s=s.replace(/\.0+$/,'').replace(/(\.\d*?)0+$/,'$1');}
+  s=s.replace(/^0+(?=\d)/,'');
+  return s||'0';
+}
+function tdWeiToDecimal(raw,dec){try{raw=BigInt(String(raw||'0'));dec=Number(dec==null?18:dec);var base=10n**BigInt(dec);var w=raw/base;var f=raw%base;if(f===0n)return String(w);var fs=f.toString().padStart(dec,'0').replace(/0+$/,'');return String(w)+'.'+fs;}catch(e){return '0';}}
+function tdDecimalFromRawPct(raw,p,dec){try{raw=BigInt(String(raw||'0'));var pp=BigInt(Math.max(0,Math.min(100,Math.round(Number(p)||0))));return tdWeiToDecimal((raw*pp)/100n,dec);}catch(e){return '0';}}
+
+function tdSet(v){document.getElementById('td-in').value=tdPlainAmount(v);tdCalc();}
+window.__tdTokBal=0;window.__tdTokBalRaw='0';window.__tdTokBalDec=18;
+async function tdReadLatestTokenBalance(){var tk=window.__buyTk;var W=window.AuronWallet&&AuronWallet();var W3=window.AuronWeb3;if(!(tk&&W&&W.connected&&W.address&&W3&&W3.tokenBalanceRawOf))return BigInt(String(window.__tdTokBalRaw||'0'));var raw=await W3.tokenBalanceRawOf(tk.address,W.address);window.__tdTokBalRaw=String(raw||0n);window.__tdTokBalDec=18;if(W3.formatEther)window.__tdTokBal=Number(W3.formatEther(raw||0n));return raw||0n;}
+async function tdRefreshAfterTrade(){
+  try{await tdBal();}catch(_){}
+  try{await tdCalc();}catch(_){}
+  try{renderLocalTrades();}catch(_){}
+  try{
+    var tk=window.__buyTk,W3=window.AuronWeb3;
+    var stats=(tk&&tk.fairStock&&window.AuronStockTrade&&window.AuronStockTrade.coinStats)
+      ?await window.AuronStockTrade.coinStats(tk.address,tk.pairSymbol||tk.pairAddress)
+      :((tk&&W3&&W3.tokenStats)?await W3.tokenStats(tk.address):null);
+    if(tk)auronhoodApplyMetrics(tk,stats);
+  }catch(_){try{if(window.__buyTk)auronhoodApplyMetrics(window.__buyTk,null);}catch(__){}}
+}
+async function tdSetPct(p){var el=document.getElementById('td-in');if(!el)return;try{await tdReadLatestTokenBalance();}catch(_){}var raw=window.__tdTokBalRaw||'0';if(raw&&raw!=='0'){el.value=tdPlainAmount(tdDecimalFromRawPct(raw,p,window.__tdTokBalDec||18));}else{var bal=+window.__tdTokBal||0;el.value=tdPlainAmount(bal*(p/100));}tdCalc();}
+async function tdBal(){var tk=window.__buyTk;var el=document.getElementById('td-bal');if(!el)return;var b=document.getElementById('td-buy');var buy=!b||b.classList.contains('on');var W=window.AuronWallet&&AuronWallet();var W3=window.AuronWeb3;if(!W||!W.connected||!W.address){el.textContent='Balance —';return;}try{if(buy){var pay=(window.__tdPay||'eth');var pb=(W3&&W3.payBalanceOf)?await W3.payBalanceOf(pay,W.address):(+W.balanceEth||0);el.textContent='Balance '+pb.toLocaleString('en-US',{maximumFractionDigits:4})+' '+pay.toUpperCase();}else{var raw=(W3&&W3.tokenBalanceRawOf&&tk)?await W3.tokenBalanceRawOf(tk.address,W.address):0n;window.__tdTokBalRaw=String(raw||0n);window.__tdTokBalDec=18;var tb=(W3&&W3.formatEther)?Number(W3.formatEther(raw||0n)):((W3&&W3.tokenBalanceOf&&tk)?await W3.tokenBalanceOf(tk.address,W.address):0);window.__tdTokBal=tb;el.textContent='Balance '+tb.toLocaleString('en-US',{maximumFractionDigits:4})+' '+(tk?tk.symbol:'');}}catch(e){el.textContent='Balance —';}}
+var __tdSeq=0;
+window.__tdPay=window.__tdPay||'eth';
+function tdPayLabel(pt){pt=pt||'eth';if(pt==='usdc')return '💲 USDG';if(pt==='weth')return ethSVG(14)+' WETH';return ethSVG(14)+' ETH';}
+function tdSetPay(pt){window.__tdPay=pt;var m=document.getElementById('td-pay-menu');if(m)m.remove();if(typeof tdSyncCur==='function')tdSyncCur();if(typeof tdCalc==='function')tdCalc();}
+function tdPayMenu(e){if(e){e.stopPropagation();}var tkfs=window.__buyTk;if(tkfs&&tkfs.fairStock)return; /* fair stock coins are ETH pay-in only */
+  var b=document.getElementById('td-buy');var buy=!b||b.classList.contains('on');if(!buy)return;var ex=document.getElementById('td-pay-menu');if(ex){ex.remove();return;}var host=document.getElementById('td-pay-cur');if(!host)return;var r=host.getBoundingClientRect();var m=document.createElement('div');m.id='td-pay-menu';m.style.cssText='position:fixed;z-index:200;background:#12151c;border:1px solid #232a38;border-radius:10px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.5);min-width:150px';m.style.left=Math.max(8,r.right-150)+'px';m.style.top=(r.bottom+6)+'px';var opts=[['eth','ETH',''],['weth','WETH',''],['usdc','USDG','']];opts.forEach(function(o){var btn=document.createElement('button');btn.type='button';btn.style.cssText='display:flex;width:100%;align-items:center;gap:8px;background:none;border:none;color:#e6e9ef;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px;text-align:left';var tag=o[2]?(' <span style="opacity:.5;font-size:10px;margin-left:auto">'+o[2]+'</span>'):'';btn.innerHTML=(o[0]==='usdc'?'💲':ethSVG(14))+' '+o[1]+tag;btn.onmouseover=function(){btn.style.background='rgba(255,255,255,.06)';};btn.onmouseout=function(){btn.style.background='none';};btn.onclick=function(ev){ev.stopPropagation();tdSetPay(o[0]);};m.appendChild(btn);});document.body.appendChild(m);setTimeout(function(){document.addEventListener('click',function h(ev){var mm=document.getElementById('td-pay-menu');if(mm&&!mm.contains(ev.target))mm.remove();document.removeEventListener('click',h);});},0);}
+function tdFmtOut(val,buy){val=+val||0;if(!(val>0))return '0';var a=Math.abs(val);if(buy){if(a>=1000)return val.toLocaleString('en-US',{maximumFractionDigits:2});if(a>=1)return val.toLocaleString('en-US',{maximumFractionDigits:6});if(a>=0.000001)return val.toLocaleString('en-US',{maximumFractionDigits:12});return tdPlainAmount(val,18);}if(a>=1)return val.toLocaleString('en-US',{maximumFractionDigits:6});if(a>=0.000001)return val.toLocaleString('en-US',{maximumFractionDigits:12});return tdPlainAmount(val,18);}
+async function tdCalc(){var tk=window.__buyTk;if(!tk)return;var b=document.getElementById('td-buy');var buy=!b||b.classList.contains('on');var raw=tdPlainAmount((document.getElementById('td-in').value||0));var amt=+raw;var out=document.getElementById('td-out');if(!out)return;var old=document.getElementById('td-diag');if(old)old.remove();if(!(amt>0)){out.value='';return;}var reason=auronhoodTradingReason(tk);if(reason){out.value='0';applyAuronhoodTradingGuard(tk);return;}var seq=++__tdSeq;out.value='…';var W3=window.AuronWeb3;var val=null;
+  // FAIR STOCK coins route through the stock pool (ETH only)
+  if(tk.fairStock&&window.AuronStockTrade){var STq=window.AuronStockTrade;if((window.__tdPay||'eth')!=='eth'){window.__tdPay='eth';try{tdSyncCur();}catch(_){}}
+    try{var qq=buy?await STq.quoteCoinBuy(tk.address,tk.pairSymbol||tk.pairAddress,raw):await STq.quoteCoinSell(tk.address,tk.pairSymbol||tk.pairAddress,raw);if(qq&&qq.amountOut&&qq.amountOut>0n)val=+STq.format(qq.amountOut);}catch(e){}
+    if(seq!==__tdSeq)return;out.value=(val&&val>0)?tdFmtOut(val,buy):'';return;}
+  try{if(W3&&W3.quoteBuy&&W3.formatEther){var q=buy?await W3.quoteBuyWith(tk.address,(window.__tdPay||'eth'),raw):await W3.quoteSell(tk.address,raw);if(q&&q>0n){val=+W3.formatEther(q);}}}catch(e){}if(seq!==__tdSeq)return;if(val==null||!(val>0)){var px=+tk.price||0,eu=(window.AuronEthUsd&&+window.AuronEthUsd())||1577;var pay=(window.__tdPay||'eth');var amtE=(buy&&pay==='usdc')?(eu>0?amt/eu:0):amt;val=buy?(px>0?amtE*eu/px:0):(eu>0?amt*px/eu:0);}out.value=tdFmtOut(val,buy);}
+async function tdSwap(btn){
+  const tk=window.__buyTk;if(!tk)return;
+  const W=(window.AuronWallet?AuronWallet():{connected:false});
+  if(!W.connected){if(window.AuronPrivy&&AuronPrivy.login)AuronPrivy.login();else if(window.connectWallet)connectWallet();return;}
+  var lockReason=auronhoodTradingReason(tk);if(lockReason){if(window.AuronShowSwapError)AuronShowSwapError('td-err',new Error(lockReason));else if(window.toast)toast(lockReason);applyAuronhoodTradingGuard(tk);return;}
+  const W3=window.AuronWeb3;
+  const isFS=tk.fairStock===true;
+  if(isFS&&!window.AuronStockTrade){if(window.toast)toast('Fair Stock engine still loading, try again in a moment.');return;}
+  if(!isFS&&(!W3||!W3.buy)){if(window.toast)toast('Swap engine still loading, try again in a moment.');return;}
+  const isBuy=document.getElementById('td-buy').classList.contains('on');
+  let rawAmt=tdPlainAmount(document.getElementById('td-in').value||0);
+  let amt=+rawAmt;
+  if(!(amt>0)){if(window.toast)toast('Enter an amount first.');return;}
+  const sa=document.getElementById('slipAuto');const sv=document.getElementById('slipVal');
+  const slip=(sa&&sa.classList.contains('on'))?8:Math.max(0.1,+((sv&&sv.value)||8));
+  if(window.AuronShowSwapError)AuronShowSwapError('td-err',null);
+  const old=btn.textContent;btn.disabled=true;
+  try{
+    let res;
+    if(isFS){const ST=window.AuronStockTrade;const pair=tk.pairSymbol||tk.pairAddress;
+      if(isBuy){btn.textContent='Swapping…';res=await ST.buyCoin({coin:tk.address,quoteStock:pair,ethAmount:rawAmt,slippagePct:slip});}
+      else{btn.textContent='Refreshing balance…';try{var latestRawFS=await tdReadLatestTokenBalance();var inputRawFS=(W3&&W3.parseEther)?W3.parseEther(rawAmt):0n;if(inputRawFS>latestRawFS){rawAmt=tdWeiToDecimal(latestRawFS,18);document.getElementById('td-in').value=tdPlainAmount(rawAmt);amt=+rawAmt;}}catch(_){}btn.textContent='Approving & swapping…';res=await ST.sellCoin({coin:tk.address,quoteStock:pair,tokenAmount:rawAmt,slippagePct:slip});}}
+    else if(isBuy){btn.textContent='Swapping…';res=await W3.buyWith({token:tk.address,payToken:(window.__tdPay||'eth'),amount:rawAmt,slippagePct:slip});}
+    else{btn.textContent='Refreshing balance…';try{var latestRaw=await tdReadLatestTokenBalance();var inputRaw=(W3&&W3.parseEther)?W3.parseEther(rawAmt):0n;if(inputRaw>latestRaw){rawAmt=tdWeiToDecimal(latestRaw,18);document.getElementById('td-in').value=tdPlainAmount(rawAmt);amt=+rawAmt;}}catch(_){}btn.textContent='Approving & swapping…';res=await W3.sell({token:tk.address,tokenAmount:rawAmt,slippagePct:slip});}
+    const outv=((document.getElementById('td-out').value)||'').replace(/,/g,'');
+    const _fe=(window.AuronWeb3&&window.AuronWeb3.formatEther);var _eth=0,_tok=0;
+    if(isBuy){_eth=amt;_tok=(res&&res.estOut&&_fe)?+_fe(res.estOut):(+outv||0);}else{_tok=amt;_eth=(res&&res.estOut&&_fe)?+_fe(res.estOut):(+outv||0);}
+    var _eu=(window.AuronEthUsd&&+AuronEthUsd())||1577;var _px=(_eth>0&&_tok>0&&_eu>0)?(_eth/_tok*_eu):(+tk.price||0);if(window.AuronRecordTrade)AuronRecordTrade({addr:tk.address,side:isBuy?'buy':'sell',sym:tk.symbol,eth:_eth,tokens:_tok,px:_px,hash:res&&res.hash});try{renderLocalTrades();auronhoodApplyMetrics(tk,null);}catch(_e){}
+    try{await tdRefreshAfterTrade();}catch(_refreshErr){}
+    if(window.AuronNotify)AuronNotify({type:'success',title:'Swap complete',message:(isBuy?'Bought $':'Sold $')+tk.symbol,txHash:res&&res.hash});
+  }catch(e){console.error('[tdSwap]',e);if(window.AuronShowSwapError)AuronShowSwapError('td-err',e);if(window.AuronNotifyError)AuronNotifyError(e);}finally{try{await tdRefreshAfterTrade();}catch(_){}}
+  btn.disabled=false;btn.textContent=(W.connected?'Swap':old);
+}
+function copyCA(btn,txt){try{navigator.clipboard&&navigator.clipboard.writeText(txt);}catch(e){}const o=btn.innerHTML;btn.innerHTML=IC.check;btn.classList.add('copied');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied');},1200);}
+function toggleSlip(e){if(e){e.stopPropagation();}const p=document.getElementById('slipPop');if(p)p.classList.toggle('open');}
+function slipAutoSet(){const a=document.getElementById('slipAuto');const v=document.getElementById('slipVal');if(a)a.classList.add('on');if(v)v.value='1';}
+function slipManual(){const a=document.getElementById('slipAuto');if(a)a.classList.remove('on');}
+document.addEventListener('click',function(e){const p=document.getElementById('slipPop');if(!p||!p.classList.contains('open'))return;const g=document.getElementById('slipGear');if(!p.contains(e.target)&&(!g||!g.contains(e.target)))p.classList.remove('open');});
+
+/* ===== Auron token panels (Phase 1 UI) ===== */
+
+function auronhoodRecordFromToken(tk){
+  if(!tk)return null;
+  var rec=null;try{rec=window.Auronhood&&Auronhood.getRecord&&(Auronhood.getRecord(tk.auronhoodProjectId)||Auronhood.getRecord(tk.address)||Auronhood.getRecord(tk.testnetTokenAddress));}catch(e){}
+  if(rec)return rec;
+  if(!tk.auronhoodSalt)return null;
+  return {projectId:tk.auronhoodProjectId||tk.address,name:tk.name,symbol:tk.symbol,creator:tk.creator,creatorFeeBps:tk.creatorFeeBps,origin:tk.origin||'launchpad',collectionAddress:tk.collectionAddress||'',collectionName:tk.collectionName||'',auronhood:{variant:'ASSET',decimals:18,supplyCap:tk.supply||'1000000000',salt:tk.auronhoodSalt},launchStage:tk.launchStage||'TESTNET_LIVE',testnet:{chainId:4663,tokenAddress:tk.testnetTokenAddress||tk.address,txHash:tk.txHash||'',mintHash:'',startedAt:+tk.testnetStartedAt||Date.now(),endsAt:+tk.testnetEndsAt||0},mainnet:{chainId:4663,tokenAddress:tk.mainnetTokenAddress||null,txHash:tk.mainnetTxHash||null,mintHash:null,launchedAt:+tk.mainnetLaunchedAt||null},allocationPlan:tk.allocationPlan||null,liquidity:{active:!!tk.liquidityActive,pool:tk.liquidityPool||'',txHash:tk.liquidityTxHash||''}};
+}
+function auronhoodStage(tk){
+  return tk&&tk.address?'LIVE':'PENDING';
+}
+function auronhoodCountdownText(tk){
+  return tk&&tk.address?'Live on Robinhood Chain':'Pending';
+}
+function auronhoodTradingReason(tk){try{return (tk&&tk.auronhood&&window.Auronhood&&Auronhood.tradingLockReason)?Auronhood.tradingLockReason(tk):'';}catch(e){return ''}}
+function auronhoodTradingLive(tk){return !auronhoodTradingReason(tk);}
+function auronhoodBps(tk,key,def){try{var p=tk&&tk.allocationPlan&&tk.allocationPlan.bps;if(p&&p[key]!=null)return +p[key];}catch(e){}var map={liquidity:'liquidityBps',vesting:'vestingBps',airdrop:'airdropBps',burnPool:'burnPoolBps'};var k=map[key]||key;return tk&&tk[k]!=null?+tk[k]:def;}
+function auronhoodPct(v){v=+v||0;return (v/100).toLocaleString('en-US',{maximumFractionDigits:2})+'%';}
+function auronhoodAmt(tk,bps){var sup=+String((tk&&tk.supply)||'1000000000').replace(/,/g,'')||1000000000;return Math.round(sup*((+bps||0)/10000)).toLocaleString('en-US');}
+function auronhoodHydrateVaultFields(tk){
+  if(!tk)return tk;
+  var ok=function(a){return /^0x[0-9a-fA-F]{40}$/.test(a||'');};
+  try{
+    var r=(tk.allocationPlan&&tk.allocationPlan.recipients)||{};
+    if(ok(r.liquidity)&&!ok(tk.liquidityVaultAddress))tk.liquidityVaultAddress=r.liquidity;
+    if(ok(r.airdrop)&&!ok(tk.airdropAddress))tk.airdropAddress=r.airdrop;
+    if(ok(r.vesting)&&!ok(tk.vestingAddress))tk.vestingAddress=r.vesting;
+    if(ok(r.burn)&&!ok(tk.burnVaultAddress))tk.burnVaultAddress=r.burn;
+    if(ok(r.burn)&&!ok(tk.vaultAddress))tk.vaultAddress=r.burn;
+  }catch(e){}
+  return tk;
+}
+
+function auronhoodTokenAddr(tk){return (tk&&tk.address)||new URLSearchParams(location.search).get('t')||new URLSearchParams(location.search).get('token')||'';}
+async function auronhoodHydrateVaultFieldsFromChain(tk,root){
+  if(!tk||!window.AuronWeb3||!window.AuronWeb3.auronhoodVaultsOf)return;
+  var token=auronhoodTokenAddr(tk); if(!/^0x[0-9a-fA-F]{40}$/.test(token||''))return;
+  window.__auronhoodVaultHydrated=window.__auronhoodVaultHydrated||{};
+  var key=String(token).toLowerCase(); if(window.__auronhoodVaultHydrated[key])return;
+  window.__auronhoodVaultHydrated[key]=1;
+  try{
+    var v=await window.AuronWeb3.auronhoodVaultsOf({token:token});
+    var ok=function(a){return /^0x[0-9a-fA-F]{40}$/.test(a||'')&&!/^0x0{40}$/i.test(a)};
+    if(ok(v.liquidityVault))tk.liquidityVaultAddress=v.liquidityVault;
+    if(ok(v.airdropVault))tk.airdropAddress=v.airdropVault;
+    if(ok(v.vestingVault))tk.vestingAddress=v.vestingVault;
+    if(ok(v.burnVault)){tk.burnVaultAddress=v.burnVault;tk.vaultAddress=v.burnVault;}
+    if(root)renderAuronPanels(tk,root);
+  }catch(e){try{console.warn('[Auron Robinhood] vault hydrate skipped',e&&e.message||e);}catch(_){}}
+}
+
+function auronhoodVaultAddressRaw(tk,key){
+  auronhoodHydrateVaultFields(tk);
+  var ok=function(a){return /^0x[0-9a-fA-F]{40}$/.test(a||'');};
+  var map={liquidity:'liquidityVaultAddress',airdrop:'airdropAddress',vesting:'vestingAddress',burn:'burnVaultAddress'};
+  var f=map[key]||key;
+  if(ok(tk&&tk[f]))return tk[f];
+  if(key==='burn'&&ok(tk&&tk.vaultAddress))return tk.vaultAddress;
+  try{var r=tk&&tk.allocationPlan&&tk.allocationPlan.recipients;if(r&&ok(r[key]))return r[key];}catch(e){}
+  try{var rec=auronhoodRecordFromToken(tk);var v=(tk&&tk.vaultPlan&&tk.vaultPlan.vaults&&tk.vaultPlan.vaults[key])||(rec&&rec.vaultPlan&&rec.vaultPlan.vaults&&rec.vaultPlan.vaults[key]);if(v&&ok(v.address))return v.address;}catch(e){}
+  return '';
+}
+function auronhoodVaultAddr(tk,key){var a=auronhoodVaultAddressRaw(tk,key);return a?a.slice(0,6)+'…'+a.slice(-4):'Pending';}
+function auronhoodVaultLink(tk,key){var a=auronhoodVaultAddressRaw(tk,key);if(!a)return '<span class="dim mono">Pending</span>';return '<a class="mono" href="https://robinhoodchain.blockscout.com/address/'+a+'" target="_blank" rel="noopener" style="font-weight:700;text-decoration:none;color:var(--txt)">'+a.slice(0,6)+'…'+a.slice(-4)+'</a>';}
+
+function auronhoodLiveCountdown(ms){
+  ms=Math.max(0,+ms||0);
+  var d=Math.floor(ms/86400000);ms%=86400000;
+  var h=Math.floor(ms/3600000);ms%=3600000;
+  var m=Math.floor(ms/60000);
+  var s=Math.floor((ms%60000)/1000);
+  return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';
+}
+function auronhoodAirdropSchedule(tk){
+  var sc=null;try{
+    if(tk&&tk.airdropSchedule)sc=tk.airdropSchedule;
+    var rec=auronhoodRecordFromToken(tk);
+    if(rec&&rec.airdropSchedule)sc=rec.airdropSchedule;
+    if(!sc&&rec&&rec.vaultPlan&&rec.vaultPlan.vaults&&rec.vaultPlan.vaults.airdrop)sc=rec.vaultPlan.vaults.airdrop.schedule;
+  }catch(e){}
+  sc=sc||{};
+  return {
+    startDelayHours:+sc.startDelayHours||24,
+    epochLengthDays:+sc.epochLengthDays||10,
+    epochCount:+sc.epochCount||10,
+    startsAt:+sc.startsAt||((+tk.testnetStartedAt||Date.now())+86400000)
+  };
+}
+function auronhoodNextAirdropInfo(tk){
+  var sc=auronhoodAirdropSchedule(tk);
+  var air=auronhoodBps(tk,'airdrop',300);
+  if(air<=0)return {disabled:true,done:true,totalBps:0,releaseBps:0,nextEpoch:0,nextAt:0,countdown:'—',label:'Airdrop off'};
+  var releaseBps=sc.epochCount?air/sc.epochCount:0;
+  var now=Date.now();
+  var epochMs=sc.epochLengthDays*86400000;
+  var nextEpoch=1;
+  var nextAt=sc.startsAt+epochMs;
+  if(now>=sc.startsAt){
+    nextEpoch=Math.floor((now-sc.startsAt)/epochMs)+1;
+    nextAt=sc.startsAt+(nextEpoch*epochMs);
+  }
+  if(nextEpoch>sc.epochCount){
+    return {done:true,totalBps:air,releaseBps:0,nextEpoch:sc.epochCount,nextAt:0,countdown:'Completed',label:'All rewards released'};
+  }
+  return {done:false,totalBps:air,releaseBps:releaseBps,nextEpoch:nextEpoch,nextAt:nextAt,countdown:auronhoodLiveCountdown(nextAt-now),label:'Epoch '+nextEpoch+' of '+sc.epochCount};
+}
+function auronhoodNextAirdropText(tk){
+  var info=auronhoodNextAirdropInfo(tk);
+  if(info.done)return info.label;
+  return info.label+' · '+auronhoodPct(info.releaseBps)+' next';
+}
+function auronhoodAirdropCountdownText(tk){
+  var info=auronhoodNextAirdropInfo(tk);
+  return info.done?'Completed':info.countdown;
+}
+function auronhoodBurnSchedule(tk){
+  var sc=null;try{
+    if(tk&&tk.burnSchedule)sc=tk.burnSchedule;
+    var rec=auronhoodRecordFromToken(tk);
+    if(rec&&rec.burnSchedule)sc=rec.burnSchedule;
+    if(!sc&&rec&&rec.vaultPlan&&rec.vaultPlan.vaults&&rec.vaultPlan.vaults.burn)sc=rec.vaultPlan.vaults.burn.schedule;
+  }catch(e){}
+  sc=sc||{};
+  return {
+    startsAt:+sc.startsAt||((+tk.testnetStartedAt||Date.now())+86400000),
+    startDelayHours:+sc.startDelayHours||24,
+    epochLengthDays:+sc.epochLengthDays||10,
+    firstBurnBps:+sc.firstBurnBps||1000,
+    scheduledBurnBps:+sc.scheduledBurnBps||1000,
+    finalEpoch:+sc.finalEpoch||10,
+    burnedWei:String(sc.burnedWei||'0'),
+    remainingWei:String(sc.remainingWei||''),
+    nextEpoch:+sc.nextEpoch||0
+  };
+}
+function auronhoodNextBurnText(tk){
+  var sc=auronhoodBurnSchedule(tk),now=Date.now();
+  if(now<sc.startsAt)return auronhoodLiveCountdown(sc.startsAt-now);
+  return sc.nextEpoch>0?'Burn ready':'First burn ready';
+}
+function auronhoodCard(tk){
+  if(!tk||!tk.auronhood)return '';
+  var st=auronhoodStage(tk),tokenAddr=tk.address||tk.testnetTokenAddress||tk.mainnetTokenAddress||'';
+  return '<div class="card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Robinhood Launch</b><span class="badge" style="color:var(--accent);border-color:var(--accent)">'+st+'</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">Robinhood-native token with locked liquidity and on-chain vault allocation.</p>'
+    +'<div class="ca-row"><span class="ca-l">Network</span><span class="ca-v mono">Robinhood Chain</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Contract</span><span class="ca-v mono">'+(tokenAddr?(tokenAddr.slice(0,6)+'…'+tokenAddr.slice(-4)):'—')+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Trading</span><span class="ca-v mono" id="auronhood-trading-status">'+(auronhoodTradingLive(tk)?'Active':'Locked')+'</span></div>'
+    +'</div></div>';
+}
+function startAuronhoodTicker(tk){
+  if(window.__auronhoodTicker)clearInterval(window.__auronhoodTicker);
+  window.__auronhoodTicker=setInterval(function(){
+    var ad=document.getElementById('auronhood-airdrop-countdown');if(ad)ad.textContent=auronhoodAirdropCountdownText(tk);
+  },1000);
+}
+
+function auronhoodLiquidityCard(tk){
+  if(!tk||!tk.auronhood)return '';
+  var reason=auronhoodTradingReason(tk);
+  var live=!reason;
+  return '<div class="card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Trading / Liquidity</b><span class="badge" style="'+(live?'color:var(--accent);border-color:var(--accent)':'')+'">'+(live?'Active':'Locked')+'</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">'+(reason||'Trading is live. Liquidity is locked and routed through Auronhood/WETH on Robinhood.')+'</p>'
+    +'<div class="ca-row"><span class="ca-l">Network</span><span class="ca-v mono">Robinhood Chain</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Liquidity Lock</span><span class="ca-v mono">'+(live?'Active':'Preparing')+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Liquidity Reserve</span><span class="ca-v mono">'+auronhoodPct(auronhoodBps(tk,'liquidity',6000))+'</span></div>'
+    +'<button class="btn btn-grey" style="width:100%;margin-top:12px" disabled>'+(live?'Trading active':'Trading locked')+'</button>'
+    +'</div></div>';
+}
+
+function auronhoodAllocationCard(tk){
+  if(!tk||!tk.auronhood)return '';
+  var liq=auronhoodBps(tk,'liquidity',6000),ves=auronhoodBps(tk,'vesting',1000),air=auronhoodBps(tk,'airdrop',300),burn=auronhoodBps(tk,'burnPool',2700),vault=auronhoodBps(tk,'vault',air+burn);
+  var st=(tk.allocationPlan&&tk.allocationPlan.status)||'PENDING_VAULT_DEPLOY';
+  return '<div class="card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Vault Allocation</b><span class="badge">'+(st==='FUNDED'?'Funded':'Reserved')+'</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">Transparent Robinhood allocation: Liquidity Lock, Airdrop, Creator Vesting, and Burn. No treasury allocation.</p>'
+    +'<div class="ca-row"><span class="ca-l">Liquidity Lock</span><span class="ca-v mono">'+auronhoodPct(liq)+' · '+auronhoodAmt(tk,liq)+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Airdrop</span><span class="ca-v mono">'+(air>0?auronhoodPct(air)+' · '+auronhoodAmt(tk,air):'Off')+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Creator Vesting</span><span class="ca-v mono">'+auronhoodPct(ves)+' · Locked</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Burn</span><span class="ca-v mono">'+auronhoodPct(burn)+' · Scheduled</span></div>'
+    +'</div></div>';
+}
+
+function renderAuronPanels(tk,root){
+  var box=document.getElementById('auron-panels');
+  if(box)box.remove();
+}
+function airdropDistributorOf(tk){
+  if(tk&&/^0x[0-9a-fA-F]{40}$/.test(tk.airdropAddress||''))return tk.airdropAddress;
+  try{
+    var d=JSON.parse(localStorage.getItem('auron-deployed-v1')||'{}');
+    var launch=d.launches&&d.launches[String(tk.address||'').toLowerCase()];
+    var a=launch&&launch.airdrop;
+    if(/^0x[0-9a-fA-F]{40}$/.test(a||''))return a;
+    if(tk&&tk.official&&d.official&&/^0x[0-9a-fA-F]{40}$/.test(d.official.airdrop||''))return d.official.airdrop;
+  }catch(e){}
+  return '';
+}
+function dmCard(tk){
+  return '<div class="card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Diamond Rewards</b><span class="badge" style="color:var(--accent);border-color:var(--accent)">Official</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 14px">Rewards for loyal holders. The longer you hold + your buy streak, the higher the multiplier. Selling resets streak & tier to 0.</p>'
+    +'<div class="dm-tiers"><div class="dm-tier"><span>Bronze</span><b>x1.0</b></div><div class="dm-tier"><span>Silver</span><b>x1.25</b></div><div class="dm-tier"><span>Gold</span><b>x1.5</b></div><div class="dm-tier hot"><span>Diamond</span><b>x2.0</b></div></div>'
+    +'<div class="dm-elig"><div class="dm-li">First 250 wallets</div><div class="dm-li">Bought on Day-1</div><div class="dm-li">Min 0.005 ETH</div><div class="dm-li">Held &ge; 24h</div></div>'
+    +'<div id="dm-status" class="dm-status">'+dmStatus()+'</div>'
+    +'<button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="dmClaim()">Claim Rewards</button>'
+    +'<p class="dim mono" style="font-size:11px;text-align:center;margin:8px 0 0">Distributed on-chain \u00b7 live after TGE</p>'
+    +'</div></div>';
+}
+function dmStatus(){
+  var W=(window.AuronWallet?AuronWallet():{connected:false});
+  if(!W.connected)return '<span class="dim">Connect your wallet to check your tier.</span>';
+  var dev=(window.isDevWallet&&isDevWallet());
+  return 'Your tier: <b>'+(dev?'Diamond x2.0':'Bronze x1.0')+'</b> \u00b7 streak <b>'+(dev?'12':'0')+'</b> days';
+}
+function dmClaim(){
+  var W=(window.AuronWallet?AuronWallet():{connected:false});
+  if(!W.connected){if(window.connectWallet)connectWallet();return;}
+  if(window.toast)toast('Diamond claim opens after the rewards distribution (Phase 2).');
+}
+function auronhoodAirdropPendingCard(tk){
+  if(!tk||!tk.auronhood)return '';
+  var air=auronhoodBps(tk,'airdrop',500),sc=auronhoodAirdropSchedule(tk),info=auronhoodNextAirdropInfo(tk);
+  var off=air<=0;
+  return '<div class="card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Airdrop Rewards</b><span class="badge">'+(off?'Off':'On-chain')+'</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">Auron uses an airdrop reward distributor. Public users see a simple 10-release schedule over 100 days. Reward updates and claim records are recorded on-chain.</p>'
+    +'<div class="ca-row"><span class="ca-l">Total Airdrop</span><span class="ca-v mono">'+(off?'Off':auronhoodPct(air))+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Airdrop Vault</span><span class="ca-v mono" id="auronhood-airdrop-vault">'+auronhoodVaultLink(tk,'airdrop')+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Vault Balance</span><span class="ca-v mono" id="auronhood-airdrop-balance">Checking…</span></div>'
+    +'<div class="ca-row"><span class="ca-l">NFT Bonding Split</span><span class="ca-v mono">80% NFT / 20% token</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Schedule</span><span class="ca-v mono">'+sc.epochCount+' releases over 100 days</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Next Release</span><span class="ca-v mono">'+(off?'—':(info.done?'Completed':auronhoodPct(info.releaseBps)+' · '+info.label))+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Live Countdown</span><span class="ca-v mono" id="auronhood-airdrop-countdown">'+(off?'—':auronhoodAirdropCountdownText(tk))+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Release Interval</span><span class="ca-v mono">Every '+sc.epochLengthDays+' days</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Status</span><span class="ca-v mono" id="auronhood-airdrop-status">Snapshot pending</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Eligible From</span><span class="ca-v mono">No rewards available for this wallet yet.</span></div>'
+    +'<button class="btn btn-grey" id="auronhood-airdrop-claim-btn" style="width:100%;margin-top:12px" disabled>Claim opens after snapshot</button>'
+    +'</div></div>';
+}
+function adCard(tk,distributor){
+  var sc=auronhoodAirdropSchedule(tk),air=auronhoodBps(tk,'airdrop',500),info=auronhoodNextAirdropInfo(tk);
+  return '<div class="card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Airdrop Rewards</b><span class="badge">Reward Distributor</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">Auron uses an airdrop reward distributor. Public users see a simple 10-release schedule over 100 days. The contract verifies claims and pays only the difference between the latest available reward and what the wallet has already claimed. Airdrop Vault funds cannot be manually withdrawn by dev.</p>'
+    +'<div class="ca-row"><span class="ca-l">Total Airdrop</span><span class="ca-v mono">'+auronhoodPct(air)+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Schedule</span><span class="ca-v mono">'+sc.epochCount+' releases over 100 days</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Next Release</span><span class="ca-v mono">'+(info.done?'Completed':auronhoodPct(info.releaseBps)+' · '+info.label)+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Live Countdown</span><span class="ca-v mono" id="auronhood-airdrop-countdown">'+auronhoodAirdropCountdownText(tk)+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Release Interval</span><span class="ca-v mono">Every '+sc.epochLengthDays+' days</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Status</span><span class="ca-v mono" id="ad-status">Connect wallet</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Eligible From</span><span class="ca-v mono" id="ad-source">—</span></div>'
+    +'<button class="btn btn-grey" style="width:100%;margin-top:12px" onclick="adCheck(\''+tk.address+'\',\''+distributor+'\')">Check Eligibility</button>'
+    +'<div id="ad-result" style="margin-top:10px"></div>'
+    +'</div></div>';
+}
+function adCheck(addr,distributor){
+  var W=(window.AuronWallet?AuronWallet():{connected:false});
+  var box=document.getElementById('ad-result'),st=document.getElementById('ad-status'),srcEl=document.getElementById('ad-source');
+  if(!W.connected){if(window.connectWallet)connectWallet();return;}
+  if(st)st.textContent='Checking…';
+  if(srcEl)srcEl.textContent='—';
+  if(box)box.innerHTML='<span class="dim mono" style="font-size:12px">Checking eligibility…</span>';
+  fetch('/api/proof/'+W.address+'?token='+encodeURIComponent(addr)).then(async function(r){var j=await r.json();if(!r.ok)throw new Error(j.error||'No rewards available for this wallet yet.');return j;}).then(async function(j){
+    if(j&&j.eligible){
+      var W3=window.AuronWeb3;if(!W3)throw new Error('Wallet engine is not ready');
+      var status=await W3.airdropStatus({distributor:distributor,cumulativeAmount:BigInt(j.amount),address:W.address});
+      if(String(status.root).toLowerCase()!==String(j.root).toLowerCase())throw new Error('Reward update is not ready yet.');
+      var claimable=BigInt(status.claimable||0);
+      window.__auronClaim={distributor:distributor,amount:j.amount,proof:j.proof,root:j.root,index:j.index};
+      var sources=(j.sources&&j.sources.length)?j.sources:(j.source?[j.source]:['Token Airdrop']);
+      var clean=sources.map(function(x){var v=String(x).replace(/[-_]/g,' ').trim();if(/nft/i.test(v)&&/holder/i.test(v))return 'NFT Holder Rewards';if(/token/i.test(v)&&/holder/i.test(v))return 'Token Holder Rewards';return 'Token Airdrop';});
+      if(st)st.textContent=claimable>0n?'Eligible':'Not Eligible';
+      if(srcEl)srcEl.textContent=clean.join(', ');
+      if(box)box.innerHTML=claimable>0n?'<button class="btn btn-grey" id="ad-claim-btn" style="width:100%" onclick="adClaim()">Claim Rewards</button>':'<span class="dim mono" style="font-size:12px">No rewards available for this wallet yet.</span>';
+    }else{
+      if(st)st.textContent='Not Eligible';
+      if(srcEl)srcEl.textContent='No rewards available for this wallet yet.';
+      if(box)box.innerHTML='<span class="dim mono" style="font-size:12px">No rewards available for this wallet yet.</span>';
+    }
+  }).catch(function(e){
+    if(st)st.textContent='Not Eligible';
+    if(srcEl)srcEl.textContent='No rewards available for this wallet yet.';
+    if(box)box.innerHTML='<span class="neg mono" style="font-size:12px">'+String(e&&e.message||'No rewards available for this wallet yet.')+'</span>';
+  });
+}
+async function adClaim(){
+  var data=window.__auronClaim,btn=document.getElementById('ad-claim-btn');
+  if(!data||!window.AuronWeb3){if(window.toast)toast('Check allocation first');return;}
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Confirm in wallet…';}
+    var result=await window.AuronWeb3.claimAirdrop({distributor:data.distributor,cumulativeAmount:data.amount,proof:data.proof,expectedRoot:data.root,index:data.index});
+    if(window.AuronNotify)AuronNotify({type:'success',title:'Airdrop claimed',message:'Airdrop claim confirmed on Robinhood Chain.',txHash:result.hash});
+    var box=document.getElementById('ad-result');if(box)box.innerHTML='<div class="ad-ok">Rewards claimed successfully. View transaction on Robinhood Explorer.</div>';
+    window.__auronClaim=null;
+  }catch(e){if(window.AuronNotifyError)AuronNotifyError(e);else if(window.toast)toast(e&&e.message||'Claim failed');if(btn){btn.disabled=false;btn.textContent='Claim Rewards';}}
+}
+
+async function refreshAirdropVaultCard(token){
+  var tk=window.__buyTk||window.__currentToken||window.currentToken||{};
+  var bal=document.getElementById('auronhood-airdrop-balance'),st=document.getElementById('auronhood-airdrop-status'),btn=document.getElementById('auronhood-airdrop-claim-btn'),vault=document.getElementById('auronhood-airdrop-vault');
+  if(!bal&&!st&&!btn&&!vault)return;
+  if(!window.AuronWeb3||!window.AuronWeb3.auronhoodAirdropVaultStatus){if(st)st.textContent='Wallet engine loading…';return;}
+  try{
+    var r=await window.AuronWeb3.auronhoodAirdropVaultStatus({token:token});
+    var sym=(tk&&tk.symbol)||'TOKEN';
+    if(vault) vault.innerHTML=feeAddrLink(r.airdropVault);
+    if(bal) bal.textContent=burnFmt(r.balance,sym);
+    if(st) st.textContent=r.claimsOpen?'Claim open':(r.rootSet?'Snapshot ready':'Snapshot pending');
+    if(btn){btn.disabled=true;btn.textContent=r.claimsOpen?'Claim via proof':'Claim not open yet';}
+  }catch(e){ if(bal)bal.textContent='—'; if(st)st.textContent='Vault pending'; if(btn){btn.disabled=true;btn.textContent='Claim not open yet';} }
+}
+
+function creatorFeePct(tk){var bps=(tk&&tk.creatorFeeBps!=null)?+tk.creatorFeeBps:150;return ((bps||0)/100).toFixed(2).replace(/\.00$/,'')+'%';}
+function feeCardEligible(tk){return !!(tk&&(tk.auronhood||/^0xb200/i.test(String(tk.address||''))));}
+function feeFmtEth(v){var n=Number(v||0);if(!isFinite(n)||n<=0)return '0';if(n>=1)return n.toLocaleString('en-US',{maximumFractionDigits:4});if(n>=0.0001)return n.toLocaleString('en-US',{maximumFractionDigits:6});return n.toExponential(3);}
+function feeCreatorConnected(receiver){try{var W=(window.AuronWallet?AuronWallet():{});return !!(W&&W.connected&&W.address&&receiver&&String(W.address).toLowerCase()===String(receiver).toLowerCase());}catch(e){return false;}}
+function feeAddrLink(addr){addr=String(addr||'');if(!/^0x[0-9a-fA-F]{40}$/.test(addr)||/^0x0{40}$/i.test(addr))return '<span class="dim mono">—</span>';return '<a class="mono" href="https://robinhoodchain.blockscout.com/address/'+addr+'" target="_blank" rel="noopener" style="font-weight:700;text-decoration:none;color:var(--txt)">'+addr.slice(0,6)+'…'+addr.slice(-4)+'</a>';}
+function feeCard(tk){
+  return '<div class="card" id="creator-fee-card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Creator Fees</b><span class="badge" id="creator-fee-bps-badge">'+creatorFeePct(tk)+'</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">Creator fee is collected from swaps and claimable by the token creator. Public UI only shows the configured creator fee rate.</p>'
+    +'<div class="ca-row"><span class="ca-l">Receiver</span><span class="ca-v mono" id="creator-fee-receiver">'+feeAddrLink(tk.creator||'')+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Status</span><span class="ca-v mono" id="creator-fee-status">Loading…</span></div>'
+    +'<div class="fee-stat"><div class="fee-lbl" style="font-size:11px;color:var(--txt-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px">Accrued WETH</div><div class="fee-num" id="creator-fee-pending">— <span>WETH</span></div><div class="fee-lbl" style="font-size:11px;color:var(--txt-3);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 2px">Accrued '+(tk.symbol||'TOKEN')+'</div><div class="fee-num" id="creator-fee-pending-token">— <span>'+(tk.symbol||'TOKEN')+'</span></div><div class="fee-sub" id="creator-fee-sub" style="margin-top:8px">Connect creator wallet to view claimable fees.</div></div>'
+    +'<button class="btn btn-primary" id="fee-claim-btn" style="width:100%;display:none" onclick="claimFees(\''+tk.address+'\')">Claim Creator Fees</button>'
+    +'<div id="fee-result" style="margin-top:10px"></div>'
+    +'</div></div>';
+}
+async function refreshCreatorFeeCard(token){
+  var tk=window.__buyTk||window.__currentToken||window.currentToken||{};
+  var card=document.getElementById('creator-fee-card');if(!card)return;
+  var badge=document.getElementById('creator-fee-bps-badge'),recv=document.getElementById('creator-fee-receiver'),st=document.getElementById('creator-fee-status'),pendingEl=document.getElementById('creator-fee-pending'),sub=document.getElementById('creator-fee-sub'),btn=document.getElementById('fee-claim-btn');
+  var W=(window.AuronWallet?AuronWallet():{connected:false});
+  if(!window.AuronWeb3||!window.AuronWeb3.creatorFeeStatus){if(st)st.textContent='Wallet engine loading…';return;}
+  try{
+    if(st)st.textContent='Checking…';
+    var status=await window.AuronWeb3.creatorFeeStatus({token:token});
+    var receiver=status.receiver||tk.creator||'';
+    var isCreator=feeCreatorConnected(receiver);
+    if(badge)badge.textContent=status.feePct||creatorFeePct(tk);
+    if(recv)recv.innerHTML=feeAddrLink(receiver);
+    if(st)st.textContent=status.configured?'Active':'Not configured yet';
+    window.__creatorFeeStatus=window.__creatorFeeStatus||{};window.__creatorFeeStatus[String(token).toLowerCase()]=status;
+    var tokEl=document.getElementById('creator-fee-pending-token');
+    var sym=(tk.symbol||'TOKEN');
+    if(isCreator){
+      var p=status.pending||'0';
+      if(pendingEl)pendingEl.innerHTML=feeFmtEth(p)+' <span>WETH</span>';
+      var raw=BigInt(String(status.pendingWei||0n));
+      // Two-sided fee: also show the TOKEN accrued (from sells).
+      var rawTok=BigInt(String(status.pendingTokenWei||0n));
+      // Always show the token line (0 when no sells yet), so creators see they earn in two currencies.
+      if(tokEl){tokEl.style.display='';tokEl.innerHTML=feeFmtEth(status.pendingToken||'0')+' <span>'+sym+'</span>';}
+      var hasAny=(raw>0n||rawTok>0n);
+      if(!status.configured){
+        if(sub)sub.textContent='Creator fee was not activated during launch. No manual configuration is available.';
+        if(btn){btn.disabled=true;btn.style.display='none';}
+      }else{
+        if(sub)sub.textContent='On-chain creator fees ready to claim (WETH from buys, '+sym+' from sells).';
+        if(btn){btn.style.display=hasAny?'block':'none';btn.disabled=!hasAny;btn.textContent='Claim Creator Fees';btn.classList.add('btn-primary');btn.classList.remove('btn-grey');}
+      }
+    }else{
+      if(tokEl)tokEl.innerHTML='— <span>'+sym+'</span>';
+      if(pendingEl)pendingEl.innerHTML='— <span>WETH</span>';
+      if(sub)sub.textContent=W&&W.connected?'Creator wallet only.':'Connect creator wallet to view claimable fees.';
+      if(btn){btn.disabled=true;btn.style.display='none';}
+    }
+  }catch(e){
+    if(st)st.textContent='Unavailable';
+    if(sub)sub.textContent=String(e&&e.shortMessage||e&&e.message||'Unable to read creator fee hook.');
+    if(btn){btn.disabled=false;btn.textContent=(W&&W.connected)?'Retry':'Connect creator wallet';}
+  }
+}
+async function claimFees(token){
+  var W=(window.AuronWallet?AuronWallet():{connected:false});var btn=document.getElementById('fee-claim-btn');var box=document.getElementById('fee-result');
+  if(!W.connected){if(window.connectWallet)connectWallet();return;}
+  if(!window.AuronWeb3||!window.AuronWeb3.collectCreatorFees){if(window.toast)toast('Wallet engine still loading, try again in a moment.');return;}
+  try{
+    var tk=window.__buyTk||window.__currentToken||window.currentToken||{};
+    var status=(window.__creatorFeeStatus&&window.__creatorFeeStatus[String(token).toLowerCase()])||null;
+    if(status&&!status.configured){
+      throw new Error('Creator fee is configured automatically during launch. Manual configuration is disabled in Auron V20.');
+    }
+    if(btn){btn.disabled=true;btn.textContent='Confirm in wallet…';}
+    var res=await window.AuronWeb3.collectCreatorFees({token:token});
+    if(window.AuronNotify)AuronNotify({type:'success',title:'Fees collected',message:'Creator fees sent to your wallet.',txHash:res.hash});try{if(window.AuronRefreshBalance)await window.AuronRefreshBalance();}catch(_){}
+    if(box)box.innerHTML='<div class="ad-ok">Fees collected on-chain.</div>';
+    await refreshCreatorFeeCard(token);
+  }catch(e){if(window.AuronNotifyError)AuronNotifyError(e);else if(window.toast)toast(e&&e.message||'Fee collection failed');}
+  try{await refreshCreatorFeeCard(token);}catch(_){if(btn){btn.disabled=false;btn.textContent='Claim Creator Fees';}}
+}
+function brnCard(tk,official){
+  if(tk&&tk.auronhood){return '<div class="card" id="burn-vault-card" style="margin-top:18px"><div class="pad">'
+    +'<div class="row between mb16"><b style="font-family:var(--display)">Burn Vault</b><span class="badge">Scheduled</span></div>'
+    +'<p class="muted" style="font-size:13px;margin:0 0 12px">Scheduled native token burn. No governance vote and no admin manual burn amount.</p>'
+    +'<div class="ca-row"><span class="ca-l">Burn Schedule</span><span class="ca-v mono" id="auronhood-burn-schedule">Reading on-chain…</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Executed Epoch</span><span class="ca-v mono" id="auronhood-burn-executed">—</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Next Burn At</span><span class="ca-v mono" id="auronhood-burn-at">—</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Current Burn Rule</span><span class="ca-v mono" id="auronhood-burn-rule">10% scheduled burn</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Next Burn</span><span class="ca-v mono" id="auronhood-burn-countdown">'+auronhoodNextBurnText(tk)+'</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Next Amount</span><span class="ca-v mono" id="auronhood-burn-next-amount">—</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Total Burned</span><span class="ca-v mono" id="auronhood-burn-total">—</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Remaining Burn Vault</span><span class="ca-v mono" id="auronhood-burn-remaining">—</span></div>'
+    +'<div class="ca-row"><span class="ca-l">Burn Vault</span><span class="ca-v mono">'+auronhoodVaultLink(tk,'burn')+'</span></div>'
+    +'<button class="btn btn-grey" id="auronhood-burn-execute" style="width:100%;margin-top:12px" onclick="executeBurn()" disabled>Checking burn schedule…</button>'
+    +'<div id="auronhood-burn-result" style="margin-top:10px"></div>'
+    +'</div></div>';}
+  return '<div class="card" style="margin-top:18px"><div class="pad"><div class="row between mb16"><b style="font-family:var(--display)">Epoch Burn</b><span class="badge">Scheduled</span></div><p class="muted" style="font-size:13px;margin:0">Native token burn runs by on-chain schedule. No governance vote and no admin manual amount.</p></div></div>';
+}
+function burnFmt(v,sym){var n=Number(v||0);if(!isFinite(n)||n<=0)return '0 '+(sym||'TOKEN');return n.toLocaleString('en-US',{maximumFractionDigits:n>=1000?2:6})+' '+(sym||'TOKEN');}
+async function refreshBurnCard(token){
+  var tk=window.__buyTk||window.__currentToken||window.currentToken||{};var card=document.getElementById('burn-vault-card');if(!card)return;
+  var btn=document.getElementById('auronhood-burn-execute'),rule=document.getElementById('auronhood-burn-rule'),nextAmt=document.getElementById('auronhood-burn-next-amount'),total=document.getElementById('auronhood-burn-total'),remain=document.getElementById('auronhood-burn-remaining'),count=document.getElementById('auronhood-burn-countdown'),sched=document.getElementById('auronhood-burn-schedule'),exec=document.getElementById('auronhood-burn-executed'),burnAt=document.getElementById('auronhood-burn-at');
+  if(!window.AuronWeb3||!window.AuronWeb3.auronhoodBurnStatus){if(btn)btn.textContent='Wallet engine loading…';return;}
+  try{
+    var st=await window.AuronWeb3.auronhoodBurnStatus({token:token});
+    var sym=tk.symbol||'TOKEN';
+    if(rule)rule.textContent=(st.currentEpoch>=st.finalEpoch?'Final burn all remaining':(st.currentEpoch<=1?'First burn '+((st.firstBurnBps||1000)/100)+'%':'Burn '+((st.scheduledBurnBps||1000)/100)+'% of remaining'))+' · epoch '+String(st.currentEpoch||0)+'/'+String(st.finalEpoch||10);
+    if(sched)sched.textContent='On-chain: starts '+(st.startsAt?new Date(st.startsAt*1000).toLocaleString():'—')+' · epoch '+(st.epochLength?Math.round(st.epochLength/86400):'—')+'d';
+    if(exec)exec.textContent=String(st.executedEpochs||0)+' / '+String(st.finalEpoch||10);
+    if(burnAt)burnAt.textContent=st.nextBurnAt?new Date(st.nextBurnAt*1000).toLocaleString():'—';
+    if(nextAmt)nextAmt.textContent=burnFmt(st.nextAmount,sym);
+    if(total)total.textContent=burnFmt(st.totalBurned,sym);
+    if(remain)remain.textContent=burnFmt(st.remainingBurnVault||st.balance,sym);
+    if(count&&st.nextBurnAt){var ms=Math.max(0,(Number(st.nextBurnAt)*1000)-Date.now());count.textContent=st.ready?'Ready now':auronhoodLiveCountdown(ms);}
+    if(btn){btn.disabled=!st.ready;btn.textContent=st.ready?'Execute Scheduled Burn':'Not Due Yet';btn.classList.toggle('btn-primary',!!st.ready);btn.classList.toggle('btn-grey',!st.ready);}
+  }catch(e){if(btn){btn.disabled=true;btn.textContent='Burn Vault pending';}}
+}
+function govCard(tk){return '';}
+function govVote(){if(window.toast)toast('Burn governance has been removed. Burn follows the fixed on-chain schedule.');}
+async function executeBurn(){
+  var tk=window.__currentToken||window.currentToken||window.__buyTk||null;var token=(tk&&tk.address)||new URLSearchParams(location.search).get('token')||new URLSearchParams(location.search).get('t')||'';var btn=document.getElementById('auronhood-burn-execute'),box=document.getElementById('auronhood-burn-result');
+  try{if(btn){btn.disabled=true;btn.textContent='Confirm in wallet…';}var res=await window.AuronWeb3.releaseAuronhoodBurn({token:token});if(window.AuronNotify)AuronNotify({type:'success',title:'Scheduled burn executed',message:'Native token burn confirmed on-chain.',txHash:res.hash});if(box)box.innerHTML='<div class="ad-ok">Scheduled burn executed on-chain.</div>';await refreshBurnCard(token);}
+  catch(e){if(window.AuronNotifyError)AuronNotifyError(e);else if(window.toast)toast(e&&e.message||'Burn not ready yet');if(box)box.innerHTML='<span class="neg mono" style="font-size:12px">'+String(e&&e.shortMessage||e&&e.message||'Burn not ready yet')+'</span>';try{await refreshBurnCard(token);}catch(_){if(btn){btn.disabled=false;btn.textContent='Execute Scheduled Burn';}}}
+}
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

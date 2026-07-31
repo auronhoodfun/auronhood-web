@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Create Collection</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="create-nft">
+<main class="wrap">
+  <a class="cn-back" href="/create-nft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to Create</a>
+  <div class="cn-head"><h1>Create a Collection</h1><div class="sub">Create a home for your NFTs and token. You&#39;ll add assets and configure your launch in the next steps.</div></div>
+  <div class="cn-grid">
+    <div class="cn-form">
+
+      <div class="cn-card">
+        <h4>Branding</h4><div class="ch">Logo &amp; banner — drag an image to reposition it. Both are required. PNG · JPG · GIF · WEBP (max 5MB).</div>
+        <div class="cc-banner-box" id="bannerBox">
+          <input type="file" accept="image/*,video/mp4,video/webm" hidden id="f-banner">
+          <div class="cc-up-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5-8 8"/></svg><span>Upload banner · 1600×800 · 2:1</span></div>
+          <div class="cc-reposition"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>Drag to reposition</div>
+          <button type="button" class="cc-up-btn" id="bannerPick">Upload</button>
+        </div>
+        <div class="cc-logo-row">
+          <div class="cc-logo-box" id="logoBox">
+            <input type="file" accept="image/*" hidden id="f-logo">
+            <div class="cc-up-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.6"/><path d="M21 15l-5-5-8 8"/></svg><span>1:1</span></div>
+            <div class="cc-reposition sm">Drag</div>
+          </div>
+          <div class="cc-logo-side">
+            <div class="cc-logo-lbl">Collection logo</div>
+            <div class="cc-logo-note">Square image, shown on cards &amp; the collection page.</div>
+            <button type="button" class="btn btn-ghost btn-sm" id="logoPick">Upload logo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cn-card">
+        <h4>Details</h4>
+        <div class="field"><label>Collection name</label><input id="f-name" placeholder="e.g. Burrito DAO"></div>
+        <div class="field"><label>URL slug</label><input id="f-slug" placeholder="burrito-dao"></div>
+        <div class="cc-url">auron.xyz/collection/<b id="slugPv">your-collection</b></div>
+        <div class="field"><label>Description</label><textarea id="f-desc" rows="3" placeholder="What is this collection about?"></textarea></div>
+        <div class="field two"><div><label>Category</label><select id="f-cat" class="cn-sel"><option>PFPs</option><option>Art</option><option>Gaming</option><option>Photography</option><option>Memberships</option><option>Sports Collectibles</option><option>Music</option></select></div><div><label>Chain</label><select id="f-chain" class="cn-sel" disabled><option>Robinhood Chain</option></select></div></div>
+      </div>
+
+      <div class="cn-card" id="typeCard">
+        <h4>Collection type</h4><div class="ch">Chosen in the previous step.</div>
+        <div class="cc-typebadge" id="typeBadge">Bonding · ERC-1155</div>
+        <div class="cc-tokenslot" id="tokenSlot"></div>
+      </div>
+
+      <div class="cn-card">
+        <div class="cc-roy-head">
+          <div><h4>Royalties</h4><div class="ch" style="margin-bottom:0">Earn a % every time your NFT is resold on the marketplace. Off by default.</div></div>
+          <label class="cc-toggle"><input type="checkbox" id="royOn"><span class="cc-tk"></span></label>
+        </div>
+        <div class="cc-roy-body" id="royBody" style="display:none">
+          <div class="field"><label>Royalty %</label><input id="f-roy" type="number" value="0" step="0.5" min="0" max="15" placeholder="0"></div>
+          <label class="cc-mini-check"><input type="checkbox" id="royOther"><span class="cc-mc-box"></span><span>Send royalties to a different wallet</span></label>
+          <div class="field" id="royAddrWrap" style="display:none;margin-top:14px"><label>Royalty receiver</label><input id="f-royaddr" placeholder="0x… wallet to receive royalties"><div class="cn-help">Leave this off and royalties go to your own connected wallet.</div></div>
+        </div>
+      </div>
+
+      <div class="cn-card cc-collapse" id="linksCard">
+        <button type="button" class="cc-collapse-head" id="linksToggle"><span><h4 style="display:inline">Links</h4> <span class="cn-opt">optional</span></span><svg class="cc-collapse-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="cc-collapse-body" id="linksBody">
+          <div class="field"><label>Website</label><input id="f-web" placeholder="https://…"></div>
+          <div class="field two"><div><label>X / Twitter</label><input id="f-x" placeholder="https://x.com/…"></div><div><label>Discord</label><input id="f-dc" placeholder="https://discord.gg/…"></div></div>
+        </div>
+      </div>
+
+      <div class="cn-actions"><a class="btn btn-ghost" href="/create-nft">Cancel</a><button class="btn btn-primary" onclick="ccDeploy()">Create collection</button></div>
+    </div>
+
+    <aside class="cn-side">
+      <div class="cn-card cn-pv">
+        <h4>Preview</h4>
+        <div class="cc-pvcard">
+          <div class="cc-pvbanner" id="pvBanner"></div>
+          <div class="cc-pvlogo" id="pvLogo"></div>
+          <div class="cc-pvbody">
+            <div class="cc-pvname" id="pvName">Collection name</div>
+            <div class="cc-pvby" id="pvBy">by you</div>
+            <div class="cc-pvchips"><span id="pvMode">Bonding · ERC-1155</span><span id="pvCat">PFPs</span></div>
+            <div class="cc-pvtoken" id="pvToken"></div>
+          </div>
+        </div>
+        <div class="cn-help" style="margin-top:12px">After you create the collection, you’ll set up its <b>NFTs</b> next.</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/nft-web3.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function slugify(s){return (s||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+  function readImg(input,cb){var f=input.files&&input.files[0];if(!f)return;if(f.size>5*1024*1024){AuronDialog({type:'error',title:'Image too large',message:'Each source image must be 5MB or smaller. It will be optimized before upload.'});input.value='';return;}var r=new FileReader();r.onload=function(){cb(r.result);};r.readAsDataURL(f);}
+  var MODE=((new URLSearchParams(location.search)).get('mode')==='B')?'B':'A';
+  var IMG={banner:'',logo:''};
+
+  function whoBy(){try{var w=window.AuronWallet?AuronWallet():{};var a=w&&w.address?w.address:'';var prof={};try{var m=JSON.parse(localStorage.getItem('auron-profile-v1')||'{}');prof=a?(m[a]||{}):{};}catch(e){}if(prof.username)return '@'+prof.username;if(a)return a.slice(0,6)+'\u2026'+a.slice(-4);}catch(e){}return 'you';}
+  function myAddr(){try{var w=window.AuronWallet?AuronWallet():{};return (w&&w.address)?w.address:'';}catch(e){return '';}}
+
+  // ---- drag-to-reposition ----
+  function reposition(box,prev){
+    var x=50,y=50,drag=false,lx=0,ly=0;
+    function apply(){var v=x+'% '+y+'%';box.style.backgroundPosition=v;if(prev)prev.style.backgroundPosition=v;}
+    function P(e){return e.touches&&e.touches[0]?e.touches[0]:e;}
+    function start(e){if(!box.classList.contains('has'))return;drag=true;var p=P(e);lx=p.clientX;ly=p.clientY;box.classList.add('dragging');if(e.cancelable)e.preventDefault();}
+    function move(e){if(!drag)return;var p=P(e);var dx=p.clientX-lx,dy=p.clientY-ly;lx=p.clientX;ly=p.clientY;x=Math.max(0,Math.min(100,x-dx/Math.max(1,box.offsetWidth)*100));y=Math.max(0,Math.min(100,y-dy/Math.max(1,box.offsetHeight)*100));apply();if(e.cancelable)e.preventDefault();}
+    function end(){drag=false;box.classList.remove('dragging');}
+    box.addEventListener('mousedown',start);window.addEventListener('mousemove',move);window.addEventListener('mouseup',end);
+    box.addEventListener('touchstart',start,{passive:false});window.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',end);
+    return {css:function(){return x+'% '+y+'%';},reset:function(){x=50;y=50;apply();}};
+  }
+  var bannerPos=reposition($('bannerBox'),$('pvBanner'));
+  var logoPos=reposition($('logoBox'),$('pvLogo'));
+
+  // ---- uploads ----
+  $('bannerPick').addEventListener('click',function(){$('f-banner').click();});
+  $('logoPick').addEventListener('click',function(){$('f-logo').click();});
+  $('logoBox').addEventListener('click',function(e){if(e.target.closest('input'))return;if(!$('logoBox').classList.contains('has'))$('f-logo').click();});
+  // ROBINHOOD (2026-07-15): banner accepts video (mp4/webm up to 30MB) in addition to images.
+  function ccSetBannerPreview(d,isVid){
+    ['bannerBox','pvBanner'].forEach(function(id){var el=$(id);if(!el)return;var ov=el.querySelector('video.cc-bv');if(isVid){el.style.backgroundImage='';if(!ov){ov=document.createElement('video');ov.className='cc-bv';ov.muted=true;ov.autoplay=true;ov.loop=true;ov.playsInline=true;ov.setAttribute('playsinline','');ov.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0';el.insertBefore(ov,el.firstChild);}ov.src=d;el.classList.add('has');}else{if(ov)ov.remove();el.style.backgroundImage='url('+d+')';el.classList.add('has');}});
+  }
+  $('f-banner').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var isVid=/^video\//.test(f.type||'');var lim=isVid?30*1024*1024:5*1024*1024;if(f.size>lim){AuronDialog({type:'error',title:'File too large',message:isVid?'The banner video must be 30MB or smaller.':'The banner image must be 5MB or smaller.'});this.value='';return;}var r=new FileReader();r.onload=function(){IMG.banner=r.result;IMG.bannerIsVid=isVid;ccSetBannerPreview(r.result,isVid);try{bannerPos.reset();}catch(e){}};r.readAsDataURL(f);});
+  $('f-logo').addEventListener('change',function(){readImg(this,function(d){IMG.logo=d;var b=$('logoBox');b.style.backgroundImage='url('+d+')';b.classList.add('has');logoPos.reset();var p=$('pvLogo');p.style.backgroundImage='url('+d+')';});});
+
+  // ---- royalties toggle ----
+  $('royOn').addEventListener('change',function(){$('royBody').style.display=this.checked?'block':'none';if(!this.checked){$('royOther').checked=false;$('royAddrWrap').style.display='none';}});
+  $('royOther').addEventListener('change',function(){$('royAddrWrap').style.display=this.checked?'block':'none';});
+
+  // ---- links collapse ----
+  $('linksToggle').addEventListener('click',function(){$('linksCard').classList.toggle('open');});
+
+  // ---- live preview ----
+  function pv(){
+    $('pvName').textContent=$('f-name').value||'Collection name';
+    var slug=$('f-slug').value||slugify($('f-name').value)||'your-collection';
+    $('slugPv').textContent=slug;
+    $('pvCat').textContent=$('f-cat').value;
+    $('pvMode').textContent=MODE==='A'?'Bonding \u00b7 ERC-1155':'Art \u00b7 ERC-721';
+    $('typeBadge').textContent=MODE==='A'?'Bonding \u00b7 ERC-1155':'Art \u00b7 ERC-721';
+    $('pvBy').innerHTML='by <a href="/portfolio" class="cc-bylink">'+whoBy()+'</a>';
+    $('tokenSlot').innerHTML=MODE==='A'
+      ? '<div class="cc-tok-lbl">Token</div><div class="cc-tok-note">A token is created automatically when this collection sells out. Its button shows up on the collection profile once it graduates.</div><button class="cc-tok-btn" disabled>\u25c6 Token \u2014 appears after sellout</button>'
+      : '<div class="cc-tok-lbl">Token</div><div class="cc-tok-note">Art collection \u2014 no token. Marketplace &amp; royalties only.</div>';
+  }
+  ['f-name','f-slug','f-desc','f-cat'].forEach(function(id){var el=$(id);if(el){el.addEventListener('input',pv);el.addEventListener('change',pv);}});
+  (function restoreDraft(){
+    try{
+      var slug=(new URLSearchParams(location.search)).get('c')||localStorage.getItem('auron-active-collection')||'';
+      if(!slug)return;
+      var arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');if(!Array.isArray(arr))return;
+      var d=arr.find(function(c){return c&&c.slug===slug;});
+      if(!d||d.configured)return;
+      if(d.mode&&d.mode!==MODE)return;
+      if($('f-name'))$('f-name').value=d.name||'';
+      if($('f-slug'))$('f-slug').value=d.slug||'';
+      if($('f-desc'))$('f-desc').value=d.desc||'';
+      if($('f-cat')&&d.cat)try{$('f-cat').value=d.cat;}catch(e){}
+      if($('f-web'))$('f-web').value=d.web||'';
+      if($('f-x'))$('f-x').value=d.x||'';
+      if($('f-dc'))$('f-dc').value=d.discord||'';
+      if(d.royalty&&$('royOn')){$('royOn').checked=true;if($('royBody'))$('royBody').style.display='block';if($('f-roy'))$('f-roy').value=d.royalty;if(d.royaltyReceiver&&$('royOther')){$('royOther').checked=true;if($('royAddrWrap'))$('royAddrWrap').style.display='block';if($('f-royaddr'))$('f-royaddr').value=d.royaltyReceiver;}}
+      if(d.banner){IMG.banner=d.banner;var bb=$('bannerBox');if(bb){bb.style.backgroundImage='url('+d.banner+')';bb.classList.add('has');if(d.bannerPos)bb.style.backgroundPosition=d.bannerPos;}var pb=$('pvBanner');if(pb){pb.style.backgroundImage='url('+d.banner+')';if(d.bannerPos)pb.style.backgroundPosition=d.bannerPos;}}
+      if(d.logo){IMG.logo=d.logo;var lb=$('logoBox');if(lb){lb.style.backgroundImage='url('+d.logo+')';lb.classList.add('has');if(d.logoPos)lb.style.backgroundPosition=d.logoPos;}var pl=$('pvLogo');if(pl){pl.style.backgroundImage='url('+d.logo+')';if(d.logoPos)pl.style.backgroundPosition=d.logoPos;}}
+    }catch(e){}
+  })();
+  pv();
+
+  // ---- deploy ----
+  window.ccDeploy=async function(){
+    var name=($('f-name').value||'').trim();
+    var _bad=[],_fx=[];
+    if(!name){_bad.push('Collection name — required');_fx.push('f-name');}
+    if(!IMG.logo){_bad.push('Collection logo (profile photo) — required');_fx.push('logoBox');}
+    if(!IMG.banner){_bad.push('Banner image — required');_fx.push('bannerBox');}
+    if(_bad.length){AuronDialog({type:'error',title:'A few things to finish',message:'Please fill in the highlighted part'+(_bad.length>1?'s':'')+' before you launch your collection.',fields:_fx,items:_bad});return;}
+    var slug=$('f-slug').value||slugify(name);
+    var royOn=$('royOn').checked;
+    var rec=($('royOther')&&$('royOther').checked)?($('f-royaddr').value||'').trim():'';
+    async function uploadClean(src,kind){
+      if(!src || !/^data:/i.test(String(src))) return {url:src||'',thumbUrl:src||''};
+      if(!(window.AuronNFTWeb3&&window.AuronNFTWeb3.uploadImage)) return {url:src,thumbUrl:src};
+      var opt=kind==='banner'?{maxFull:1920,maxThumb:960,fullQuality:.90,thumbQuality:.84}:{maxFull:1024,maxThumb:640,fullQuality:.90,thumbQuality:.84};
+      return await window.AuronNFTWeb3.uploadImage(src,opt);
+    }
+    var saveBtn=document.querySelector('.cc-btn,button[onclick="ccDeploy()"]');
+    if(saveBtn){saveBtn.disabled=true;saveBtn.dataset.oldText=saveBtn.textContent;saveBtn.textContent='Optimizing media…';}
+    var _banner={url:IMG.banner,thumbUrl:IMG.banner}, _logo={url:IMG.logo,thumbUrl:IMG.logo};
+    try{
+      _banner=await uploadClean(IMG.banner,'banner');
+      _logo=await uploadClean(IMG.logo,'logo');
+    }catch(e){
+      if(saveBtn){saveBtn.disabled=false;saveBtn.textContent=saveBtn.dataset.oldText||'Continue';}
+      AuronDialog({type:'error',title:'Media upload failed',message:(e&&e.message)||'Could not upload collection images. Please try again.'});return;
+    }
+    if(saveBtn){saveBtn.disabled=false;saveBtn.textContent=saveBtn.dataset.oldText||'Continue';}
+    var obj={
+      name:name,slug:slug,by:whoBy(),owner:myAddr(),desc:$('f-desc').value||'',
+      cat:$('f-cat').value,mode:MODE,standard:(MODE==='A'?'ERC1155':'ERC721'),graduationStandard:(MODE==='A'?'Robinhood Token':''),
+      royalty:royOn?(parseFloat($('f-roy').value)||0):0,
+      royaltyReceiver:royOn?rec:'',
+      web:$('f-web').value||'',x:$('f-x').value||'',discord:$('f-dc').value||'',
+      bannerPos:bannerPos.css(),logoPos:logoPos.css(),
+      created:Date.now()
+    };
+    function persist(withImg){
+      var o=JSON.parse(JSON.stringify(obj));
+      if(withImg){o.banner=_banner.url||'';o.bannerImage=_banner.url||'';o.coverImage=_banner.url||'';o.logo=_logo.thumbUrl||_logo.url||'';o.logoImage=_logo.url||_logo.thumbUrl||'';o.thumb=_logo.thumbUrl||_logo.url||'';o.art=_logo.url||_logo.thumbUrl||'';o.itemImage=_logo.url||_logo.thumbUrl||'';}else{o.banner='';o.bannerImage='';o.coverImage='';o.logo='';o.logoImage='';o.thumb='';o.art='';o.itemImage='';}
+      var arr=[];try{arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');if(!Array.isArray(arr))arr=[];}catch(e){arr=[];}
+      var i=arr.findIndex(function(c){return c.slug===o.slug;});
+      if(i>=0)arr[i]=o;else arr.push(o);
+      localStorage.setItem('auron-collections-v1',JSON.stringify(arr));
+      try{if(window.AURON&&AURON.saveCollection)AURON.saveCollection(o);}catch(e){}
+      try{localStorage.setItem('auron-active-collection',o.slug);}catch(e){}
+    }
+    try{persist(true);}catch(e){try{persist(false);}catch(e2){AuronDialog({type:'error',title:'Could not save',message:'Your browser storage is full, so the collection could not be saved. Remove a large image or free up space, then try again.'});return;}}
+    var _u=(MODE==='B'?'/create-nft-art':'/create-nft-bonding')+'?c='+encodeURIComponent(slug);if(window.AuronRouter&&AuronRouter.navigate){AuronRouter.navigate(_u);}else{window.location.href=_u;}
+  };
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

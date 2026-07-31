@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Create NFT</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="create-nft" class="chub">
+<main class="wrap">
+
+  <div class="cn-subnav" id="cnSubnav">
+    <button class="cn-sub-tab on" data-v="create">Create NFT</button>
+    <button class="cn-sub-tab" data-v="mine">My Collection</button>
+  </div>
+
+  <div class="lc-wrap" id="createView">
+    <section id="choiceWrap" class="lc-choice-wrap">
+      <div class="lc-head">
+        <h1 class="lc-title">Launch Your Collection</h1>
+        <p class="lc-sub">Choose how you want to launch your collection on Auron.</p>
+      </div>
+      <div class="lc-cards">
+        <div class="lc-card" data-mode="A" tabindex="0" role="button" aria-label="Bonding Launch">
+          <span class="lc-check">✓</span>
+          <div class="lc-ic lc-ic-bond"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect class="lc-frame-b" x="6" y="15" width="27" height="27" rx="5"/>
+            <rect class="lc-frame-f" x="15" y="6" width="27" height="27" rx="5"/>
+            <circle cx="23" cy="16" r="2.5" fill="currentColor" stroke="none"/>
+            <path d="M18 31l6-7 4 4 3-3 7 7"/>
+          </svg></div>
+          <h3 class="lc-card-title">Bonding Launch</h3>
+          <div class="lc-std">ERC-1155</div>
+          <p class="lc-card-desc">NFTs become a token after sellout.</p>
+          <div class="lc-tags">Bonding Curve · Liquidity · Rewards</div>
+        </div>
+        <div class="lc-card" data-mode="B" tabindex="0" role="button" aria-label="NFT Collection">
+          <span class="lc-check">✓</span>
+          <div class="lc-ic lc-ic-nft"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="30" height="30" rx="5"/>
+            <circle cx="18" cy="19" r="3" fill="currentColor" stroke="none"/>
+            <path d="M12 35l9-9 5 5 4-4 7 7"/>
+          </svg></div>
+          <h3 class="lc-card-title">NFT Collection</h3>
+          <div class="lc-std">ERC-721</div>
+          <p class="lc-card-desc">Marketplace-ready NFT collection.</p>
+          <div class="lc-tags">Royalties · Metadata · Supply</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="mc-wrap" id="mineView" style="display:none">
+    <div id="mcRoot"></div>
+  </div>
+
+</main>
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<script src="assets/js/ui/portfolio.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/holdings.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/mycollection.js?v=20260714pf2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/stocks.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auron-web3.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/stock-trade.js?v=20260730mainnet2"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function grad(seed){seed=String(seed||'auron');var h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;var a=h%360;return 'linear-gradient(135deg,hsl('+a+',68%,58%),hsl('+((a+46)%360)+',66%,45%))';}
+  var cols=[];try{cols=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');}catch(e){cols=[];}
+  if(!Array.isArray(cols))cols=[];
+
+  /* ---- subnav tabs ---- */
+  var createView=$('createView'),mineView=$('mineView');
+  function show(v){
+    var mine=v==='mine';
+    createView.style.display=mine?'none':'block';
+    mineView.style.display=mine?'block':'none';
+    document.body.classList.toggle('mc-wide',mine);
+    if(mine){try{AuronMyCollection.render();}catch(e){}}
+    Array.prototype.forEach.call(document.querySelectorAll('.cn-sub-tab'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+    try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.cn-sub-tab'),function(b){b.addEventListener('click',function(){show(b.getAttribute('data-v'));});});
+
+  /* ---- My Collection (full portfolio clone, rendered by mycollection.js) ---- */
+  function renderMineView(){try{AuronMyCollection.render();}catch(e){}}
+
+  /* ---- choice cards ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.lc-card'),function(card){
+    function sel(){
+      document.querySelectorAll('.lc-card').forEach(function(c){c.classList.remove('selected');});
+      card.classList.add('selected');
+      var m=card.getAttribute('data-mode');
+      try{localStorage.setItem('auron-launch-type',m);}catch(e){}
+      setTimeout(function(){var _u='/create-collection?mode='+m;if(window.AuronRouter&&AuronRouter.navigate){AuronRouter.navigate(_u);}else{window.location.href=_u;}},270);
+    }
+    card.addEventListener('click',sel);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();}});
+  });
+
+  /* ---- default view = Create NFT (My Collection only on tab click) ---- */
+  if((new URLSearchParams(location.search)).get('tab')==='mine')show('mine');else show('create');
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

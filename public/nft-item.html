@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Item</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+
+<style>
+#ndMedia.auron-item-fit{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;background-color:#080a0f!important}
+.nd-market-panel{margin-top:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.045)}
+.nd-market-title{font-weight:800;margin-bottom:6px}.nd-market-body{color:var(--txt-2);font-size:13px;line-height:1.45}
+</style>
+<link rel="stylesheet" href="assets/css/auron-nft-item-state-v10.css?v=20260714fix2">
+</head>
+<body data-page="collections">
+<main class="wrap">
+  <a class="cn-back" id="backLink" href="/collections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> <span id="backTx">Back to collection</span></a>
+  <div class="nd-grid">
+    <div class="nd-left">
+      <div class="nd-media" id="ndMedia"></div>
+      <div class="cn-card"><h4>Traits</h4><div class="nd-traits" id="ndTraits"></div></div>
+    </div>
+    <div class="nd-right">
+      <div class="nd-col"><a id="ndColLink" href="#"></a></div>
+      <h1 class="nd-name" id="ndName">Item</h1>
+      <div class="nd-owner" id="ndOwner"></div>
+      <div class="nd-pricebox" id="ndPrice"></div>
+      <div class="cn-card"><h4>Details</h4><div class="nd-details" id="ndDetails"></div></div>
+      <div class="cn-card"><h4>Listings</h4><div id="ndListings"></div></div>
+      <div class="cn-card"><h4>Offers</h4><div id="ndOffers"></div></div>
+      <div class="cn-card"><h4>Item activity</h4><div id="ndAct"></div></div>
+    </div>
+  </div>
+</main>
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/data/nft-sample.js?v=20260714fix2"></script>
+<script src="assets/js/data/collections-sample.js?v=20260730mainnet2"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+(function AURON_RENDER_NFT_ITEM(){
+  var $=function(id){return document.getElementById(id);};
+  var chk='<svg class="vchk" width="15" height="15" viewBox="0 0 24 24" style="vertical-align:-2px"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="M7 12.4l3.2 3.1 6.8-6.9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var p=new URLSearchParams(location.search);var slug=p.get('c'),iid=String(p.get('i')||'1');
+  var C=(window.AURON_findCollection?window.AURON_findCollection(slug):(window.AURON_COLLECTIONS||[])[0]);
+  if(!C||!Array.isArray(C.items)||!C.items.length){window.__nftItemRetry=(window.__nftItemRetry||0)+1;if(window.__nftItemRetry<=20){$('ndName').textContent='Syncing NFT…';setTimeout(AURON_RENDER_NFT_ITEM,400);return;}document.querySelector('.wrap').innerHTML='<div class="col-empty">Item not found. <a href="/collections">Explore</a></div>';return;}
+  var it=C.items.filter(function(x){return String(x.tokenId!=null?x.tokenId:x.id)===iid||String(x.id)===iid;})[0]||C.items[0];
+  var tierCol={Common:'#9aa0a8',Rare:'#4ade80',Epic:'#00C805',Legendary:'#B9FF66',Mythic:'#f59e0b'}; if(!it.traits)it.traits={}; if((it.rarityTier||it.rarity)&&!it.traits.Rarity)it.traits.Rarity=it.rarityTier||it.rarity; if(it.rewardMultiplier&&!it.traits['Reward Multiplier'])it.traits['Reward Multiplier']=String(it.rewardMultiplier)+'x';
+
+  /* ---- local marketplace state (localStorage) ---- */
+  var MKEY='auron-nft-market-v1';
+  function loadMkt(){try{return JSON.parse(localStorage.getItem(MKEY))||{};}catch(e){return {};}}
+  function saveMkt(m){try{localStorage.setItem(MKEY,JSON.stringify(m));}catch(e){}}
+  var IK=C.slug+'#'+it.id;
+  function st(){var m=loadMkt();return m[IK]||{};}
+  function setSt(patch){var m=loadMkt();m[IK]=Object.assign({},m[IK]||{},patch);saveMkt(m);}
+  function me(){return ((window.AuronWallet&&AuronWallet().address)||'').toLowerCase();}
+  function short(a){a=String(a||'');return /^0x/i.test(a)&&a.length>12?(a.slice(0,6)+'\u2026'+a.slice(-4)):a;}
+  function addrLink(a){return '<a class="nd-addr" href="/portfolio?a='+encodeURIComponent(a)+'">'+short(a)+'</a>';}
+  function fmtExp(ts){var d=(+ts||Date.now())-Date.now();if(d<=0)return 'expired';var h=d/36e5;return h<24?(Math.round(h)+'h'):(Math.round(h/24)+'d');}
+
+  var base=+it.last||0;
+  var S=st();
+  var owner=S.owner||it.owner;
+  var listed=(S.listed!=null)?S.listed:it.listed;
+  var price=S.price||it.price;
+  var offers=S.offers||[];
+  var acts=S.activity||[{event:'Mint',price:it.last||'Mint',from:owner,ts:it.mintedAt||it.ts||Date.now()}];
+  function persist(){setSt({owner:owner,listed:listed,price:price,offers:offers.slice(0,40),activity:acts.slice(0,40)});}
+
+  document.title='Auron — '+it.name;
+  $('backLink').href='/collection?c='+C.slug;$('backTx').textContent='Back to '+C.name;
+  var _itemMedia=it.imageUri||it.image||it.art||it.thumb||C.itemImage||C.imageUri||C.art||C.logoImage||C.logo||C.bannerImage||C.banner||'';
+  $('ndMedia').style.backgroundColor=it.bg||'#0e0f13';$('ndMedia').style.backgroundImage='url(\''+_itemMedia+'\')';$('ndMedia').classList.add('auron-item-fit');
+  $('ndColLink').href='/collection?c='+C.slug;$('ndColLink').innerHTML=C.name+(C.official?chk:'');
+  $('ndName').textContent=it.name;
+
+  function renderOwner(){var rt=it.rarityTier||it.rarity||((it.traits&&it.traits.Rarity)||'');var rm=it.rewardMultiplier||it.multiplier||((it.traits&&it.traits['Reward Multiplier'])||'');$('ndOwner').innerHTML='Owned by <b>'+addrLink(owner)+'</b> \u00b7 Rarity rank <b>#'+it.rank+'</b>'+(rt?' \u00b7 <b>'+rt+'</b>':'')+(rm?' \u00b7 '+rm+' reward':'');}
+
+  function renderPrice(){
+    var mine=(!!me()&&me()===String(owner).toLowerCase());
+    var html=(listed?
+      '<div class="nd-plabel">Current price</div><div class="nd-pval">'+price+' ETH</div>':
+      '<div class="nd-plabel">Not listed</div><div class="nd-pval">Last '+it.last+' ETH</div>');
+    html+='<div class="nd-btns">';
+    if(listed&&!mine)html+='<button class="btn btn-primary" onclick="ndBuy()">Buy now \u00b7 '+price+' ETH</button>';
+    if(!mine)html+='<button class="btn btn-ghost" onclick="ndOffer()">Make offer</button>';
+    if(mine&&!listed)html+='<button class="btn btn-primary" onclick="ndList()">List for sale</button>';
+    if(mine&&listed)html+='<button class="btn btn-ghost" onclick="ndUnlist()">Cancel listing</button>';
+    html+='</div>';
+    $('ndPrice').innerHTML=html;
+  }
+
+  function ndMarketPanel(title,body,kind){
+    var box=document.getElementById('ndMarketPanel');
+    if(!box){box=document.createElement('div');box.id='ndMarketPanel';box.className='nd-market-panel';$('ndPrice').appendChild(box);}
+    box.innerHTML='<div class="nd-market-title">'+title+'</div><div class="nd-market-body">'+body+'</div>';
+  }
+  function ndMarketplaceInactive(action){
+    if(!me()){if(window.connectWallet)connectWallet();return true;}
+    ndMarketPanel(action+' is not active yet','NFT marketplace actions will require an on-chain transaction. The current local preview no longer marks purchases, listings, or offers as completed without wallet signing.');
+    return true;
+  }
+  window.ndBuy=function(){if(ndMarketplaceInactive('Buy'))return;
+
+    acts.unshift({event:'Sale',price:price,from:me(),ts:Date.now()});owner=me();listed=false;persist();
+    try{if(window.AuronRecordTrade)AuronRecordTrade({addr:C.slug,sym:C.name,side:'buy',kind:'nft',eth:parseFloat(price)||0,tokens:1});}catch(e){}
+    AuronDialog({type:'success',title:'Purchased',message:'You bought '+it.name+' for '+price+' ETH.'});renderAll();};
+  window.ndOffer=function(){if(ndMarketplaceInactive('Make offer'))return;
+    var v=window.prompt('Offer amount in ETH:',(base||0.001).toFixed(4));if(v==null)return;v=parseFloat(v);
+    if(!(v>0)){AuronDialog({type:'error',title:'Invalid amount',message:'Enter a valid ETH amount.'});return;}
+    offers.unshift({price:v.toFixed(4),from:me(),expires:Date.now()+7*864e5});acts.unshift({event:'Offer',price:v.toFixed(4),from:me(),ts:Date.now()});persist();
+    AuronDialog({type:'success',title:'Offer placed',message:'Offer of '+v.toFixed(4)+' ETH submitted.'});renderAll();};
+  window.ndList=function(){if(ndMarketplaceInactive('List for sale'))return;var v=0;
+    if(!(v>0)){AuronDialog({type:'error',title:'Invalid price',message:'Enter a valid ETH amount.'});return;}
+    price=v.toFixed(4);listed=true;acts.unshift({event:'List',price:price,from:me(),ts:Date.now()});persist();
+    AuronDialog({type:'success',title:'Listed',message:it.name+' listed for '+price+' ETH.'});renderAll();};
+  window.ndUnlist=function(){if(ndMarketplaceInactive('Cancel listing'))return;};
+  window.ndAccept=function(idx){if(ndMarketplaceInactive('Accept offer'))return;var of=offers[idx];if(!of)return;acts.unshift({event:'Sale',price:of.price,from:of.from,ts:Date.now()});owner=of.from;listed=false;offers.splice(idx,1);persist();
+    AuronDialog({type:'success',title:'Offer accepted',message:'Sold to '+short(of.from)+' for '+of.price+' ETH.'});renderAll();};
+
+  function renderTraits(){$('ndTraits').innerHTML=Object.keys(it.traits).map(function(k){var v=it.traits[k];var pct=(Math.abs(Math.sin((k.length+v.length)))*40+3).toFixed(0);
+    return '<div class="nd-trait'+(k==='Tier'?' nd-tier-live':'')+'"><span class="tk">'+k+'</span><span class="tv">'+v+'</span><span class="tp">'+pct+'% have this</span></div>';}).join('');}
+
+  function kv(l,v){return '<div class="cl-kv"><span>'+l+'</span><b>'+v+'</b></div>';}
+  $('ndDetails').innerHTML=kv('Contract','0x\u2026'+C.slug.slice(0,4))+kv('Token ID',it.tokenId||it.id)+kv('Standard',C.mode==='A'?'ERC-1155':'ERC-721')+kv('Chain','Robinhood Chain')+kv('Metadata','Ready')+kv('Royalty',C.royalty)+kv('Creator',addrLink(C.by));
+
+  function renderListings(){var mine=(!!me()&&me()===String(owner).toLowerCase());
+    $('ndListings').innerHTML=listed?
+      '<div class="nd-tr h"><span>Price</span><span>From</span><span>Qty</span><span class="nd-tr-act"></span></div><div class="nd-tr"><span>'+price+' ETH</span><span>'+addrLink(owner)+'</span><span>1</span><span class="nd-tr-act">'+(mine?'':'<button class="it-buy sm gray" onclick="ndBuy()">Buy</button>')+'</span></div>':
+      '<div class="cl-empty2">No active listings.</div>';}
+  function renderOffers(){var mine=(!!me()&&me()===String(owner).toLowerCase());
+    $('ndOffers').innerHTML='<div class="nd-tr h"><span>Price</span><span>From</span><span>Expires</span><span class="nd-tr-act"></span></div>'+(offers.length?offers.map(function(o,i){
+      return '<div class="nd-tr"><span>'+o.price+' ETH</span><span>'+addrLink(o.from)+'</span><span>'+fmtExp(o.expires)+'</span><span class="nd-tr-act">'+(mine?'<button class="it-buy sm gray" onclick="ndAccept('+i+')">Accept</button>':'')+'</span></div>';}).join(''):'<div class="cl-empty2">No offers yet.</div>');}
+  function renderAct(){$('ndAct').innerHTML='<div class="nd-tr h"><span>Event</span><span>Price</span><span>From</span><span>Time</span></div>'+acts.slice(0,20).map(function(e){
+      return '<div class="nd-tr"><span class="cl-ev">'+e.event+'</span><span>'+e.price+' ETH</span><span>'+addrLink(e.from)+'</span><span>'+(window.fmtAge?fmtAge(e.ts):'')+'</span></div>';}).join('');}
+  function renderAll(){renderOwner();renderPrice();renderTraits();renderListings();renderOffers();renderAct();}
+  renderAll();
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+
+<script src="assets/js/web3/artifacts.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/nft-marketplace.js?v=20260730mainnet2"></script>
+
+<script src="assets/js/nftfix/auron-nft-item-state-v10.js?v=20260730mainnet2"></script>
+</body>
+</html>

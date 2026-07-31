@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Official Auronhood documentation for token launches, NFT Bonding, on-chain rewards, vaults, trading, and security on Robinhood Chain.">
+<meta name="theme-color" content="#0a0d0c">
+<title>Auronhood Docs — Launch, Bond & Trade on Robinhood Chain</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714docs">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080b0a;
+  --panel:#0e1311;
+  --panel-2:#121916;
+  --panel-3:#17201c;
+  --line:#26322c;
+  --line-soft:#1c2722;
+  --text:#f2f7f4;
+  --muted:#a9b7b0;
+  --dim:#718078;
+  --green:#00c805;
+  --green-2:#64e86a;
+  --green-soft:rgba(0,200,5,.10);
+  --warning:#f6c453;
+  --danger:#ff7373;
+  --shadow:0 24px 90px rgba(0,0,0,.28);
+  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:
+  radial-gradient(circle at 74% -10%,rgba(0,200,5,.12),transparent 34rem),
+  radial-gradient(circle at -10% 28%,rgba(0,200,5,.06),transparent 28rem),
+  var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px;padding:0 26px;border-bottom:1px solid rgba(38,50,44,.8);background:rgba(8,11,10,.84);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.brand img{width:30px;height:30px;object-fit:contain}
+.brand span{color:var(--dim);font-weight:650}
+.top-actions{display:flex;align-items:center;gap:10px}
+.network-pill,.status-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px;font-weight:700}
+.network-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(0,200,5,.8)}
+.back-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--muted);font-size:13px;font-weight:700;transition:.18s ease}
+.back-link:hover{border-color:#3c5046;color:var(--text);background:var(--panel)}
+.layout{display:grid;grid-template-columns:260px minmax(0,900px);justify-content:center;gap:48px;max-width:1280px;margin:0 auto;padding:34px 24px 110px}
+.sidebar{position:sticky;top:98px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding-right:8px;scrollbar-width:thin}
+.search{position:relative;margin-bottom:18px}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);outline:none;padding:0 13px 0 39px;transition:.18s ease}
+.search input:focus{border-color:rgba(0,200,5,.65);box-shadow:0 0 0 3px rgba(0,200,5,.08)}
+.search svg{position:absolute;left:13px;top:13px;width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2}
+.nav-group{margin:17px 0 7px;padding:0 11px;color:var(--dim);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.nav-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:10px;color:var(--muted);font-size:13px;font-weight:650;transition:.16s ease}
+.nav-link:hover{color:var(--text);background:var(--panel)}
+.nav-link.active{color:var(--text);background:var(--green-soft);box-shadow:inset 2px 0 var(--green)}
+.nav-link.hidden{display:none}
+.main{min-width:0}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(18,25,22,.98),rgba(10,14,12,.98));padding:46px 42px 40px;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-88px;top:-132px;width:330px;height:330px;border-radius:50%;border:70px solid rgba(0,200,5,.055);box-shadow:0 0 90px rgba(0,200,5,.09)}
+.eyebrow{position:relative;z-index:1;display:flex;align-items:center;gap:8px;color:var(--green-2);font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.eyebrow::before{content:"";width:20px;height:1px;background:var(--green)}
+h1{position:relative;z-index:1;max-width:720px;margin:14px 0 15px;font-size:clamp(38px,6vw,64px);line-height:1.01;letter-spacing:-.055em;font-weight:900}
+.hero p{position:relative;z-index:1;max-width:680px;margin:0;color:var(--muted);font-size:16px;line-height:1.75}
+.hero-badges{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.hero-badges span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(8,11,10,.5);border-radius:999px;padding:7px 11px;color:#c5d1cb;font-size:12px;font-weight:750}
+.hero-badges i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.section{scroll-margin-top:94px;padding:56px 2px 4px;border-bottom:1px solid var(--line-soft)}
+.section:last-child{border-bottom:0}
+.section-kicker{color:var(--green-2);font-family:var(--mono);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+h2{margin:0 0 10px;font-size:30px;line-height:1.2;letter-spacing:-.035em;font-weight:880}
+h3{margin:28px 0 9px;font-size:17px;letter-spacing:-.015em}
+p{margin:9px 0;color:var(--muted);font-size:14.5px}
+.lead{font-size:16px;line-height:1.75;max-width:760px}
+.grid-2,.grid-3,.grid-4{display:grid;gap:13px;margin-top:20px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,var(--panel),rgba(14,19,17,.72));padding:19px 20px}
+.card strong{display:block;margin-bottom:5px;font-size:14px;letter-spacing:-.01em}
+.card p{margin:0;font-size:13.5px;line-height:1.62}
+.icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border:1px solid rgba(0,200,5,.25);border-radius:11px;background:var(--green-soft);color:var(--green-2);font-weight:850}
+.metric{font-family:var(--mono);font-size:24px;font-weight:850;letter-spacing:-.04em;color:var(--text)}
+.metric-label{color:var(--dim);font-size:12px;font-weight:700}
+.note{margin:20px 0;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:14px;background:var(--panel);padding:15px 17px;color:var(--muted);font-size:13.5px}
+.note strong{color:var(--text)}
+.warning{border-left-color:var(--warning)}
+.table-wrap{overflow:auto;margin:18px 0;border:1px solid var(--line);border-radius:17px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{padding:12px 15px;border-bottom:1px solid var(--line);color:var(--dim);font-size:10px;font-weight:850;letter-spacing:.1em;text-align:left;text-transform:uppercase}
+td{padding:14px 15px;border-bottom:1px solid var(--line-soft);color:var(--muted);font-size:13.5px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--text)}
+.value{font-family:var(--mono);color:var(--text);font-weight:750;white-space:nowrap}
+.flow{display:grid;gap:8px;margin:19px 0}
+.flow-row{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:14px 15px}
+.flow-num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--green-soft);color:var(--green-2);font-family:var(--mono);font-size:12px;font-weight:850}
+.flow-row strong{font-size:13.5px}
+.flow-row p{margin:2px 0 0;font-size:13px}
+.check-list{display:grid;gap:9px;margin:15px 0;padding:0;list-style:none}
+.check-list li{position:relative;padding-left:26px;color:var(--muted);font-size:14px}
+.check-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green-2);font-weight:900}
+.faq{display:grid;gap:9px;margin-top:18px}
+details{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:0 16px}
+summary{cursor:pointer;list-style:none;padding:16px 30px 16px 0;color:var(--text);font-size:14px;font-weight:750;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:14px;color:var(--green-2);font-size:20px;font-weight:500}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 16px;margin:0}
+.legal{margin-top:30px;border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:18px 20px;color:var(--dim);font-size:12.5px;line-height:1.65}
+.footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+.mobile-nav{display:none}
+@media(max-width:980px){
+  .layout{grid-template-columns:220px minmax(0,1fr);gap:28px}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .topbar{height:64px;padding:0 14px}.network-pill{display:none}.brand span{display:none}
+  .layout{display:block;padding:18px 14px 80px}.sidebar{display:none}.mobile-nav{display:block;position:sticky;top:64px;z-index:30;margin:0 -14px 18px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(8,11,10,.92);backdrop-filter:blur(16px);overflow:auto;white-space:nowrap}.mobile-nav a{display:inline-flex;margin-right:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;font-weight:700}.hero{padding:34px 22px}.hero::after{right:-170px}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.section{padding-top:44px}h2{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/index" aria-label="Auronhood home">
+    <img src="assets/auron-logo-new.png?v=20260714docs" alt="Auronhood logo">
+    Auronhood <span>/ Docs</span>
+  </a>
+  <div class="top-actions">
+    <span class="network-pill">Robinhood Chain</span>
+    <a class="back-link" href="/index">Open Auronhood →</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="docsSearch" type="search" placeholder="Search docs" autocomplete="off" aria-label="Search documentation">
+    </label>
+    <div class="nav-group">Start Here</div>
+    <a class="nav-link" href="#overview">Overview</a>
+    <a class="nav-link" href="#quick-start">Quick Start</a>
+    <a class="nav-link" href="#launch-options">Launch Options</a>
+    <div class="nav-group">Tokens</div>
+    <a class="nav-link" href="#create-token">Create Token</a>
+    <a class="nav-link" href="#fair-stock">Fair Stock Pairs</a>
+    <a class="nav-link" href="#token-allocation">Token Allocation</a>
+    <a class="nav-link" href="#trading-fees">Trading Fees</a>
+    <a class="nav-link" href="#vesting">Creator Vesting</a>
+    <div class="nav-group">NFT Bonding</div>
+    <a class="nav-link" href="#nft-collections">NFT Collections</a>
+    <a class="nav-link" href="#bonding">Bonding Lifecycle</a>
+    <a class="nav-link" href="#mint-revenue">Mint Revenue</a>
+    <a class="nav-link" href="#graduation">Graduation</a>
+    <div class="nav-group">Protocol</div>
+    <a class="nav-link" href="#airdrops">On-Chain Airdrops</a>
+    <a class="nav-link" href="#burns">Scheduled Burns</a>
+    <a class="nav-link" href="#marketplace">NFT Marketplace</a>
+    <a class="nav-link" href="#security">Security</a>
+    <a class="nav-link" href="#risks">Risk Notice</a>
+    <div class="nav-group">Support</div>
+    <a class="nav-link" href="#faq">FAQ</a>
+  </aside>
+
+  <nav class="mobile-nav" aria-label="Mobile documentation navigation">
+    <a href="#overview">Overview</a><a href="#create-token">Tokens</a><a href="#fair-stock">Fair Stock</a><a href="#bonding">NFT Bonding</a><a href="#trading-fees">Fees</a><a href="#airdrops">Airdrops</a><a href="#security">Security</a><a href="#faq">FAQ</a>
+  </nav>
+
+  <main class="main">
+    <section class="hero" id="overview">
+      <div class="eyebrow">Auronhood Documentation</div>
+      <h1>Launch communities. Build markets. Stay on-chain.</h1>
+      <p>Auronhood is a non-custodial launch platform for tokens, NFT collections, community rewards, and trading on Robinhood Chain. It combines guided creation flows with transparent vault rules and on-chain settlement.</p>
+      <div class="hero-badges">
+        <span><i></i>No-code launches</span>
+        <span><i></i>On-chain vaults</span>
+        <span><i></i>Item-level NFT trading</span>
+        <span><i></i>Self-custody</span>
+      </div>
+    </section>
+
+    <section class="section" id="quick-start" data-search="quick start connect wallet explore create trade launch">
+      <div class="section-kicker">Start Here</div>
+      <h2>Quick Start</h2>
+      <p class="lead">Auronhood keeps the core experience simple: connect, explore, create, and trade from one interface.</p>
+      <div class="flow">
+        <div class="flow-row"><span class="flow-num">1</span><div><strong>Connect a wallet</strong><p>Use a supported wallet or account login. Your assets remain under your control.</p></div></div>
+        <div class="flow-row"><span class="flow-num">2</span><div><strong>Explore live markets</strong><p>Browse tokens, Art Collections, Bonding Collections, and active listings.</p></div></div>
+        <div class="flow-row"><span class="flow-num">3</span><div><strong>Create or participate</strong><p>Launch a token, create an NFT collection, mint during a bonding phase, or trade an existing market.</p></div></div>
+        <div class="flow-row"><span class="flow-num">4</span><div><strong>Verify before signing</strong><p>Review the network, asset address, amount, and transaction details in your wallet.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="launch-options" data-search="launch options token art collection bonding collection erc721 erc1155">
+      <div class="section-kicker">Creation</div>
+      <h2>Three Ways to Launch</h2>
+      <div class="grid-3">
+        <article class="card"><div class="icon">T</div><strong>Create Token</strong><p>Launch a fixed-supply token with liquidity, vesting, an airdrop vault, and a scheduled burn vault.</p></article>
+        <article class="card"><div class="icon">A</div><strong>Art Collection</strong><p>Create an ERC-721 collection for art, collectibles, and item-level marketplace trading.</p></article>
+        <article class="card"><div class="icon">B</div><strong>Bonding Collection</strong><p>Launch an ERC-1155 collection that can graduate into a tradable token after the mint phase.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="create-token" data-search="create token one signature automatic trading liquidity launch fixed supply">
+      <div class="section-kicker">Tokens</div>
+      <h2>Create Token</h2>
+      <p class="lead">Create Token combines token creation, vault allocation, liquidity activation, and fee configuration in one coordinated launch flow.</p>
+      <div class="grid-4">
+        <div class="card"><div class="metric">1B</div><div class="metric-label">Fixed total supply</div></div>
+        <div class="card"><div class="metric">60%</div><div class="metric-label">Liquidity allocation</div></div>
+        <div class="card"><div class="metric">30%</div><div class="metric-label">Locked vault allocation</div></div>
+        <div class="card"><div class="metric">10%</div><div class="metric-label">Creator vesting</div></div>
+      </div>
+      <h3>Launch Flow</h3>
+      <ul class="check-list">
+        <li>Choose the token name, symbol, image, description, and creator fee.</li>
+        <li>Review the fixed supply allocation before signing.</li>
+        <li>Launch the token and its vault structure through a coordinated on-chain transaction.</li>
+        <li>Liquidity and trading become available after successful launch confirmation.</li>
+      </ul>
+      <div class="note"><strong>Atomic launch protection:</strong> if the coordinated launch transaction fails, the on-chain launch reverts rather than leaving an incomplete token setup.</div>
+    </section>
+
+    <section class="section" id="fair-stock" data-search="fair stock pair stocks robinhood GME AAPL TSLA NVDA AMZN AMD META MSFT GOOGL NFLX COIN PLTR MSTR RBLX SPY ETH routing">
+      <div class="section-kicker">Fair Stock</div>
+      <h2>Official Stock-Paired Launches</h2>
+      <p class="lead">Fair Stock lets a creator pair a new Auron token with one of 15 curated Robinhood Chain stock tokens instead of the classic WETH quote asset.</p>
+      <div class="grid-3">
+        <article class="card"><div class="icon">15</div><strong>Official pair assets</strong><p>GME, AAPL, TSLA, NVDA, AMZN, AMD, META, MSFT, GOOGL, NFLX, COIN, PLTR, MSTR, RBLX, and SPY.</p></article>
+        <article class="card"><div class="icon">ETH</div><strong>Simple buyer input</strong><p>Buyers can pay with ETH. Auron quotes available routes and converts into the selected stock asset before completing the token purchase.</p></article>
+        <article class="card"><div class="icon">V4</div><strong>Stock-quoted liquidity</strong><p>The permanent Uniswap v4 liquidity position is quoted against the selected Robinhood stock token.</p></article>
+      </div>
+      <h3>Allocation and Vaults</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bucket</th><th>Allocation</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Liquidity</strong></td><td class="value">60%</td><td>Committed to the stock-paired permanent liquidity position.</td></tr>
+            <tr><td><strong>Airdrop Vault</strong></td><td class="value">5%</td><td>Reserved for ten scheduled reward epochs.</td></tr>
+            <tr><td><strong>Creator Vesting</strong></td><td class="value">10%</td><td>60-day cliff followed by 18-month linear vesting.</td></tr>
+            <tr><td><strong>Burn Vault</strong></td><td class="value">25%</td><td>Reserved for the contract-controlled burn schedule.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>Same V20 vault model:</strong> Fair Stock uses the audited Liquidity, Airdrop, Vesting, and Burn vault structure. Pair addresses and routes come from Auronhood’s curated Robinhood Chain configuration.</div>
+    </section>
+
+    <section class="section" id="token-allocation" data-search="token allocation supply liquidity vault airdrop burn create token nft bonding 60 30 10">
+      <div class="section-kicker">Token Economics</div>
+      <h2>Fixed Supply Allocation</h2>
+      <p>Both launch paths use a total supply of 1,000,000,000 tokens. The difference is how the 30% locked vault is divided.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Allocation</th><th>Create Token</th><th>NFT Bonding Token</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Liquidity</strong></td><td class="value">60% · 600,000,000</td><td class="value">60% · 600,000,000</td><td>Supports the live market after launch.</td></tr>
+            <tr><td><strong>Airdrop Vault</strong></td><td class="value">5% · 50,000,000</td><td class="value">10% · 100,000,000</td><td>Funds scheduled community rewards.</td></tr>
+            <tr><td><strong>Burn Vault</strong></td><td class="value">25% · 250,000,000</td><td class="value">20% · 200,000,000</td><td>Funds the enforced burn schedule.</td></tr>
+            <tr><td><strong>Creator Vesting</strong></td><td class="value">10% · 100,000,000</td><td class="value">10% · 100,000,000</td><td>Aligns the creator with long-term participation.</td></tr>
+            <tr><td><strong>Total</strong></td><td class="value">100%</td><td class="value">100%</td><td>All supply is accounted for at launch.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><strong>Public verification:</strong> token supply, vault balances, transfers, burns, and vesting releases can be inspected on-chain.</div>
+    </section>
+
+    <section class="section" id="trading-fees" data-search="trading fees router fee 0.3 creator fee 1.5 5 lp pool split 80 10 10 protocol maintenance">
+      <div class="section-kicker">Trading</div>
+      <h2>Trading Fees</h2>
+      <p class="lead">Each fee has a separate purpose. The creator fee is selected during launch and remains visible to market participants.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fee</th><th>Rate</th><th>Destination</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Liquidity Pool Fee</strong></td><td class="value">1.00%</td><td>Retained by the liquidity pool.</td></tr>
+            <tr><td><strong>Auronhood Swap Router Fee</strong></td><td class="value">0.30%</td><td>Supports secure routing, market access, and protocol operations.</td></tr>
+            <tr><td><strong>Creator Hook Fee</strong></td><td class="value">1.50%–5.00%</td><td>80% Creator Rewards, 10% Auronhood Protocol, and 10% Platform Maintenance.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card"><strong>Example: 1.50% Creator Hook Fee</strong><p>1.20% goes to Creator Rewards, 0.15% to the Auronhood Protocol, and 0.15% to Platform Maintenance.</p></div>
+        <div class="card"><strong>Example: 5.00% Creator Hook Fee</strong><p>4.00% goes to Creator Rewards, 0.50% to the Auronhood Protocol, and 0.50% to Platform Maintenance.</p></div>
+      </div>
+      <div class="note warning"><strong>Trade output:</strong> the final amount also depends on market price movement, pool liquidity, and price impact at the time of execution.</div>
+    </section>
+
+    <section class="section" id="vesting" data-search="creator vesting 10 percent 60 day cliff 18 months 540 days linear">
+      <div class="section-kicker">Long-Term Alignment</div>
+      <h2>Creator Vesting</h2>
+      <p>The creator allocation is locked at launch and released over time through an on-chain vesting schedule.</p>
+      <div class="grid-3">
+        <div class="card"><div class="metric">10%</div><div class="metric-label">Creator allocation</div></div>
+        <div class="card"><div class="metric">60 days</div><div class="metric-label">Cliff period</div></div>
+        <div class="card"><div class="metric">18 months</div><div class="metric-label">Linear vesting period</div></div>
+      </div>
+      <p>No creator tokens are released before the cliff. After the cliff, the vested amount becomes available progressively until the schedule is complete.</p>
+    </section>
+
+    <section class="section" id="nft-collections" data-search="nft collection art erc721 bonding erc1155 item collection marketplace">
+      <div class="section-kicker">NFTs</div>
+      <h2>NFT Collections</h2>
+      <div class="grid-2">
+        <article class="card"><strong>Art Collection · ERC-721</strong><p>Designed for unique art, collectibles, photography, music, and marketplace-first projects. Each item is independently owned and traded.</p></article>
+        <article class="card"><strong>Bonding Collection · ERC-1155</strong><p>Designed for community formation before a token launch. Each token ID remains an independent NFT item even when multiple editions exist.</p></article>
+      </div>
+      <p>Collection settings, item ownership, mint status, and marketplace status remain separate. Listing one NFT never lists the entire collection.</p>
+    </section>
+
+    <section class="section" id="bonding" data-search="bonding collection lifecycle mint reveal community graduate token robinhood chain">
+      <div class="section-kicker">NFT Bonding</div>
+      <h2>Bonding Lifecycle</h2>
+      <p class="lead">NFT Bonding turns an early supporter community into a live token ecosystem through a clear sequence.</p>
+      <div class="flow">
+        <div class="flow-row"><span class="flow-num">1</span><div><strong>Collection Launch</strong><p>The creator sets supply, mint rules, artwork, rarity, pricing, and graduation parameters.</p></div></div>
+        <div class="flow-row"><span class="flow-num">2</span><div><strong>Community Mint</strong><p>Supporters mint NFT items during the active bonding phase.</p></div></div>
+        <div class="flow-row"><span class="flow-num">3</span><div><strong>Reveal</strong><p>Artwork becomes visible according to the collection's selected reveal schedule.</p></div></div>
+        <div class="flow-row"><span class="flow-num">4</span><div><strong>Graduation</strong><p>The completed collection launches its token, vaults, creator fee configuration, and liquidity.</p></div></div>
+        <div class="flow-row"><span class="flow-num">5</span><div><strong>Open Market</strong><p>The graduated token becomes available for trading while the NFT collection continues to exist on-chain.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="mint-revenue" data-search="nft bonding mint revenue creator liquidity auronhood 80 10 10">
+      <div class="section-kicker">NFT Bonding</div>
+      <h2>Mint Revenue Distribution</h2>
+      <p>Paid NFT Bonding mints use a fixed revenue distribution.</p>
+      <div class="grid-3">
+        <div class="card"><div class="metric">80%</div><div class="metric-label">Creator</div></div>
+        <div class="card"><div class="metric">10%</div><div class="metric-label">Liquidity funding</div></div>
+        <div class="card"><div class="metric">10%</div><div class="metric-label">Auronhood</div></div>
+      </div>
+      <p>Liquidity funding is reserved for the graduated token's market setup and is separate from the creator payout.</p>
+    </section>
+
+    <section class="section" id="graduation" data-search="graduation one signature atomic token liquidity vault nft holders remain">
+      <div class="section-kicker">NFT Bonding</div>
+      <h2>Graduation</h2>
+      <p>Graduation adds a token economy to an existing NFT community. The NFTs do not disappear, convert, or leave their owners' wallets.</p>
+      <ul class="check-list">
+        <li>The Bonding Collection remains live on-chain.</li>
+        <li>A new fixed-supply token is launched.</li>
+        <li>Liquidity, airdrop, burn, and vesting vaults are created and funded.</li>
+        <li>The selected creator fee is configured for the graduated token.</li>
+        <li>Trading becomes available after successful confirmation.</li>
+        <li>NFT holders may participate in the collection's on-chain reward schedule.</li>
+      </ul>
+      <div class="note"><strong>Coordinated execution:</strong> graduation is designed to complete as one on-chain operation so the collection is not marked as graduated without the required token and vault setup.</div>
+    </section>
+
+    <section class="section" id="airdrops" data-search="on-chain airdrop rewards claim schedule 10 epochs 10 days nft holders token holders 80 20">
+      <div class="section-kicker">Community Rewards</div>
+      <h2>On-Chain Airdrops</h2>
+      <p class="lead">Airdrop funds are held in a dedicated vault. Release timing, claim execution, vault transfers, and cumulative claim records are enforced and recorded on-chain.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Program</th><th>Total Allocation</th><th>Release Schedule</th><th>Recipient Model</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Create Token</strong></td><td class="value">5% · 50,000,000</td><td>10 releases · 0.5% of total supply per release</td><td>Eligible community participants.</td></tr>
+            <tr><td><strong>NFT Bonding</strong></td><td class="value">10% · 100,000,000</td><td>10 releases · 1% of total supply per release</td><td>80% NFT holders · 20% token holders.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Claim Experience</h3>
+      <ul class="check-list">
+        <li>Connect the eligible wallet.</li>
+        <li>View the available, claimed, and upcoming reward amounts.</li>
+        <li>Claim the currently available amount through an on-chain transaction.</li>
+        <li>Future releases become available according to the 10-release schedule.</li>
+      </ul>
+      <div class="note"><strong>Cumulative protection:</strong> each wallet can receive only the difference between its latest available entitlement and the amount already claimed.</div>
+    </section>
+
+    <section class="section" id="burns" data-search="burn vault schedule 24 hours 10 days final 100 days create token nft bonding">
+      <div class="section-kicker">Supply Controls</div>
+      <h2>Scheduled Burns</h2>
+      <p>Burn allocations are separated from creator funds and held in a dedicated on-chain vault.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>Timing</th><th>Burn Rule</th></tr></thead>
+          <tbody>
+            <tr><td><strong>First Burn</strong></td><td class="value">24 hours after launch</td><td>10% of the initial Burn Vault allocation.</td></tr>
+            <tr><td><strong>Scheduled Burns</strong></td><td class="value">10-day cadence</td><td>10% of the remaining Burn Vault balance during stages 2–9.</td></tr>
+            <tr><td><strong>Final Burn</strong></td><td class="value">Final stage</td><td>All remaining Burn Vault tokens are permanently burned.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Create Token reserves 25% of supply for burns. An NFT Bonding token reserves 20%.</p>
+    </section>
+
+    <section class="section" id="marketplace" data-search="nft marketplace list sale item token id seller owner buy cancel collection">
+      <div class="section-kicker">NFT Marketplace</div>
+      <h2>Item-Level Marketplace Trading</h2>
+      <p>Every marketplace action applies to one specific NFT item. Collection identity, token ID, owner, seller, amount, and listing status are checked independently.</p>
+      <div class="grid-3">
+        <article class="card"><strong>List</strong><p>The owner lists one NFT item at a selected price. The rest of the collection remains unchanged.</p></article>
+        <article class="card"><strong>Cancel</strong><p>The seller cancels only that item's active listing.</p></article>
+        <article class="card"><strong>Buy</strong><p>Ownership of the listed item transfers to the buyer after successful settlement.</p></article>
+      </div>
+      <div class="note"><strong>Important:</strong> wallet approval allows the marketplace to process authorized item transfers. Approval alone does not place any NFT for sale.</div>
+    </section>
+
+    <section class="section" id="security" data-search="security self custody non custodial vault wallet seed phrase private key verify">
+      <div class="section-kicker">Security</div>
+      <h2>Designed for Self-Custody</h2>
+      <p>Auronhood does not require custody of user wallets. Users approve transactions directly from their connected wallet.</p>
+      <div class="grid-2">
+        <article class="card"><strong>Always verify</strong><ul class="check-list"><li>The official website address.</li><li>The selected network.</li><li>The token or collection address.</li><li>The amount, recipient, and wallet action.</li></ul></article>
+        <article class="card"><strong>Never share</strong><ul class="check-list"><li>Your seed phrase.</li><li>Your private key.</li><li>One-time wallet recovery codes.</li><li>Remote access to your device.</li></ul></article>
+      </div>
+      <h3>Vault Transparency</h3>
+      <p>Liquidity, airdrop, burn, and vesting allocations use separate addresses and rules. Their balances and movements can be inspected on-chain.</p>
+      <div class="note warning"><strong>No platform can eliminate smart-contract or market risk.</strong> Review transaction details carefully and use only funds you can afford to lose.</div>
+    </section>
+
+    <section class="section" id="risks" data-search="risk notice volatility liquidity smart contract beta loss financial advice">
+      <div class="section-kicker">Important Notice</div>
+      <h2>Protocol &amp; Market Risks</h2>
+      <ul class="check-list">
+        <li>Token and NFT prices can be highly volatile.</li>
+        <li>Low liquidity can increase price impact and make exits difficult.</li>
+        <li>Smart contracts may contain undiscovered vulnerabilities.</li>
+        <li>Network congestion or third-party wallet issues may delay transactions.</li>
+        <li>Reward eligibility does not guarantee future value or returns.</li>
+      </ul>
+      <p>Auronhood documentation is informational and does not provide financial, investment, legal, or tax advice.</p>
+    </section>
+
+    <section class="section" id="faq" data-search="faq questions answers token nft bonding airdrop fee vesting burn marketplace robinhood">
+      <div class="section-kicker">Support</div>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details><summary>What is Auronhood?</summary><p>Auronhood is a non-custodial platform for token launches, NFT collections, NFT Bonding, on-chain rewards, and trading on Robinhood Chain.</p></details>
+        <details><summary>Do I need to write code?</summary><p>No. Token and collection creation use guided launch forms.</p></details>
+        <details><summary>What is the Auronhood Swap Router fee?</summary><p>The Auronhood Swap Router fee is fixed at 0.30% per swap. Liquidity pool and creator hook fees are separate and shown before trading.</p></details>
+        <details><summary>How is the creator hook fee selected and distributed?</summary><p>The creator chooses a fee from 1.50% to 5.00% during token or Bonding Collection setup. Eighty percent funds Creator Rewards, ten percent supports the Auronhood Protocol, and ten percent supports Platform Maintenance.</p></details>
+        <details><summary>What happens to Bonding NFTs after graduation?</summary><p>They remain in their owners' wallets and continue to exist on-chain. Graduation adds a tradable token; it does not replace the collection.</p></details>
+        <details><summary>How are Bonding mint payments distributed?</summary><p>Eighty percent goes to the creator, ten percent is reserved for liquidity funding, and ten percent supports Auronhood.</p></details>
+        <details><summary>How do on-chain airdrops work?</summary><p>Rewards are released across ten scheduled rounds. Users connect an eligible wallet and claim the available amount through an on-chain transaction. Vault movements and cumulative claim records are recorded on-chain.</p></details>
+        <details><summary>Can the creator receive the full vested allocation immediately?</summary><p>No. The 10% creator allocation has a 60-day cliff followed by linear vesting over 18 months.</p></details>
+        <details><summary>Does listing one NFT list the whole collection?</summary><p>No. Listings are item-specific. Listing one token ID does not change the status of any other NFT.</p></details>
+        <details><summary>Is Auronhood affiliated with Robinhood?</summary><p>Auronhood is an independent protocol. References to Robinhood Chain describe the network environment and do not imply endorsement or affiliation unless explicitly announced by the relevant parties.</p></details>
+      </div>
+
+      <div class="legal">Robinhood and related marks belong to their respective owners. Auronhood is an independent protocol. Network availability, fees, and launch parameters may be updated through future releases; the values displayed in the application at the time of a transaction are authoritative.</div>
+      <div class="footer"><span>© 2026 Auronhood</span><span>Launch responsibly. Verify on-chain.</span></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav-link'));
+  var sections=links.map(function(link){return document.querySelector(link.getAttribute('href'));}).filter(Boolean);
+  var search=document.getElementById('docsSearch');
+  function updateActive(){
+    var y=window.scrollY+130,current=sections[0];
+    sections.forEach(function(section){if(section.offsetTop<=y)current=section;});
+    links.forEach(function(link){link.classList.toggle('active',current&&link.getAttribute('href')==='#'+current.id);});
+  }
+  function filterNav(){
+    var q=(search.value||'').trim().toLowerCase();
+    links.forEach(function(link){
+      var section=document.querySelector(link.getAttribute('href'));
+      var text=((link.textContent||'')+' '+(section&&section.getAttribute('data-search')||'')+' '+(section&&section.textContent||'')).toLowerCase();
+      link.classList.toggle('hidden',q&&text.indexOf(q)===-1);
+    });
+  }
+  window.addEventListener('scroll',updateActive,{passive:true});
+  search.addEventListener('input',filterNav);
+  updateActive();
+})();
+</script>
+</body>
+</html>

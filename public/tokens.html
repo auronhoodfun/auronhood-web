@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('auron-theme');if(t==='rare')t='dark';if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Tokens</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="tokens">
+<main class="wrap">
+  <div class="tx-ticker" id="txTicker" aria-label="Live transactions"><div class="tx-track" id="txTrack"></div></div>
+  <section class="feat-hero">
+    <div class="feat-head"><h2 data-i18n="featured">Featured</h2></div>
+    <div id="feat-wrap"><div class="carousel" id="carousel"></div></div>
+  </section>
+
+  <section class="section" id="upcoming">
+    <!-- Mobile-only view switcher — above market bar, right-aligned, only on mobile -->
+    <div class="mob-view-row">
+      <div class="viewsw" id="mobileViewsw">
+        <button data-v="wide" title="Table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="3.5" rx="1"/><rect x="3" y="10.5" width="18" height="3.5" rx="1"/><rect x="3" y="16" width="18" height="3.5" rx="1"/></svg></button>
+        <button data-v="grid" title="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></button>
+        <button data-v="card" title="Card view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="6.2" rx="2"/><rect x="3.5" y="13.3" width="17" height="6.2" rx="2"/></svg></button>
+        <button data-v="cols" title="Columns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
+      </div>
+    </div>
+    <div class="market-bar" id="mbar">
+      <div class="seg soft" id="filters">
+        <button class="on" data-f="auron">Auronhood Launchpad</button>
+        <button data-f="all">All Tokens</button>
+      </div>
+      <button class="tool-btn" id="sortBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span id="sortLbl">Trending</span></button>
+      <div class="grow"></div>
+      <div class="viewsw" id="viewsw">
+        <button class="on" data-v="wide" title="Table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="3.5" rx="1"/><rect x="3" y="10.5" width="18" height="3.5" rx="1"/><rect x="3" y="16" width="18" height="3.5" rx="1"/></svg></button>
+        <button data-v="grid" title="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></button><button data-v="card" title="Card view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="6.2" rx="2"/><rect x="3.5" y="13.3" width="17" height="6.2" rx="2"/></svg></button><button data-v="cols" title="Columns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
+      </div>
+    </div>
+    <div id="market"><div class="mk-grid"><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div><div class="gcard skel-card"><div class="gimg skel-box"></div><div class="gbody"><span class="skel skel-line" style="width:70%"></span><span class="skel skel-line" style="width:45%"></span></div></div></div></div>
+  </section>
+
+  <section class="section">
+    <div class="shead"><h2 data-i18n="trending">Trending Tokens</h2><div class="sub" data-i18n="trendingSub">Top movers right now</div></div>
+    <div class="trend-grid" id="trending"></div>
+  </section>
+</main>
+
+<!-- Auron scripts (classic, dependency order; main.js last) -->
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/web3/artifacts.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<!-- Official Privy login modal (React via CDN) -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/stocks.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auron-web3.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/stock-trade.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+Promise.all([AURON.ready,AURON.loadGlobalTokens?AURON.loadGlobalTokens():null]).then(()=>{
+  const launchTokens=()=>(window.AURON&&AURON.launchpadTokens)?AURON.launchpadTokens():((window.AURON&&AURON.userTokens)?AURON.userTokens():[]);
+  let all=(window.AURON&&AURON.tokens)?AURON.tokens:[];
+  let filter='auron',view='wide',sortKey='trending',colSort=null;
+  const VIEW_KEY='auron-market-view-tokens';
+  const FILTER_KEY='auron-market-filter-tokens';
+  const MOBILE_VIEW_KEY=VIEW_KEY+'-mobile';
+  const MOBILE_FILTER_KEY=FILTER_KEY+'-mobile';
+  const VALID_VIEWS={wide:1,grid:1,card:1,cols:1};
+  const VALID_FILTERS={auron:1,all:1};
+  const isMobileMarket=()=>!!(window.matchMedia&&window.matchMedia('(max-width:760px)').matches);
+  const activeViewKey=()=>isMobileMarket()?MOBILE_VIEW_KEY:VIEW_KEY;
+  const activeFilterKey=()=>isMobileMarket()?MOBILE_FILTER_KEY:FILTER_KEY;
+  function syncViewButtons(){try{$$('#viewsw button, #mobileViewsw button').forEach(x=>x.classList.toggle('on',x.dataset.v===view));}catch(e){}}
+  function syncFilterButtons(){try{$$('#filters button').forEach(x=>x.classList.toggle('on',x.dataset.f===filter));}catch(e){}}
+  function lockedView(){try{var saved=localStorage.getItem(activeViewKey());view=VALID_VIEWS[saved]?saved:(isMobileMarket()?'card':'wide');}catch(e){view=isMobileMarket()?'card':'wide';}syncViewButtons();return view;}
+  function lockedFilter(){filter='auron';syncFilterButtons();return filter;} /* ROBINHOOD FIX: Tokens page always opens on Auronhood Launchpad; tab choice no longer persists across visits */
+  function syncMarketState(){lockedView();lockedFilter();}
+  function setMarketView(next){if(VALID_VIEWS[next])view=next;try{localStorage.setItem(activeViewKey(),view);}catch(e){}syncViewButtons();}
+  function setMarketFilter(next){if(VALID_FILTERS[next])filter=next;try{localStorage.setItem(activeFilterKey(),filter);}catch(e){}syncFilterButtons();}
+  syncMarketState();
+  const auronPool=()=>launchTokens();
+
+  function renderFeatured(){let ap=auronPool();const host=$('#feat-wrap');
+    if(ap.length){host.innerHTML='<div class="carousel" id="carousel"></div>';mountCarousel('carousel',ap.slice(0,12));}
+    else host.innerHTML='<div class="feat-empty">No Auron launches yet — be the first to <a href="#" onclick="openCreate();return false">create a token</a>.</div>';}
+
+  function renderTrending(){let src=auronPool();const ap=src.slice(0,6);const host=$('#trending');
+    if(ap.length)host.innerHTML=ap.map(trendCard).join('');
+    else host.innerHTML=Array.from({length:6}).map(()=>'<div class="tcard empty-card">No launchpad tokens yet</div>').join('');}
+
+  function orderTokens(p){if(colSort){const k=colSort.key;const s=[...p].sort((a,b)=>((+a[k]||0)-(+b[k]||0)));return colSort.dir==='desc'?s.reverse():s;}return sortTokens(p,sortKey);}
+  function launchpadDexTokens(){const src=all.filter(t=>t&&(t.networkToken||(t.born&&t.born!=='auron')));return src.length?src:all.slice();} /* ROBINHOOD FIX: All Tokens now includes every Robinhood network token */
+  function pool(){let p=(filter==='auron'?launchTokens().slice():launchpadDexTokens());return orderTokens(p);}
+  window.colSortClick=function(k){if(colSort&&colSort.key===k){colSort.dir=colSort.dir==='desc'?'asc':'desc';}else{colSort={key:k,dir:'desc'};}renderMarket();};
+
+  function hotScore(t){const vol=Math.max(0,+t.vol||0);const tx=Math.max(0,+t.txns||0);const ageH=(Date.now()-(+t.ageMs||Date.now()))/36e5;const recency=Math.exp(-Math.max(0,ageH)/24);return (Math.log10(vol+10)+0.5*Math.log10(tx+10))*(1+1.5*recency);}
+  function renderCols(){const el=$('#market');
+    if(!$('#board')){el.innerHTML=`<div class="board" id="board">
+      <div class="bcol col-new"><div class="bhead"><span class="bdot"></span><span class="bttl">${t('newlyCreated')}</span><span class="bcount" id="cnt-new"></span></div><div class="bbody" id="col-new"></div></div>
+      <div class="bcol col-trend"><div class="bhead"><span class="bdot"></span><span class="bttl">${t('migrated')}</span><span class="bcount" id="cnt-trend"></span></div><div class="bbody" id="col-trend"></div></div>
+      <div class="bcol col-auron"><div class="bhead"><span class="bdot"></span><span class="bttl">${t('auronMovers')}</span><span class="bcount" id="cnt-auron"></span></div><div class="bbody" id="col-auron"></div></div></div>`;}
+    const G=window.AURON.gmgn||{};const now=Date.now();
+    /* LEFT — Newly Created: newest pools across all DEX (+ Auron launches); live with DexScreener/cache backup. Age ticks live in seconds. */
+    const newSrc=(G.newish&&G.newish.length)?G.newish:sortTokens(all,'new');
+    const newArr=newSrc.slice(0,30);
+    /* MIDDLE — Auron Token Movers: hottest movers by blended score (volume + txns + recency mixed together). */
+    const aur=auronPool();
+    /* Auron Movers = strictly Auron tokens (user-created first, then live Auron). No fallback to all tokens. */
+    const aurArr=aur.slice(0,30);
+    /* RIGHT — Migrated: launchpad tokens that graduated to a DEX in the last 7d (rolling history
+       accumulated in localStorage), ordered purely by age (youngest migration on top). Age = time since migration. */
+    let migArr=(window.AURON.migratedHistory?window.AURON.migratedHistory():[]);
+    {const seen=new Set(migArr.map(x=>x.id));all.filter(x=>x.born&&(now-(+x.ageMs||now))<7*864e5).forEach(x=>{if(!seen.has(x.id)){seen.add(x.id);migArr.push(x);}});}
+    let migSrc=(G.migrated&&G.migrated.length)?G.migrated.slice():migArr;
+    migSrc=migSrc.filter(x=>x&&x.born&&(now-(+x.ageMs||now))<7*864e5);
+    migSrc.sort((a,b)=>(+b.ageMs||0)-(+a.ageMs||0)); /* youngest migration on top — pure age, stable, no shuffle */
+    const trArr=migSrc.slice(0,40);
+    flipRender($('#col-new'),colList(newArr,null,{age:'live'}));
+    flipRender($('#col-trend'),colList(trArr,'No migrated tokens yet',{age:'static'}));
+    flipRender($('#col-auron'),colList(aurArr,'No data yet',{age:'static'}));
+    const setc=(id,n)=>{const e=$('#'+id);if(e)e.textContent=n;};
+    setc('cnt-new',newArr.length);setc('cnt-auron',aurArr.length);setc('cnt-trend',trArr.length);
+  }
+
+  function renderMarket(){const bar=$('#mbar');/* ROBINHOOD FIX (2026-07-14): do NOT re-sync view/filter from storage on every (auto)render — that made the mobile layout switch by itself on the 15s/30s refresh. State is synced at boot and on user clicks only. */
+    try{syncFilterButtons();syncViewButtons();}catch(e){}
+    if(view==='cols'){if(bar)bar.classList.add('cols-mode');renderCols();return;}
+    if(bar)bar.classList.remove('cols-mode');
+    const p=pool();const el=$('#market');
+    if(!p.length){
+      el.innerHTML='<div class="empty">No launchpad tokens yet — launch one with Create Token to see it here.</div>';return;}
+    if(view==='grid'){if(!$('#mkgrid'))el.innerHTML='<div class="mk-grid" id="mkgrid"></div>';flipRender($('#mkgrid'),p.map(gridCard).join(''));}
+    else if(view==='card')el.innerHTML='<div class="tok-cards">'+p.map(tokenCard).join('')+'</div>';
+    else if(view==='wide')el.innerHTML=tableWrap(p,colSort,true);
+    else el.innerHTML=tableWrap(p,colSort);}
+
+  $$('#filters button').forEach(b=>b.onclick=()=>{setMarketFilter(b.dataset.f);renderMarket();});
+  $$('#viewsw button, #mobileViewsw button').forEach(b=>b.onclick=()=>{setMarketView(b.dataset.v);renderMarket();});
+  $('#sortBtn').onclick=()=>openSortMenu($('#sortBtn'),sortKey,k=>{sortKey=k;colSort=null;$('#sortLbl').textContent=(SORTS.find(s=>s[0]===k)||[])[1]||'Trending';renderMarket();});
+  function applyStaticI18n(){document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.getAttribute('data-i18n');const v=t(k);if(v)e.textContent=v;});const sl=$('#sortLbl');if(sl){const cur=(SORTS.find(s=>s[0]===sortKey)||[])[1];if(cur)sl.textContent=cur;}}
+  window.onLangChange=()=>{applyStaticI18n();const b=$('#board');if(b)b.remove();renderFeatured();renderTrending();renderMarket();};
+
+  applyStaticI18n();renderFeatured();renderTrending();renderMarket();
+
+  /* GMGN migrated/new columns (non-blocking; falls back to Robinhood registry data) */
+  if(AURON.loadGmgn)AURON.loadGmgn().then(()=>{if(view==='cols')renderMarket();});
+
+  /* tick the age labels every second so Newly Created shows live seconds */
+  setInterval(()=>{const n=Date.now();$$('#board [data-live="1"]').forEach(e=>{const ms=+e.getAttribute('data-age')||n;e.textContent=fmtAge(ms);});},1000);
+  /* live: refresh every 30s (rate-limit safe) + smooth reorder */
+  setInterval(async()=>{try{await Promise.all([AURON.refresh?AURON.refresh():null,AURON.loadGmgn?AURON.loadGmgn():null,AURON.loadGlobalTokens?AURON.loadGlobalTokens():null]);all=(window.AURON&&AURON.tokens)?AURON.tokens:[];renderFeatured();renderTrending();renderMarket();}catch(e){}},30000);
+  window.renderFeatured=renderFeatured;window.renderTrending=renderTrending;window.renderMarket=renderMarket;
+  window.addEventListener('auron-tokens-changed',()=>{try{renderFeatured();renderTrending();const b=$('#board');if(b)renderMarket();}catch(e){}});
+});
+</script>
+<script>
+/* ===== Live transaction ticker (above Featured) — flaunch-style, endless scroll ===== */
+(function(){
+  var EXP=(window.CHAIN&&CHAIN.explorer)||(window.AURON_WALLET_CFG&&AURON_WALLET_CFG.chain&&AURON_WALLET_CFG.chain.explorer)||'https://robinhoodchain.blockscout.com';
+  function hash(s){s=String(s||'');var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+  function shortAddr(a){a=String(a||'');return a.length>10?(a.slice(0,6)+'\u2026'+a.slice(-4)):a;}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function items(){
+    var toks=(((window.AURON&&AURON.tokens)||[]).concat((window.AURON&&AURON.userTokens?AURON.userTokens():[])));var out=[];
+    try{var feed=JSON.parse(localStorage.getItem('auron-trades-v1'))||[];feed.slice(0,40).forEach(function(t){var addr=String(t.addr||'').toLowerCase();var tk=toks.filter(function(x){return String(x.address||x.id||'').toLowerCase()===addr;})[0];if(!tk&&t.kind!=='mint'&&t.kind!=='nft')return;out.push({addr:t.addr,sym:t.sym||(tk&&tk.symbol)||'AURON',img:tk&&(tk.image||tk.logo),side:(t.side==='sell'?'sell':'buy'),val:(+t.eth||0),who:t.wallet||''});});}catch(e){}
+    if(!out.length){try{var _ap=(window.AURON&&AURON.auronPool)?AURON.auronPool():[];_ap.slice(0,20).forEach(function(tk){out.push({addr:(tk.address||tk.id||''),sym:tk.symbol||'AURON',img:tk.image||tk.logo,launch:true,mc:(+tk.mc||0)});});}catch(e){}}return out.slice(0,26);
+  }
+  function itemHtml(it){if(it.launch){var _im=it.img?('<img class="tx-logo" src="'+esc(it.img)+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'):('<span class="tx-logo tx-logo-ph">'+esc(String(it.sym||'?').slice(0,1))+'</span>');return '<div class="tx-item" onclick="location.href=\'/token?t='+esc(it.addr)+'\'">'+_im+'<div class="tx-meta"><div class="tx-line1"><span class="tx-name">$'+esc(it.sym||'')+'</span><span class="tx-side buy">NEW · '+fmtUsd(it.mc)+'</span></div><span class="tx-addr">Auron launch</span></div></div>';}
+    var side=it.side==='sell'?'sell':'buy';var label=side==='sell'?'SELL':'BUY';var val=(+it.val||0).toFixed(4);
+    var img=it.img?('<img class="tx-logo" src="'+esc(it.img)+'" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">'):('<span class="tx-logo tx-logo-ph">'+esc((it.sym||'?').slice(0,1))+'</span>');
+    return '<div class="tx-item" onclick="location.href=\'/token?t='+esc(it.addr)+'\'">'+img
+      +'<div class="tx-meta"><div class="tx-line1"><span class="tx-name">$'+esc(it.sym||'')+'</span><span class="tx-side '+side+'">'+label+' '+val+' ETH</span></div>'
+      +(it.who?'<span class="tx-addr" onclick="event.stopPropagation();window.open(\''+EXP+'/address/'+esc(it.who)+'\',\'_blank\')">'+esc(shortAddr(it.who))+'</span>':'<span class="tx-addr">Auron activity</span>')+'</div></div>';
+  }
+  function render(){var wrap=document.getElementById('txTicker');var track=document.getElementById('txTrack');if(!track)return;var list=items();if(!list.length){track.innerHTML='';if(wrap)wrap.style.display='none';return;}if(wrap)wrap.style.display='block';var html=list.map(itemHtml).join('');track.innerHTML=html+html;track.style.animationDuration=Math.max(28,list.length*3.4)+'s';}
+  function boot(){if(window.AURON&&AURON.ready){AURON.ready.then(render);}else{setTimeout(boot,300);}}
+  boot();
+  window.addEventListener('auron-tokens-changed',render);
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Airdrop</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+</head>
+<body data-page="airdrop">
+<main class="wrap">
+  <div class="section">
+    <div class="ad-hero">
+      <div class="feat-head">
+        <h2 class="ad-title">Airdrop Claim</h2>
+      </div>
+      <div class="ad-action-grid">
+        <div class="ad-action">
+          <div><b>Airdrop Event</b><span>See active campaign schedule and reward status.</span></div>
+          <a class="btn btn-grey btn-sm" href="#adPrograms">View</a>
+        </div>
+        <div class="ad-action">
+          <div><b>Claim Airdrop</b><span>Scan your connected wallet for eligible rewards.</span></div>
+          <button class="btn btn-grey btn-sm" onclick="adScan()">Claim</button>
+        </div>
+        <div class="ad-action">
+          <div><b>Claim Fees</b><span>Creator and community fee rewards will appear here.</span></div>
+          <button class="btn btn-grey btn-sm" id="adFeeCheck" onclick="adScanFees(this)">Check</button>
+        </div>
+      </div>
+
+      <!-- Not connected: Privy connect -->
+      <div data-auth="disconnected" style="margin-top:24px">
+        <button class="btn btn-primary btn-lg" onclick="openWalletModal()">Connect Wallet</button>
+      </div>
+      <div class="ad-soon"><span class="ad-balloon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 0 5 2.3 5 5.5 0 3.4-3 6.5-5 6.5s-5-3.1-5-6.5C7 5.3 9 3 12 3z"/><path d="M12 15.5v1.5"/><path d="M10.8 19c0-1 2.4-1 2.4-2"/></svg></span> Airdrop rewards follow a simple 10-release schedule with live release countdowns</div>
+      <a class="ad-tw" href="https://x.com/auronhood" target="_blank" rel="noopener">Visit our Twitter / X &#8599;</a>
+
+      <!-- Connected: profile + programs (no "connected" label) -->
+      <div data-auth="connected" style="display:none;margin-top:26px">
+        <div class="card" style="max-width:480px;margin:0 auto;text-align:left"><div class="pad">
+          <div class="row" style="align-items:center;gap:14px">
+            <span id="adAva" class="w-ava lg"></span>
+            <div>
+              <div id="adName" style="font-weight:800;font-size:16px">Auron User</div>
+              <div id="adAddr" class="mono dim" style="font-size:12px"></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="card" style="max-width:480px;margin:16px auto 0;text-align:left"><div class="pad">
+          <div class="row between mb16"><b style="font-family:var(--display)">Your Programs</b><button class="btn btn-grey btn-sm" id="adRefresh" onclick="adScan()">Check Eligibility</button></div>
+          <div id="adPrograms" class="pf-empty" style="margin-top:10px">Tap \u201cCheck Eligibility\u201d to scan for airdrops you\u2019re eligible for.</div>
+        </div></div>
+        <div class="card" style="max-width:480px;margin:16px auto 0;text-align:left"><div class="pad">
+          <div class="row between mb16"><b style="font-family:var(--display)">Claimable Fees</b><button class="btn btn-grey btn-sm" onclick="adScanFees(this)">Scan Tokens</button></div>
+          <div id="adFeePrograms" class="pf-empty" style="margin-top:10px">Scan every Auron token for creator fees claimable by this wallet.</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<!-- Auron scripts (classic, dependency order; main.js last) -->
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<!-- Official Privy login modal (React via CDN) -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/stocks.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auron-web3.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/stock-trade.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+(function(){
+  function initial(w){return (w.name?w.name.trim().charAt(0):(w.address?w.address.charAt(2):'A')).toUpperCase();}
+  function shortAddr(a){a=a||'';return a?a.slice(0,6)+'\u2026'+a.slice(-4):'';}
+  function fill(){
+    var w=(window.AuronWallet&&window.AuronWallet())||{connected:false};
+    if(!w.connected)return;
+    var av=document.getElementById('adAva');
+    if(av){if(w.avatar){av.style.background='center/cover no-repeat url('+w.avatar+')';av.textContent='';}else{av.textContent=initial(w);av.style.background='linear-gradient(135deg,#00C805,#00A803)';}}
+    var nm=document.getElementById('adName');if(nm)nm.textContent=w.name||shortAddr(w.address)||'Auron User';
+    var ad=document.getElementById('adAddr');if(ad)ad.textContent=w.address||'';
+  }
+  window.addEventListener('auron:wallet',fill);
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{window.AuronSyncWalletUI&&window.AuronSyncWalletUI();}catch(e){}fill();},200);});
+})();
+</script>
+<script>
+/* ===== Airdrop menu: scan on-chain reward programs + claim (grey buttons) ===== */
+function adPrograms(){
+  var progs=[], seen={};
+  function add(p){if(!p||!/^0x[0-9a-fA-F]{40}$/.test(p.distributor||'')||!/^0x[0-9a-fA-F]{40}$/.test(p.token||''))return;var k=(p.distributor+'-'+p.token).toLowerCase();if(seen[k])return;seen[k]=true;progs.push(p);}
+  try{
+    var d=JSON.parse(localStorage.getItem('auron-deployed-v1')||'{}');
+    if(d.official&&/^0x[0-9a-fA-F]{40}$/.test(d.official.airdrop||'')&&/^0x[0-9a-fA-F]{40}$/.test(d.official.token||'')){
+      add({name:'Auron Official Airdrop',token:d.official.token,distributor:d.official.airdrop,symbol:'AUR'});
+    }
+    var L=d.launches||{};
+    Object.keys(L).forEach(function(addr){var x=L[addr]||{};add({name:x.name||'Token airdrop',token:addr,distributor:x.airdrop,symbol:x.symbol||''});});
+  }catch(e){}
+  try{
+    var B=(window.Auronhood&&Auronhood.readStore)?Auronhood.readStore():JSON.parse(localStorage.getItem('auron-auronhood-launches-v1')||'{}');
+    Object.keys(B||{}).forEach(function(k){var r=B[k]||{};var token=(r.testnet&&r.testnet.tokenAddress)||r.address||k;var av=r.vaultPlan&&r.vaultPlan.vaults&&r.vaultPlan.vaults.airdrop;var dist=(av&&av.address)||(r.allocationPlan&&r.allocationPlan.recipients&&r.allocationPlan.recipients.airdrop)||'';if(!/^0x[0-9a-fA-F]{40}$/.test(token||''))return;add({name:(r.name||'Robinhood Token')+' Airdrop',token:token,distributor:dist,symbol:r.symbol||''});});
+  }catch(e){}
+  return progs;
+}
+async function adScan(){
+  var W=(window.AuronWallet?AuronWallet():{connected:false});
+  var box=document.getElementById('adPrograms');if(!box)return;
+  if(!W.connected){if(window.openWalletModal)openWalletModal();else if(window.connectWallet)connectWallet();return;}
+  if(!window.AuronWeb3){box.innerHTML='<span class="dim mono" style="font-size:12px">Wallet engine still loading, try again in a moment.</span>';return;}
+  var progs=adPrograms();
+  if(!progs.length){box.innerHTML='<span class="dim">No active airdrop programs yet. Token airdrops will appear here after launch/vault wiring.</span>';return;}
+  box.innerHTML='<span class="dim mono" style="font-size:12px">Checking '+progs.length+' program(s)\u2026</span>';
+  window.__adClaims={};var out=[];
+  for(var i=0;i<progs.length;i++){
+    var p=progs[i];
+    try{
+      var r=await fetch('/api/proof/'+W.address+'?token='+encodeURIComponent(p.token));
+      var j=await r.json();
+      if(!r.ok||!j||!j.eligible)continue;
+      var st=await window.AuronWeb3.airdropStatus({distributor:p.distributor,cumulativeAmount:BigInt(j.amount),address:W.address});
+      if(String(st.root).toLowerCase()!==String(j.root).toLowerCase())continue;
+      var claimable=BigInt(st.claimable||0);
+      window.__adClaims[p.distributor]={distributor:p.distributor,amount:j.amount,proof:j.proof,root:j.root,index:j.index};
+      var src=(j.sources&&j.sources.length)?j.sources:(j.source?[j.source]:(p.sources||['Token Airdrop']));
+      var from=src.map(function(x){return String(x).replace(/[-_]/g,' ');}).join(', ');
+      out.push('<div class="card" style="margin-top:10px"><div class="pad">'
+        +'<div class="row between"><b>'+p.name+'</b><span class="badge">'+(claimable>0n?'Eligible':'Checked')+'</span></div>'
+        +'<div class="dim" style="font-size:12px;margin-top:6px">Schedule: 10 releases over 100 days · Release Interval: every 10 days</div>'
+        +'<div class="ad-ok" style="margin-top:8px">Status: '+(claimable>0n?'Eligible':'No rewards available yet')+'</div>'
+        +'<div class="dim" style="font-size:12px;margin-top:6px">Eligible From: '+from+'</div>'
+        +(claimable>0n?'<button class="btn btn-grey" style="width:100%;margin-top:8px" onclick="adClaimOne(\''+p.distributor+'\',this)">Claim Rewards</button>':'')
+        +'</div></div>');
+    }catch(e){}
+  }
+  box.className='';
+  box.innerHTML=out.length?out.join(''):'<span class="dim">Status: Not Eligible<br><span class="dim">No rewards available for this wallet yet. Rewards may become available in a future release.</span></span>';
+}
+async function adClaimOne(distributor,btn){
+  var data=(window.__adClaims||{})[distributor];
+  if(!data||!window.AuronWeb3){if(window.toast)toast('Check Eligibility first');return;}
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Confirm in wallet\u2026';}
+    var res=await window.AuronWeb3.claimAirdrop({distributor:data.distributor,cumulativeAmount:data.amount,proof:data.proof,expectedRoot:data.root,index:data.index});
+    if(window.AuronNotify)AuronNotify({type:'success',title:'Rewards claimed',message:'Rewards claimed successfully. View transaction on Robinhood Explorer.',txHash:res.hash});
+    if(btn){btn.textContent='Rewards Claimed';}
+  }catch(e){if(window.AuronNotifyError)AuronNotifyError(e);else if(window.toast)toast(e&&e.message||'Claim failed');if(btn){btn.disabled=false;btn.textContent='Claim Rewards';}}
+}
+
+/* Creator fee scanner: global V20 index + this device's verified launches. */
+function adFeeTokens(){
+  var out=[],seen={};
+  function add(t){
+    t=t||{};var address=String(t.address||t.tokenAddress||t.testnetTokenAddress||'');
+    if(!/^0x[0-9a-fA-F]{40}$/.test(address)||/^0x0{40}$/i.test(address))return;
+    var key=address.toLowerCase();if(seen[key])return;seen[key]=true;
+    out.push({address:address,name:t.name||t.tokenName||'Auron Token',symbol:t.symbol||''});
+  }
+  try{if(window.AURON&&AURON.userTokens)AURON.userTokens().forEach(function(t){if(t.onchain!==false)add(t);});}catch(e){}
+  try{if(window.AURON&&AURON.bondingTokens)AURON.bondingTokens().forEach(function(t){if(t.onchain===true||t.graduated===true||t.txHash)add(t);});}catch(e){}
+  try{
+    var d=JSON.parse(localStorage.getItem('auron-deployed-v1')||'{}'),L=d.launches||{};
+    Object.keys(L).forEach(function(address){add(Object.assign({address:address},L[address]||{}));});
+    if(d.official&&d.official.token)add({address:d.official.token,name:'Auron Official',symbol:'AUR'});
+  }catch(e){}
+  try{
+    var B=(window.Auronhood&&Auronhood.readStore)?Auronhood.readStore():JSON.parse(localStorage.getItem('auron-auronhood-launches-v1')||'{}');
+    Object.keys(B||{}).forEach(function(k){var r=B[k]||{};add({address:(r.testnet&&r.testnet.tokenAddress)||r.address||k,name:r.name,symbol:r.symbol});});
+  }catch(e){}
+  return out;
+}
+function adEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function adFeeAmount(v){var n=Number(v||0);if(!isFinite(n)||n<=0)return '0';return n.toLocaleString(undefined,{maximumFractionDigits:8})+' WETH';}
+async function adScanFees(btn){
+  var W=(window.AuronWallet?AuronWallet():{connected:false}),box=document.getElementById('adFeePrograms');
+  if(!W.connected){if(window.openWalletModal)openWalletModal();return;}
+  if(!box){document.querySelector('[data-auth="connected"]')?.scrollIntoView({behavior:'smooth'});setTimeout(function(){adScanFees(btn);},250);return;}
+  if(!window.AuronWeb3||!AuronWeb3.creatorFeeStatus){box.innerHTML='<span class="dim">Wallet engine still loading. Try again.</span>';return;}
+  if(btn){btn.disabled=true;btn.textContent='Scanning\u2026';}
+  box.className='';box.innerHTML='<span class="dim mono" style="font-size:12px">Loading the global token index\u2026</span>';
+  try{if(window.AURON&&AURON.loadGlobalTokens)await AURON.loadGlobalTokens();}catch(e){}
+  var tokens=adFeeTokens(),claimable=[];
+  box.innerHTML='<span class="dim mono" style="font-size:12px">Checking '+tokens.length+' token(s) on-chain\u2026</span>';
+  for(var i=0;i<tokens.length;i+=8){
+    var batch=tokens.slice(i,i+8);
+    var rows=await Promise.all(batch.map(async function(t){
+      try{var s=await AuronWeb3.creatorFeeStatus({token:t.address,receiver:W.address});return BigInt(s.pendingWei||0)>0n?{token:t,status:s}:null;}catch(e){return null;}
+    }));
+    claimable=claimable.concat(rows.filter(Boolean));
+  }
+  window.__adFeeClaims={};
+  claimable.forEach(function(x){window.__adFeeClaims[x.token.address.toLowerCase()]=x;});
+  box.innerHTML=claimable.length?claimable.map(function(x){var t=x.token,s=x.status;return '<div class="card" style="margin-top:10px"><div class="pad">'
+    +'<div class="row between"><b>'+adEsc(t.name)+'</b><span class="badge">Claimable</span></div>'
+    +'<div class="dim mono" style="font-size:11px;margin-top:6px">'+adEsc(t.symbol||'TOKEN')+' · '+adEsc(t.address.slice(0,6)+'\u2026'+t.address.slice(-4))+'</div>'
+    +'<div class="ad-ok" style="margin-top:8px">'+adEsc(adFeeAmount(s.pending))+'</div>'
+    +'<button class="btn btn-grey" style="width:100%;margin-top:8px" onclick="adClaimFee(\''+t.address+'\',this)">Claim Creator Fees</button>'
+    +'</div></div>';}).join(''):'<span class="dim">Checked '+tokens.length+' token(s). No creator fees are currently claimable by this wallet.</span>';
+  if(btn){btn.disabled=false;btn.textContent='Check';}
+}
+async function adClaimFee(token,btn){
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Confirm in wallet\u2026';}
+    var res=await AuronWeb3.collectCreatorFees({token:token});
+    if(window.AuronNotify)AuronNotify({type:'success',title:'Creator fees claimed',message:'WETH fees were sent to your wallet.',txHash:res.hash});
+    await adScanFees();
+  }catch(e){if(window.AuronNotifyError)AuronNotifyError(e);else if(window.toast)toast(e&&e.message||'Claim failed');if(btn){btn.disabled=false;btn.textContent='Claim Creator Fees';}}
+}
+</script>
+<script src="assets/js/web3/airdrop-fees.js?v=20260714fix2"></script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+</body>
+</html>

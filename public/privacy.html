@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Privacy Policy for Auronhood — what data the interface handles, what it never collects, and which third parties are involved.">
+<meta name="theme-color" content="#0a0d0c">
+<title>Privacy Policy — Auronhood</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260730mainnet2">
+<link rel="stylesheet" href="assets/css/legal.css?v=20260730mainnet2">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/index" aria-label="Auronhood home">
+    <img src="assets/auron-logo-new.png?v=20260730mainnet2" alt="Auronhood logo">
+    Auronhood <span>/ Privacy</span>
+  </a>
+  <div class="top-actions">
+    <span class="network-pill">Robinhood Chain</span>
+    <a class="back-link" href="/index">Open Auronhood →</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p>Auronhood has no accounts, no sign-up and no analytics trackers. This page explains exactly what the interface does handle, and what it never touches.</p>
+    <div class="updated">Last updated: 30 July 2026</div>
+  </section>
+
+  <nav class="toc">
+    <a href="#never">What we never collect</a>
+    <a href="#collect">What we do handle</a>
+    <a href="#onchain">On-chain data</a>
+    <a href="#local">Local storage</a>
+    <a href="#third">Third parties</a>
+    <a href="#retention">Retention</a>
+    <a href="#rights">Your choices</a>
+    <a href="#security">Security</a>
+    <a href="#children">Children</a>
+    <a href="#changes">Changes</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="section" id="never">
+    <div class="section-kicker">01</div>
+    <h2>What we never collect</h2>
+    <ul>
+      <li><strong>Private keys or seed phrases.</strong> They never leave your wallet. We could not receive them even if we wanted to.</li>
+      <li><strong>Accounts.</strong> There is no registration, no password and no email required to use Auronhood.</li>
+      <li><strong>Names, addresses, phone numbers, government IDs.</strong> No KYC is performed by this interface.</li>
+      <li><strong>Advertising or analytics trackers.</strong> There is no Google Analytics, no Meta pixel, and no third-party behavioural tracking script on this site.</li>
+    </ul>
+    <div class="note"><strong>No cookie banner, because there are no tracking cookies.</strong> The interface stores a few preferences in your own browser and nothing else.</div>
+  </section>
+
+  <section class="section" id="collect">
+    <div class="section-kicker">02</div>
+    <h2>What we do handle</h2>
+
+    <h3>Your public wallet address</h3>
+    <p>When you connect a wallet, the interface reads your public address to show balances, your portfolio and your launches. When you launch a token or collection, that address is recorded as the creator — on-chain, and in our index so the launch is visible to other visitors.</p>
+
+    <h3>Content you publish</h3>
+    <p>Token and collection names, symbols, descriptions, social links, images and videos you upload are stored so they can be displayed. This content is public by design. Media files are stored on Cloudflare R2 and served through our media proxy.</p>
+
+    <h3>Technical request data</h3>
+    <p>Our server receives standard request information — IP address, user agent, requested path — as any web server does. IP addresses are used in memory for rate limiting to keep the service available, and are not stored in our database, not used to profile you, and not sold or shared.</p>
+  </section>
+
+  <section class="section" id="onchain">
+    <div class="section-kicker">03</div>
+    <h2>On-chain data is public and permanent</h2>
+    <p>Every transaction you sign — a launch, a swap, a mint, a claim — is written to Robinhood Chain. That data is public, permanent and outside our control. Anyone can read it, and we cannot edit or delete it. Wallet addresses are pseudonymous, not anonymous: if your address is linked to your identity elsewhere, that link can follow you here.</p>
+    <div class="note warning">Removing something from this website does not remove it from the blockchain. Nothing can.</div>
+  </section>
+
+  <section class="section" id="local">
+    <div class="section-kicker">04</div>
+    <h2>Local storage in your browser</h2>
+    <p>Auronhood keeps a small amount of data in your browser's <code>localStorage</code> and <code>sessionStorage</code>, entirely on your device:</p>
+    <ul>
+      <li>Theme (light/dark) and language preference.</li>
+      <li>Wallet session state, so you are not asked to reconnect on every page.</li>
+      <li>A deployment revision marker used to purge outdated contract addresses after an upgrade.</li>
+      <li>Cached lists and drafts so pages load instantly and unfinished work is not lost.</li>
+    </ul>
+    <p>Clearing your browser storage for this site removes all of it. Nothing there is transmitted to us as tracking data.</p>
+  </section>
+
+  <section class="section" id="third">
+    <div class="section-kicker">05</div>
+    <h2>Third parties involved</h2>
+    <p>Using the interface necessarily contacts these services, each with its own privacy policy:</p>
+    <ul>
+      <li><strong>Robinhood Chain RPC</strong> — reads chain state and broadcasts your signed transactions.</li>
+      <li><strong>Blockscout</strong> — block explorer data and contract lookups.</li>
+      <li><strong>Supabase</strong> — our database of launches, collections and activity.</li>
+      <li><strong>Cloudflare (R2 and CDN)</strong> — media storage and delivery.</li>
+      <li><strong>Alchemy</strong> — supplementary chain data.</li>
+      <li><strong>Privy</strong> — optional wallet connection, loaded only when you press the wallet button.</li>
+      <li><strong>Your wallet provider</strong> — the extension or app you choose to connect.</li>
+      <li><strong>Google Fonts</strong> — webfont delivery.</li>
+    </ul>
+    <p>We do not sell your data, and we do not share it with advertisers or data brokers.</p>
+  </section>
+
+  <section class="section" id="retention">
+    <div class="section-kicker">06</div>
+    <h2>Retention</h2>
+    <p>Published launch data and uploaded media are retained for as long as the interface displays them, because removing them would break the public record of a live market. Rate-limiting data lives in memory and disappears when the server restarts. Browser storage lives on your device until you clear it.</p>
+  </section>
+
+  <section class="section" id="rights">
+    <div class="section-kicker">07</div>
+    <h2>Your choices</h2>
+    <ul>
+      <li>Use the interface without connecting a wallet — browsing requires no connection.</li>
+      <li>Disconnect your wallet at any time from the wallet menu.</li>
+      <li>Clear site data in your browser to remove every local preference and cached item.</li>
+      <li>Request removal of off-chain content you published (name, description, images) by contacting us. On-chain records cannot be removed by anyone.</li>
+    </ul>
+    <p>Depending on where you live, you may have additional rights over personal data. Because we hold almost none, most requests resolve to the on-chain reality described above.</p>
+  </section>
+
+  <section class="section" id="security">
+    <div class="section-kicker">08</div>
+    <h2>Security</h2>
+    <p>Server-side credentials — database keys, storage keys, RPC keys — are held server-side only and are never shipped to the browser. Uploads are validated before storage. No system is perfectly secure, and you remain responsible for the security of your own wallet and device.</p>
+  </section>
+
+  <section class="section" id="children">
+    <div class="section-kicker">09</div>
+    <h2>Children</h2>
+    <p>Auronhood is not directed at anyone under 18 and we do not knowingly handle data from children.</p>
+  </section>
+
+  <section class="section" id="changes">
+    <div class="section-kicker">10</div>
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the "last updated" date above changes with it. Continuing to use Auronhood after an update means you accept the revised policy.</p>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-kicker">11</div>
+    <h2>Contact</h2>
+    <p>Privacy questions or removal requests: <a href="https://x.com/auronhood" style="color:var(--green-2)" rel="noopener">x.com/auronhood</a>.</p>
+  </section>
+
+  <div class="footer">
+    <span>© 2026 Auronhood — Built for the Robinhood Ecosystem.</span>
+    <span><a href="/terms">Terms</a> · <a href="/docs">Docs</a> · <a href="/index">Open App</a></span>
+  </div>
+</div>
+</body>
+</html>

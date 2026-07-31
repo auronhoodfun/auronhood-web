@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem("auron-theme");if(t==="rare")t="dark";if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auron — Collection</title>
+<link rel="icon" type="image/png" href="assets/auron-favicon.png?v=20260714fix2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260728rhinline1">
+
+<style>
+.cl-banner.auron-media-fit{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-position:var(--media-position,center)!important;
+  background-color:#080a0f!important;
+  min-height:220px
+}
+.auron-mint-video{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:cover;
+  object-position:center center;
+  background:#080a0f;
+  border-radius:inherit;
+  pointer-events:none
+}
+
+.cl-banner.auron-media-fit>video{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  z-index:0!important;
+  border-radius:inherit!important
+}
+.cl-logo.auron-media-fit,.nfc-img,.mint-media,.nt-logo{background-size:cover;background-position:center;background-repeat:no-repeat}
+.auron-inline-note{margin:12px 0;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.045);color:var(--txt)}
+.auron-inline-note b{display:block;margin-bottom:5px}.auron-inline-note span{display:block;color:var(--txt-2);font-size:13px;line-height:1.4}
+
+/* Auron NFT final UX */
+.cl-creator-tools{margin:14px 0 16px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cl-ct-head{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px}
+.cl-ct-title{font-family:var(--display);font-weight:800;font-size:14px;color:var(--txt)}
+.cl-ct-sub{color:var(--txt-2);font-size:12px}
+.cl-ct-group{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.cl-ct-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--control-border)!important;background:var(--control-bg)!important;color:var(--txt)!important;border-radius:12px!important;padding:10px 14px!important;font-weight:700;font-size:13px;transition:all .18s ease}
+.cl-ct-btn:hover{background:var(--control-hover)!important;transform:translateY(-1px)}
+.cl-ct-btn svg{width:15px;height:15px}
+.aur-media-modal .pad{padding:20px}
+.aur-media-grid{display:grid;grid-template-columns:104px 1fr;gap:14px;margin-bottom:14px}
+.aur-media-pick{position:relative;border:1.5px dashed var(--line-2);border-radius:16px;background:var(--panel-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;overflow:hidden;transition:border-color .18s ease}
+.aur-media-pick:hover{border-color:var(--accent)}
+.aur-media-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.aur-media-pick .mp-prev{position:absolute;inset:0;background-size:cover;background-position:center}
+.aur-media-pick .mp-hint{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--txt-2);font-size:11px;font-weight:700;text-align:center;padding:8px;background:transparent}
+.aur-media-pick.has-img .mp-hint{background:color-mix(in srgb,var(--panel) 72%,transparent);border-radius:10px;padding:5px 9px}
+.aur-media-logo{width:104px;height:104px}
+.aur-media-banner{height:104px}
+.aur-media-note{color:var(--txt-3);font-size:11.5px;margin:2px 0 12px}
+.cl-creator-tools b{font-size:14px}.cl-creator-tools span{color:var(--txt-2);font-size:12px}.cl-creator-tools input{width:130px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.24);color:var(--txt);border-radius:12px;padding:10px 12px}.cl-creator-tools button{background:rgba(255,255,255,.10)!important;color:var(--txt)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important}.cl-creator-tools button:hover{background:rgba(255,255,255,.16)!important}
+.nfc{position:relative;overflow:hidden}.nfc-body{padding-top:16px!important}.nfc-by{margin-bottom:8px!important;font-size:14px!important;color:var(--txt-2)!important}.nfc-ttl{font-size:20px!important;line-height:1.15!important;margin-bottom:14px!important}.nfc-foot{margin-top:10px!important}.nfc-action{position:absolute;left:18px;right:18px;bottom:18px;height:46px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--txt);opacity:0;transform:translateY(8px);transition:.18s ease;backdrop-filter:blur(10px)}
+.nfc.is-listed:hover .nfc-action{opacity:1;transform:translateY(0)}.nfc.is-listed .nfc-foot{padding-bottom:38px}.nfc .listed-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);font-size:11px;color:var(--txt-2);margin-left:8px}
+@media(max-width:760px){.nfc-action{position:static;margin-top:12px;opacity:1;transform:none;height:42px;background:rgba(255,255,255,.08);color:var(--txt);font-size:13px}.nfc.is-listed .nfc-foot{padding-bottom:0}.cl-creator-tools{display:block}.cl-creator-tools input,.cl-creator-tools button{width:100%;margin-top:10px}}
+
+.cl-creator-toggle{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:var(--txt);border-radius:14px;padding:10px 12px;font-weight:800}.cl-creator-toggle.on{background:rgba(255,255,255,.13)}.cl-creator-tools.is-hidden{display:none!important}.cl-creator-tools{margin:12px 0 16px;padding:12px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.035)}.cl-ct-row{display:flex;gap:10px;align-items:center}.cl-ct-row input{width:130px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:var(--txt);padding:10px 12px}.cl-ct-row button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.10);color:var(--txt);border-radius:12px;padding:10px 13px;font-weight:900}.cl-ct-row span{color:var(--txt-2);font-size:12px}.nfc-ttl{margin-bottom:16px!important}.nfc-by{margin-bottom:10px!important}.nfc-action{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.14)!important;color:var(--txt)!important}@media(max-width:720px){.nfc-action{opacity:1!important;position:static!important;transform:none!important;margin-top:10px;height:42px;background:rgba(255,255,255,.08)!important}.cl-ct-row{flex-direction:column;align-items:stretch}.cl-ct-row input{width:auto}.cl-creator-toggle{font-size:12px;padding:9px 10px}}
+</style>
+<link rel="stylesheet" href="assets/css/auron-nft-item-state-v10.css?v=20260714fix2">
+</head>
+<body data-page="collections">
+<main class="wrap col-wrap">
+  <div class="cl-banner auron-media-fit" id="clBanner"></div>
+  <div class="cl-head">
+    <div class="cl-logo" id="clLogo"></div>
+    <div class="cl-htext">
+      <div class="cl-title"><h1 id="clName">Collection</h1><span id="clChk"></span></div>
+      <div class="cl-meta" id="clMeta"></div>
+    </div>
+    <div class="cl-social" id="clSocial"></div>
+  </div>
+  <div class="cl-stats" id="clStats"></div>
+
+  <div class="cl-mintwrap" id="clMintWrap" style="display:none"></div>
+
+  <div class="cl-bond" id="clBond" style="display:none"></div>
+
+  <div class="seg soft cl-tabs" id="clTabs"><button class="on" data-t="items">Items</button><button data-t="offers">Offers</button><button data-t="activity">Activity</button></div>
+
+  <div class="cl-toolbar" id="clToolbar">
+    <button class="tool-btn" id="fbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 5h18M6 12h12M10 19h4"/></svg> Filters</button>
+    <label class="cl-search"><input id="clSearch" placeholder="Search items…"></label>
+    <div class="grow"></div>
+    <select id="clSort" class="cn-sel cl-sort"><option value="price">Price: Low to High</option><option value="priced">Price: High to Low</option><option value="rank">Rarity: Rare first</option><option value="recent">Recently listed</option></select>
+  </div>
+
+  <div class="cl-body" id="clBody">
+    <aside class="cl-filters hide" id="clFilters">
+      <div class="cl-fg"><h5>Status</h5>
+        <label class="cl-ck"><input type="checkbox" id="stBuy"> Buy now</label>
+        <label class="cl-ck"><input type="checkbox" id="stList"> Listed</label>
+      </div>
+      <div class="cl-fg"><h5>Price (ETH)</h5><div class="cl-price"><input id="pMin" type="number" placeholder="Min"><span>–</span><input id="pMax" type="number" placeholder="Max"></div></div>
+      <div class="cl-fg" id="traitFilters"></div>
+    </aside>
+    <div class="cl-main">
+      <div class="cl-grid" id="clGrid"></div>
+      <div class="cl-pane" id="clPane" style="display:none"></div>
+    </div>
+  </div>
+</main>
+
+<div class="cl-sweep" id="clSweep">
+  <div class="cl-sweep-in">
+    <span class="cl-sw-lbl">Sweep</span>
+    <input type="range" id="swRange" min="0" max="10" value="0">
+    <span id="swCount">0 items</span>
+    <div class="grow"></div>
+    <span id="swTotal">0.00 ETH</span>
+    <button class="btn btn-primary" id="swBuy">Buy floor</button>
+  </div>
+</div>
+
+<script src="assets/js/core/helpers.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/wallet-config.js?v=20260730mainnet2"></script>
+<script src="assets/js/core/icons.js?v=20260728rhinline1"></script>
+<script src="assets/js/core/i18n-phrases.js?v=20260728mainnetui1"></script>
+<script src="assets/js/core/i18n-theme.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/components.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/carousel.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/sort.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/modals.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/chrome.js?v=20260730mainnet2"></script>
+<script src="assets/js/ui/wallet.js?v=20260730warm2"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+    "@privy-io/react-auth": "https://esm.sh/@privy-io/react-auth@2?external=react,react-dom"
+  }
+}
+</script>
+<script src="assets/js/web3/artifacts.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/auronhood.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/nft-web3.js?v=20260730mainnet2"></script>
+<script src="assets/js/data/markets.js?v=20260730clean1"></script>
+<script src="assets/js/data/nft-sample.js?v=20260714fix2"></script>
+<script src="assets/js/data/collections-sample.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-supply-reveal-gallery-fix.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/nft-reveal-after-mint-option.js?v=20260730mainnet2"></script>
+<script src="assets/js/main.js?v=20260730mainnet2"></script>
+<script>
+(function AURON_RENDER_COLLECTION(){
+  var $=function(id){return document.getElementById(id);};
+  var chk='<svg class="vchk" width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px"><circle cx="12" cy="12" r="11" fill="var(--accent)"/><path d="M7 12.4l3.2 3.1 6.8-6.9" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var slug=(new URLSearchParams(location.search)).get('c');
+  var C=(window.AURON_findCollection?window.AURON_findCollection(slug):(window.AURON_COLLECTIONS||[])[0]);
+  if(!C){
+    // ROBINHOOD FIX (2026-07-14): server collections load async after first paint,
+    // so deep links can miss them on the first pass. Poll briefly for the list
+    // (collections-sample.js refreshFromServer), then re-run this renderer in place.
+    window.__colRetryCount=(window.__colRetryCount||0)+1;
+    if(slug&&window.__colRetryCount<=20){
+      // keep the original inner skeleton so a later successful pass can render into it
+      if(window.__colWrapHTML==null)window.__colWrapHTML=document.querySelector('.col-wrap').innerHTML;
+      document.querySelector('.col-wrap').innerHTML='<div class="col-empty">Syncing on-chain data…</div>';
+      setTimeout(AURON_RENDER_COLLECTION,400);
+      return;
+    }
+    document.querySelector('.col-wrap').innerHTML='<div class="col-empty">Collection not found. <a href="/collections">Back to explore</a></div>';return;
+  }
+  if(window.__colWrapHTML!=null){document.querySelector('.col-wrap').innerHTML=window.__colWrapHTML;window.__colWrapHTML=null;}
+  /* V20 logic fix: disabled legacy collection-wide lazy order hydration.
+     Collection-level cache must never mark every tokenId as listed. */
+  var tab='items',selected={};
+  function AD(a){a=String(a||'');return '<a class="cl-addr" href="/portfolio?a='+encodeURIComponent(a)+'">'+a+'</a>';}
+
+  document.title='Auron — '+C.name;
+  var _isArt=C.mode==='B'||String(C.standard||'').toUpperCase()==='ERC721';
+  var _firstItem=C.items&&C.items[0]||{};
+  var _itemMedia=_firstItem.thumb||_firstItem.art||_firstItem.image||_firstItem.imageUri||'';
+  var _banner=C.bannerImage||C.banner||C.coverImage||(_isArt?(C.art||_itemMedia||C.logoImage||C.logo):(C.mysteryImage||C.mystery||_itemMedia||C.art||C.thumb||C.logoImage||C.logo))||'';
+  var _logo=_isArt?(C.logoImage||C.logo||C.thumb||C.art||_itemMedia):(C.logoImage||C.logo||C.thumb||_itemMedia||C.mysteryImage||C.mystery||C.art);
+  // ROBINHOOD (2026-07-15): banner can be a video (mp4/webm). Render a looping muted <video>
+  // that fills the banner, otherwise fall back to the image background.
+  function _isVidUrl(u){u=String(u||'');return /\.(mp4|webm|mov)(\?|#|$)/i.test(u)||/\/nft\/videos\//i.test(u);}
+  if(_banner){
+    var _cb=$('clBanner');
+    if(_isVidUrl(_banner)){
+      _cb.style.backgroundImage='';
+      _cb.innerHTML='<video src="'+_banner+'" muted autoplay loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>';
+      _cb.classList.add('auron-media-fit');
+    }else{
+      _cb.style.backgroundImage='url(\''+_banner+'\')';_cb.style.setProperty('--media-position',String(C.bannerPos||'center'));_cb.classList.add('auron-media-fit');
+    }
+  }
+  if(_logo){$('clLogo').style.backgroundImage='url(\''+_logo+'\')';$('clLogo').classList.add('auron-media-fit');}
+  $('clName').textContent=C.name;
+  $('clChk').innerHTML=C.official?chk:'';
+  var _byRaw=String(C.owner||C.by||'');
+  var _byAddr=/^0x[0-9a-fA-F]{6,}$/.test(_byRaw);
+  var _byDisp=_byAddr?(_byRaw.slice(0,6)+'…'+_byRaw.slice(-4)):_byRaw;
+  var _COPY='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  $('clMeta').innerHTML='by <a class="cl-by" href="/portfolio?a='+encodeURIComponent(_byRaw)+'">'+_byDisp+'</a><button class="cl-bycopy" type="button" title="Copy address">'+_COPY+'</button> · <span>'+(C.mode==='A'?'ERC-1155 · Bonding':'ERC-721 · Art')+'</span>'+(C.mode==='A'?' · <span class="cl-tick">$'+String(C.symbol||(C.name||'').split(' ')[0]||'NFT').toUpperCase()+'</span>':'')+' · <span>Robinhood</span> · <span>'+C.cat+'</span>';
+  (function(){var b=$('clMeta').querySelector('.cl-bycopy');if(b)b.onclick=function(){try{navigator.clipboard.writeText(_byRaw);if(window.AuronDialog)AuronDialog({type:'success',title:'Copied',message:'Address copied to clipboard.'});}catch(e){}};})();
+  (function(){
+    function sBtn(href,title,svg){return '<a class="cl-soc" href="'+href+'" target="_blank" rel="noopener" title="'+title+'">'+svg+'</a>';}
+    var GL=(window.IC&&IC.globe)?IC.globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.6 6 3.6 9s-1 6.4-3.6 9c-2.6-2.6-3.6-6-3.6-9s1-6.4 3.6-9z"/></svg>';
+    var XS='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.2 3h3.3l-7.2 8.2L22 21h-6.6l-5.2-6.8L4.3 21H1l7.7-8.8L2 3h6.8l4.7 6.2L17.2 3zm-1.2 16h1.8L8.1 4.9H6.2L16 19z"/></svg>';
+    var TG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.6c-.24 1.07-.88 1.33-1.78.83l-4.92-3.63-2.37 2.28c-.26.26-.48.48-.99.48l.35-5.02 9.13-8.25c.4-.35-.09-.55-.62-.2L5.2 13.04l-4.86-1.52c-1.06-.33-1.08-1.06.22-1.57L20.53 2.8c.88-.33 1.65.2 1.37 1.5z"/></svg>';
+    var DC='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4.4A19 19 0 0 0 15.4 3l-.2.4c1.1.27 2.2.63 3 .95a13.6 13.6 0 0 0-11.6 0c.8-.32 1.9-.68 3-.95L9.4 3A19 19 0 0 0 4 4.4 20 20 0 0 0 1.7 18a15.7 15.7 0 0 0 4.8 2.4l.9-1.5c-.5-.2-1-.44-1.5-.72l.4-.3a9.6 9.6 0 0 0 8.2 0l.4.3c-.5.28-1 .52-1.5.72l.9 1.5A15.7 15.7 0 0 0 22.3 18 20 20 0 0 0 20 4.4zM8.7 15c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm6.6 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8z"/></svg>';
+    var SH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>';
+    var s='';
+    if(C.website||C.site)s+=sBtn(C.website||C.site,'Website',GL);
+    if(C.twitter||C.x)s+=sBtn('https://x.com/'+String(C.twitter||C.x).replace(/^@/,''),'X',XS);
+    if(C.telegram||C.tg)s+=sBtn('https://t.me/'+String(C.telegram||C.tg).replace(/^@/,''),'Telegram',TG);
+    if(C.discord)s+=sBtn(String(C.discord).indexOf('http')===0?C.discord:'https://discord.gg/'+C.discord,'Discord',DC);
+    s+='<button class="cl-soc cl-share" title="Share link" type="button">'+SH+'</button>';
+    $('clSocial').innerHTML=s;
+    var sb=$('clSocial').querySelector('.cl-share');
+    if(sb)sb.onclick=function(){try{navigator.clipboard.writeText(location.href);if(window.AuronDialog)AuronDialog({type:'success',title:'Link copied',message:'Collection link copied to clipboard.'});}catch(e){}};
+  })();
+  function stat(l,v){return '<div class="cl-st"><span class="l">'+l+'</span><span class="v">'+v+'</span></div>';}
+  var _artItemCount=Math.max(C.items.length,+C.minted||0);
+  $('clStats').innerHTML=stat('Floor',C.floor)+stat('Top offer',C.topOffer)+stat('24h vol',C.vol1dTxt)+stat('All vol',C.volAll+' ETH')+stat(C.mode==='B'?'Listed / Items':'Listed / Supply',C.items.filter(function(i){return i.listed;}).length+' / '+(C.mode==='B'?_artItemCount:C.supply).toLocaleString())+stat('Owners',C.owners.toLocaleString())+stat('Royalty',C.royalty);
+
+  var SYM=String(C.symbol||(C.name||'NFT').split(' ')[0]||'NFT').toUpperCase();
+  var soldOut=(C.mode==='A'&&C.minted>=C.supply);
+  var graduated=(C.mode==='A'&&C.graduated===true&&/^0x[0-9a-fA-F]{40}$/.test(C.graduatedToken||''));
+  var pct=C.supply?Math.round(C.minted/C.supply*100):0;
+  window.__AURON_COLLECTION_STATE_SYNC_VERSION='20260711-hotfix1';
+  function clShowReadyPanel(){
+    var mintWrap=$('clMintWrap');if(mintWrap){mintWrap.style.display='none';mintWrap.innerHTML='';}
+    var live=document.querySelector('.mp-live');if(live)live.textContent='Bonding complete';
+    var bond=$('clBond');if(!bond)return;
+    bond.style.display='';bond.className='grad-card';
+    bond.innerHTML='<div class="grad-top"><span class="grad-tick">$'+SYM+'</span><span class="grad-pill">Ready</span></div><p class="mp-sub" style="margin:0 0 14px">Bonding supply is complete. The collection creator can now graduate this collection into a Robinhood token with transparent vault allocation.</p><button class="btn btn-primary cl-mint" id="clGraduateBtn" onclick="clGraduate()">Graduate on Robinhood Chain</button><div id="clGraduateStatus" class="mono dim" style="font-size:12px;margin-top:10px;white-space:pre-line"></div>';
+  }
+  function clIsZeroAddress(v){v=String(v||'').trim();return !/^0x[0-9a-fA-F]{40}$/.test(v)||/^0x0{40}$/i.test(v);}
+  function clShortAddr(v){v=String(v||'').trim();return /^0x[0-9a-fA-F]{40}$/.test(v)?(v.slice(0,6)+'…'+v.slice(-4)):'Preparing';}
+  function clBpsFmt(bps){bps=+bps||0;return (bps/100).toLocaleString('en-US',{maximumFractionDigits:2})+'%';}
+  function clCompactCountdown(ms){
+    ms=Math.max(0,+ms||0);
+    var d=Math.floor(ms/86400000);ms%=86400000;
+    var h=Math.floor(ms/3600000);ms%=3600000;
+    var m=Math.floor(ms/60000);
+    if(d>0)return d+'d '+h+'h';
+    if(h>0)return h+'h '+m+'m';
+    return m+'m';
+  }
+  function clAllocBps(){
+    var p=(C.allocationPlan&&C.allocationPlan.bps)||{};
+    var vaultBps=p.vault!=null?+p.vault:Math.round((+C.vault||+C.vaultLock||30)*100);
+    var vestBps=p.vesting!=null?+p.vesting:1000;
+    var airBps=p.airdrop!=null?+p.airdrop:Math.round(((+C.airdropOfSupply||+C.airdropVault||((+C.airdropVaultShare||10)*(vaultBps/100)/100))||0)*100);
+    if(C.airdropEnabled===false||C.airdrop===false)airBps=0;
+    if(!airBps&&C.mode==='A'&&vaultBps>0&&C.airdropEnabled!==false)airBps=Math.round(vaultBps*((+C.airdropVaultShare||10)/100));
+    var burnBps=p.burnPool!=null?+p.burnPool:Math.max(vaultBps-airBps,0);
+    var liqBps=p.liquidity!=null?+p.liquidity:Math.max(10000-vestBps-vaultBps,0);
+    return {liquidity:liqBps,airdrop:airBps,vesting:vestBps,burn:burnBps,vault:vaultBps};
+  }
+  function clLaunchStart(){return +C.testnetStartedAt||+C.launchStartedAt||+C.graduatedAt||Date.now();}
+  function clAirdropLine(airBps){
+    if((+airBps||0)<=0)return 'Off';
+    var release=(+airBps||0)/10;
+    var nextAt=clLaunchStart()+(10*86400000);
+    return 'Next release '+clBpsFmt(release)+' in <span class="cl-countdown" data-at="'+nextAt+'">'+clCompactCountdown(nextAt-Date.now())+'</span>';
+  }
+  function clBurnLine(){
+    var firstAt=clLaunchStart()+(24*3600000);
+    return 'First burn in <span class="cl-countdown" data-at="'+firstAt+'">'+clCompactCountdown(firstAt-Date.now())+'</span>';
+  }
+  function clVaultCell(label,pct,status,extraClass){
+    return '<div class="grad-vault '+(extraClass||'')+'"><span class="l">'+label+'</span><span class="pct">'+clBpsFmt(pct)+'</span><span class="sub">'+status+'</span></div>';
+  }
+  function clStartCountdowns(){
+    var root=$('clBond');if(!root)return;
+    function tick(){root.querySelectorAll('.cl-countdown').forEach(function(el){el.textContent=clCompactCountdown((+el.getAttribute('data-at')||0)-Date.now());});}
+    tick();clearInterval(window.__clCountdownTimer);window.__clCountdownTimer=setInterval(tick,1000);
+  }
+  function hideBrowse(h){['clTabs','clToolbar','clBody'].forEach(function(id){var e=$(id);if(e)e.style.display=h?'none':'';});var sw=$('clSweep');if(sw)sw.style.display=h?'none':'';}
+  function clRemaining(){return Math.max(0,(+C.supply||0)-(+C.minted||0));}
+  function clPlural(n){return Number(n)===1?'item':'items';}
+  function clWalletAddr(){try{return (window.AuronWallet&&AuronWallet().address)||(window.AuronNFTWeb3&&window.AuronNFTWeb3.account)||C.owner||C.creator||C.by||'';}catch(e){return C.owner||C.creator||C.by||'';}}
+  function clMintLimitDialog(qty,remaining){
+    var r=Number(remaining||0), q=Number(qty||1);
+    if(r<=0){AuronDialog({type:'info',title:'Mint complete',message:'This collection is fully minted. No more items are available from the mint.'});setTimeout(function(){clRefreshBondingStateNow();},50);return;}
+    AuronDialog({type:'error',title:'Mint quantity unavailable',message:'You requested '+q+' '+clPlural(q)+', but only '+r+' '+clPlural(r)+' remain in this collection. Reduce the mint quantity to '+r+' or lower.'});
+  }
+  function clFriendlyMintError(e,qty){
+    var txt=String((e&&(e.displayMessage||e.shortMessage||e.message||e.details))||e||'');
+    if((e&&e.code==='AURON_MINT_LIMIT')||/SOLD_OUT|sold out|max supply|supply cap|exceeds supply|mint quantity/i.test(txt)){
+      var r=(e&&isFinite(+e.remaining))?+e.remaining:clRemaining();
+      clMintLimitDialog(qty,r);
+      return true;
+    }
+    return false;
+  }
+  async function clRefreshBondingStateNow(){
+    if(!(C.mode==='A'&&C.contract&&window.AuronNFTWeb3&&window.AuronNFTWeb3.bondingState))return null;
+    try{
+      var s=await window.AuronNFTWeb3.bondingState(C.contract);
+      var chainMinted=Number(s.totalSupply||0), chainMax=Number(s.maxSupply||C.supply||0);
+      var chainReady=!!s.graduationReady || (chainMax>0&&chainMinted>=chainMax);
+      var chainGraduated=!!s.graduated;
+      C.minted=chainMinted; C.supply=chainMax||C.supply; C.graduationReady=chainReady; C.graduated=chainGraduated; C.graduatedToken=s.graduatedToken;
+      C.vaultAddress=s.vault; C.vestingAddress=s.vesting; C.airdropAddress=s.airdrop; C.governanceBurnAddress=s.governanceBurn;
+      try{
+        var arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');
+        if(Array.isArray(arr)){var target=String(C.contract||'').toLowerCase();arr=arr.map(function(x){var same=x&&((x.slug===C.slug)||(target&&String(x.contract||x.collectionAddress||'').toLowerCase()===target));return same?Object.assign({},x,{minted:chainMinted,supply:chainMax||x.supply,graduationReady:chainReady,graduated:chainGraduated,graduatedToken:s.graduatedToken,vaultAddress:s.vault,vestingAddress:s.vesting,airdropAddress:s.airdrop,governanceBurnAddress:s.governanceBurn}):x;});localStorage.setItem('auron-collections-v1',JSON.stringify(arr));}
+      }catch(_e){}
+      if(!chainGraduated&&chainReady){soldOut=true;pct=100;clShowReadyPanel();return s;}
+      return s;
+    }catch(e){console.warn('[Auron NFT state refresh]',e&&e.message||e);return null;}
+  }
+  function clMintedItemCard(it){
+    return '<a class="nfc mint-owned-item" href="/nft-item?c='+encodeURIComponent(C.slug)+'&i='+encodeURIComponent(it.id)+'">'+
+      '<div class="nfc-img" style="background-color:'+(it.bg||'#0e0f13')+';background-image:url(\''+(it.thumb||it.art||C.art||C.banner||'')+'\')"></div>'+
+      '<div class="nfc-body"><div class="nfc-by">ERC-1155 · Bonding mint</div><div class="nfc-ttl">'+(it.name||((C.name||'NFT')+' #'+it.id))+'</div>'+
+      '<div class="nfc-foot"><span class="nfc-cell"><span class="lbl">Status</span><span class="val">Owned</span></span><span class="nfc-cell r"><span class="lbl">Market</span><span class="val">List / Offer</span></span></div></div></a>';
+  }
+  function clMintedItemsHtml(){
+    // ROBINHOOD FIX (2026-07-14): hide the "Minted NFTs" gallery under the mint card while the
+    // mint is still live. It only appears once the collection is fully minted / sold out, so the
+    // mint page stays clean until the sale finishes.
+    var fullyMinted=(+C.minted>0&&+C.supply>0&&+C.minted>=+C.supply);
+    if(!fullyMinted)return '';
+    var items=(Array.isArray(C.mintedItems)?C.mintedItems:[]).slice().sort(function(a,b){return (+a.id||0)-(+b.id||0);});
+    if(!items.length)return '';
+    return '<div class="mint-owned-card"><div class="mint-owned-head"><h4>Minted NFTs</h4><span>'+items.length+' '+clPlural(items.length)+'</span></div><div class="cl-grid mint-owned-grid">'+items.map(clMintedItemCard).join('')+'</div></div>';
+  }
+  function clSaveMintedItems(qty,txHash){
+    var owner=clWalletAddr();
+    var arr=[];try{arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');}catch(e){arr=[];}
+    if(!Array.isArray(arr))arr=[];
+    var wrote=false;
+    for(var i=0;i<arr.length;i++){
+      if(arr[i].slug===C.slug){
+        var before=+arr[i].minted||0;
+        arr[i].minted=before+qty;
+        arr[i].owners=Math.max(+arr[i].owners||0, owner?1:0);
+        var mi=Array.isArray(arr[i].mintedItems)?arr[i].mintedItems:[];
+        var baseArt=arr[i].itemImage||arr[i].imageUri||arr[i].mystery||arr[i].art||arr[i].thumb||arr[i].logoImage||arr[i].bannerImage||arr[i].banner||C.itemImage||C.imageUri||C.mystery||C.art||C.thumb||C.logoImage||C.bannerImage||C.banner||'';
+        var price=(arr[i].floorNum!=null)?+arr[i].floorNum:(parseFloat(String(arr[i].floor||C.floor||'').replace(/[^0-9.]/g,''))||0);
+        var existing={};mi.forEach(function(x){existing[String(x.id)]=1;});
+        for(var n=1;n<=qty;n++){
+          var id=before+n;
+          while(existing[String(id)])id++;
+          existing[String(id)]=1;
+          mi.push({
+            id:id, tokenId:id,
+            name:(arr[i].name||C.name||'NFT')+' #'+id,
+            art:baseArt, thumb:baseArt,
+            owner:owner, listed:false, price:price, last:price>0?(price+' ETH'):'Mint',
+            tier:'', rank:id, bg:'#0e0f13', standard:'ERC1155',
+            traits:{Type:'Bonding NFT',Status:'Minted',Collection:(arr[i].name||C.name||'Auron')},
+            mintTx:txHash||'', txHash:txHash||'', mintedAt:Date.now()
+          });
+        }
+        arr[i].mintedItems=mi;
+        arr[i].lastMintTx=txHash||arr[i].lastMintTx;
+        wrote=true;break;
+      }
+    }
+    if(wrote){localStorage.setItem('auron-collections-v1',JSON.stringify(arr));try{if(window.AURON&&AURON.saveCollections)AURON.saveCollections(arr);}catch(e){}}
+    return wrote;
+  }
+  if(C.mode==='A'&&!soldOut&&C.revealMode!=='now'){
+    var cover=C.mysteryImage||C.mystery||C.itemImage||C.imageUri||C.art||C.coverImage||C.bannerImage||C.banner||C.logoImage||C.logo;
+    var maxw=(+C.maxPerWallet>0)?(C.maxPerWallet+' per wallet'):'Unlimited';
+    var durMap={'1':'1 day','7':'7 days','30':'1 month','90':'3 months'};
+    var durTxt=durMap[String(C.duration)]||(C.durationDate?('ends '+C.durationDate):'7 days');
+    $('clMintWrap').style.display='';
+    var _mintIsVideo=function(u){
+      u=String(u||'');
+      return /\.(mp4|webm|mov)(\?|#|$)/i.test(u)||/\/nft\/videos\//i.test(u);
+    };
+    var _mintMediaHtml=_mintIsVideo(cover)
+      ? '<div class="mint-media"><video class="auron-mint-video" src="'+cover+'" muted autoplay loop playsinline preload="metadata"></video></div>'
+      : '<div class="mint-media" style="background-image:url(\''+cover+'\')"></div>';
+    $('clMintWrap').innerHTML='<div class="mint-grid">'+_mintMediaHtml+'<div class="mint-info"><div class="mp-card"><div class="mp-top"><span class="mp-lbl">Mint price</span><span class="mp-live"><i class="ld"></i>Mint open</span></div><div class="mp-val">'+C.floor+'</div><div class="mp-sub">'+C.minted.toLocaleString()+' / '+C.supply.toLocaleString()+' minted ('+pct+'%)</div><div class="cb-bar"><span style="width:'+pct+'%"></span></div><div class="mp-row"><span>Per wallet</span><b>'+maxw+'</b></div><div class="mp-row"><span>Mint window</span><b>'+durTxt+'</b></div><div class="mp-row"><span>Reveal</span><b>After mint ends</b></div><div class="mint-qty"><button type="button" id="qMinus">−</button><input id="qVal" value="1" inputmode="numeric"><button type="button" id="qPlus">+</button></div><button class="btn cl-mint" onclick="clMint()">Mint now · '+C.floor+'</button><div class="mp-fee">Sells out → auto-graduates into $'+SYM+' with liquidity &amp; epoch airdrops.</div></div><div class="mint-desc-card"><h4>About</h4><p>'+(C.desc||'')+'</p><div class="cl-kv"><span>Standard</span><b>ERC-1155 · Bonding</b></div><div class="cl-kv"><span>Chain</span><b>Robinhood</b></div><div class="cl-kv"><span>Creator</span><b>'+C.by+'</b></div><div class="cl-kv"><span>Graduates to</span><b>$'+SYM+'</b></div></div></div></div>';
+    hideBrowse(true);
+    (function(){
+      var wrap=$('clMintWrap');var grid=wrap.querySelector('.mint-grid');var media=wrap.querySelector('.mint-media');var info=wrap.querySelector('.mint-info');
+      if(grid&&media&&info){
+        var left=document.createElement('div');left.className='mint-col';grid.insertBefore(left,media);left.appendChild(media);
+        var T=C.token||{};
+        var tName=T.name||(C.name+' Token');
+        var tSupply=(T.supply!=null&&T.supply!=='')?(+T.supply).toLocaleString():'1,000,000,000';
+        var tLogo=C.logoImage||C.logo||C.itemImage||C.imageUri||C.art||C.mystery||C.bannerImage||C.banner;
+        left.insertAdjacentHTML('beforeend','<div class="nexttok"><div class="nt-hd">Born as a token after mint</div><div class="nt-body"><div class="nt-logo" style="background-image:url(\''+tLogo+'\')"></div><div class="nt-info"><div class="nt-name">'+tName+' <span class="nt-sym">$'+SYM+'</span></div><div class="nt-sub">When this bonding mint sells out, this NFT graduates into $'+SYM+' — liquidity seeded automatically + epoch airdrops to minters.</div><div class="nt-kv"><span>Token supply</span><b>'+tSupply+'</b></div>'+((T.fee!=null&&T.fee!=='')?'<div class="nt-kv"><span>Trading fee</span><b>'+T.fee+'%</b></div>':'')+'<div class="nt-kv"><span>Network</span><b>Robinhood</b></div></div></div></div>');
+        var rows=[];function rr(l,v){if(v!=null&&v!=='')rows.push('<div class="rv-row"><span>'+l+'</span><b>'+v+'</b></div>');}
+        rr('Standard','ERC-1155 · Bonding');rr('Mint price',C.floor);rr('Total supply',C.supply.toLocaleString());rr('Per wallet',maxw);rr('Mint window',durTxt);rr('Reveal',C.revealMode==='now'?'Immediate (no mystery)':'After mint ends');rr('Bonding curve',C.curve||'Linear');rr('Royalty',C.royalty);rr('Creator',C.by);
+        rr('Token name',tName);rr('Ticker','$'+SYM);rr('Token supply',tSupply);
+        if(T.devbuy||T.devBuy)rr('Creator dev-buy',(T.devbuy||T.devBuy)+' ETH');
+        if(C.lp!=null&&C.lp!=='')rr('LP allocation',C.lp+'%');
+        if(C.vault!=null&&C.vault!=='')rr('Vault',C.vault+'%');
+        if(C.airdrop!=null&&C.airdrop!=='')rr('Epoch airdrop',C.airdrop+'%');
+        if(C.burnPct!=null&&C.burnPct!=='')rr('Burn',C.burnPct+'%');
+        var tierHtml='';var tl=C.tiers||C.rarityTiers||null;
+        if(tl&&typeof tl==='object'){var tks=Object.keys(tl);if(tks.length)tierHtml='<div class="rv-sub">Rarity tiers</div>'+tks.map(function(k){return '<div class="rv-row"><span>'+k+'</span><b>'+tl[k]+'</b></div>';}).join('');}
+        info.insertAdjacentHTML('beforeend','<div class="mint-review-card"><h4>Mint and token blueprint</h4><div class="rv-tbl">'+rows.join('')+tierHtml+'</div><p class="rv-note">After the bonding mint completes, this collection is born as the <b>$'+SYM+'</b> token: liquidity is seeded automatically and epoch airdrops are distributed to everyone who minted.</p></div>');
+        info.insertAdjacentHTML('beforeend',clMintedItemsHtml());
+      }
+    })();
+    var qEl=$('qVal');
+    function qCap(){var per=(+C.maxPerWallet>0)?+C.maxPerWallet:50;var rem=clRemaining();return Math.max(1,Math.min(50,per,rem||1));}
+    function setQ(v){var cap=qCap();qEl.value=Math.max(1,Math.min(cap,Math.floor(+v||1)));}
+    if(qEl){qEl.addEventListener('input',function(){setQ(qEl.value);});qEl.addEventListener('blur',function(){setQ(qEl.value);});}
+    if($('qMinus'))$('qMinus').onclick=function(){setQ((+qEl.value||1)-1);};
+    if($('qPlus'))$('qPlus').onclick=function(){var next=(+qEl.value||1)+1;if(next>qCap()){clMintLimitDialog(next,clRemaining());return;}setQ(next);};
+  } else if(graduated){
+    var tk=C.token||{};
+    var mcap=tk.mcap?('$'+(+tk.mcap).toLocaleString()):('$'+Math.round(C.floorNum*C.supply*3000).toLocaleString());
+    var vol=(C.volAll||0)+' ETH';
+    $('clBond').style.display='';$('clBond').className='grad-card grad-card-auronhood';
+    var tokenAddr=C.graduatedToken;
+    var liqAddr=C.liquidityVaultAddress||C.vaultAddress||'';
+    var airAddr=C.airdropAddress||'';
+    var vestAddr=C.vestingAddress||'';
+    var burnAddr=C.burnVaultAddress||C.governanceBurnAddress||'';
+    var supplyTxt=(tk.supply||C.token&&C.token.supply)?String(tk.supply||C.token.supply):'1,000,000,000';
+    supplyTxt=(+String(supplyTxt).replace(/,/g,'')||1000000000).toLocaleString('en-US');
+    var alloc=clAllocBps();
+    var vaultHtml=clVaultCell('Liquidity Lock',alloc.liquidity,'Preparing','is-liquidity')+clVaultCell('Airdrop',alloc.airdrop,clAirdropLine(alloc.airdrop),'is-airdrop')+clVaultCell('Creator Vesting',alloc.vesting,'Locked','is-vesting')+clVaultCell('Burn',alloc.burn,clBurnLine(),'is-burn');
+    $('clBond').innerHTML='<div class="grad-head"><div><div class="grad-top"><span class="grad-tick">$'+SYM+'</span><span class="grad-pill grad-silver">✓ Graduated on-chain</span></div><p class="mp-sub grad-desc">'+(tk.desc||C.desc||'')+'</p></div><a class="btn btn-primary cl-mint grad-swap" href="/token?t='+tokenAddr+'">Open Token</a></div><div class="grad-token-box"><div class="grad-token-main"><span class="l">Robinhood Token</span><span class="v mono">'+clShortAddr(tokenAddr)+'</span></div><div class="grad-token-meta"><span><b>Supply</b> '+supplyTxt+'</span><span><b>Network</b> Robinhood Chain</span></div></div><div class="grad-section-title">Vault allocation</div><div class="grad-vault-grid">'+vaultHtml+'</div>';
+    clStartCountdowns();
+  } else if(C.mode==='A'&&soldOut){
+    clShowReadyPanel();
+  } else if(C.mode==='A'&&!soldOut){
+    $('clBond').style.display='';
+    $('clBond').innerHTML='<div class="cb-row"><b>Bonding mint live</b><span>'+C.minted.toLocaleString()+' / '+C.supply.toLocaleString()+' minted ('+pct+'%)</span></div><div class="cb-bar"><span style="width:'+pct+'%"></span></div><div class="cb-row"><span class="cb-note">Sells out → auto-graduates into $'+SYM+'.</span><button class="btn btn-primary cl-mint" onclick="clMint()">Mint now · '+C.floor+'</button></div>';
+  }
+  window.clMint=async function(){
+    var sym=String(C.symbol||(C.name||'NFT').split(' ')[0]||'NFT').toUpperCase();
+    var ethv=parseFloat(String(C.floor||'').replace(/[^0-9.]/g,''))||0;
+    if(!C.contract||!window.AuronNFTWeb3){AuronDialog({type:'error',title:'On-chain collection unavailable',message:'This collection has no Robinhood Chain contract.'});return;}
+    var qty=Math.max(1,Math.min(50,+($('qVal')&&$('qVal').value)||1)),res;
+    var remaining=clRemaining();
+    if(remaining<=0){clMintLimitDialog(qty,0);return;}
+    if(qty>remaining){clMintLimitDialog(qty,remaining);return;}
+    if((+C.maxPerWallet>0)&&qty>+C.maxPerWallet){AuronDialog({type:'error',title:'Mint limit exceeded',message:'This collection allows up to '+C.maxPerWallet+' '+clPlural(C.maxPerWallet)+' per wallet. Reduce the mint quantity and try again.'});return;}
+    try{
+      res=C.mode==='A'?await window.AuronNFTWeb3.mintBonding({collection:C.contract,quantity:qty}):await window.AuronNFTWeb3.mintArt({collection:C.contract,quantity:qty});
+      clSaveMintedItems(qty,res.hash);
+      if(window.AuronNotify)AuronNotify({type:'success',title:'NFT minted',message:qty+' NFT confirmed on Robinhood Chain.',txHash:res.hash});
+      await clRefreshBondingStateNow();
+      // ROBINHOOD FIX (2026-07-14): the page header/progress/minted gallery are painted once
+      // at load, so newly minted items only appeared after a manual refresh. Soft-reload after
+      // the success toast so the collection updates by itself (same pattern as graduation).
+      setTimeout(function(){location.reload();},1200);
+    }catch(e){if(clFriendlyMintError(e,qty))return;if(window.AuronNotifyError)AuronNotifyError(e);else AuronDialog({type:'error',title:'Mint failed',message:e&&e.message||String(e)});}
+  };
+  window.clGraduate=async function(){
+    var btn=$('clGraduateBtn'),status=$('clGraduateStatus'),T=C.token||{};
+    if(!C.contract||!window.AuronNFTWeb3)return;
+    try{
+      btn.disabled=true;if(status)status.textContent='';
+      var _vaultBps=Math.round((+C.vault||30)*100);var _airdropBps=Math.round((+C.airdropOfSupply||10)*100);var _airShareBps=Math.floor((_airdropBps*10000)/Math.max(_vaultBps,1));var _logs=[];if(status)status.textContent='Launching your token \u2014 this can take a moment. Confirm in your wallet when prompted.';var _gradLog=function(m){_logs.push(String(m||''));try{console.debug('[Auron graduation]',String(m||''));}catch(_e){}};var result=await window.AuronNFTWeb3.graduate({collection:C.contract,tokenName:T.name||(C.name+' Token'),tokenSymbol:T.symbol||SYM,image:C.art||'',meta:'',creatorFeeBps:Math.max(150,Math.min(500,Math.round((+(T.fee||1.5))*100))),vaultBps:3000,airdropBps:1000,airdropVaultShareBps:3333,onLog:_gradLog});
+      var lr=result.launchRecord||{};var tr=lr.testnet||{};
+      var arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');for(var i=0;i<arr.length;i++){if(arr[i].slug===C.slug){arr[i].graduated=true;arr[i].graduatedToken=result.token;arr[i].vaultAddress=result.vault;arr[i].vestingAddress=result.vesting;arr[i].airdropAddress=result.airdrop;arr[i].governanceBurnAddress=result.governanceBurn;arr[i].graduationTx=result.graduationHash;arr[i].localGraduationOnly=!!result.localGraduationOnly;arr[i].liquidityVaultAddress=result.liquidityVault||result.vault;arr[i].burnVaultAddress=result.burnVault||result.governanceBurn;arr[i].auronhood=result.auronhood===true;arr[i].launchStage=lr.launchStage||null;arr[i].auronhoodProjectId=lr.projectId||null;arr[i].auronhoodSalt=lr.auronhood&&lr.auronhood.salt;arr[i].testnetTokenAddress=tr.tokenAddress||result.token;arr[i].testnetStartedAt=tr.startedAt||null;arr[i].testnetEndsAt=tr.endsAt||null;localStorage.setItem('auron-collections-v1',JSON.stringify(arr));try{if(window.AURON&&AURON.saveCollections)AURON.saveCollections(arr);}catch(e){}break;}}
+      if(window.AURON&&AURON.addUserToken)AURON.addUserToken({address:result.token,name:T.name||(C.name+' Token'),symbol:T.symbol||SYM,image:C.art||null,supply:'1000000000',creator:C.creator||C.owner,txHash:result.txHash,chainId:4663,vaultAddress:result.vault,liquidityVaultAddress:result.liquidityVault||result.vault,vestingAddress:result.vesting,airdropAddress:result.airdrop,governanceBurnAddress:result.governanceBurn,burnVaultAddress:result.burnVault||result.governanceBurn,onchain:true,auronhood:result.auronhood===true,version:result.auronhood?'auronhood':null,launchStage:lr.launchStage||null,auronhoodProjectId:lr.projectId||null,auronhoodSalt:lr.auronhood&&lr.auronhood.salt,auronhoodVariant:result.auronhood?'ASSET':null,testnetTokenAddress:tr.tokenAddress||result.token,testnetStartedAt:tr.startedAt||null,testnetEndsAt:tr.endsAt||null,origin:'nft-bonding',allocationPlan:lr.allocationPlan||null,airdropSchedule:lr.airdropSchedule||null,vaultPlan:lr.vaultPlan||null,liquidityPlan:lr.liquidityPlan||null,vaultBps:lr.allocationPlan&&lr.allocationPlan.bps&&lr.allocationPlan.bps.vault,vestingBps:lr.allocationPlan&&lr.allocationPlan.bps&&lr.allocationPlan.bps.vesting,airdropBps:lr.allocationPlan&&lr.allocationPlan.bps&&lr.allocationPlan.bps.airdrop,burnPoolBps:lr.allocationPlan&&lr.allocationPlan.bps&&lr.allocationPlan.bps.burnPool,liquidityBps:lr.allocationPlan&&lr.allocationPlan.bps&&lr.allocationPlan.bps.liquidity});
+      if(window.AuronNotify)AuronNotify({type:'success',title:'Collection graduated',message:'Token and protection contracts are live on Robinhood Chain.',txHash:result.graduationHash||result.txHash});
+      location.reload();
+    }catch(e){btn.disabled=false;status.textContent=e&&e.shortMessage||e&&e.message||'Graduation failed';if(window.AuronNotifyError)AuronNotifyError(e);}
+  };
+  if(C.mode==='A'&&C.contract){
+    setTimeout(async function(){try{
+      if(!window.AuronNFTWeb3)return;var s=await window.AuronNFTWeb3.bondingState(C.contract);
+      /* On-chain mint price is the SOURCE OF TRUTH. Overrides any stale/wrong local value
+         (e.g. a collection that shows "Free" but was deployed with a non-zero startPrice). */
+      var pe=(s&&isFinite(s.priceEth))?+s.priceEth:null;var priceTxt=null;
+      if(pe!=null){
+        priceTxt=pe>0?((pe.toFixed(6).replace(/0+$/,'').replace(/\.$/,''))+' ETH'):'Free';
+        C.floor=priceTxt;C.floorNum=pe;
+        var mv=document.querySelector('.mp-val');if(mv)mv.textContent=priceTxt;
+        Array.prototype.forEach.call(document.querySelectorAll('.cl-mint'),function(btn){if(/Mint now/.test(btn.textContent))btn.textContent='Mint now \u00b7 '+priceTxt;});
+      }
+      var chainMinted=Number(s.totalSupply||0);var chainReady=!!s.graduationReady;var chainGraduated=!!s.graduated;
+      var changed=(+C.minted!==chainMinted)||(!!C.graduationReady!==chainReady)||(!!C.graduated!==chainGraduated)||(chainGraduated&&String(C.graduatedToken||'').toLowerCase()!==String(s.graduatedToken||'').toLowerCase());
+      var arr=JSON.parse(localStorage.getItem('auron-collections-v1')||'[]');var wrote=false;var targetContract=String(C.contract||'').toLowerCase();
+      for(var i=0;i<arr.length;i++){
+        var sameSlug=arr[i].slug===C.slug;var sameContract=targetContract&&String(arr[i].contract||arr[i].collectionAddress||'').toLowerCase()===targetContract;
+        if(sameSlug||sameContract){
+          if(pe!=null){arr[i].price=pe;arr[i].floorNum=pe;arr[i].floor=priceTxt;wrote=true;}
+          if(changed){arr[i].minted=chainMinted;arr[i].graduationReady=chainReady;arr[i].graduated=chainGraduated;arr[i].graduatedToken=s.graduatedToken;arr[i].vaultAddress=s.vault;arr[i].vestingAddress=s.vesting;arr[i].airdrop=s.airdrop;arr[i].airdropAddress=s.airdrop;arr[i].governanceBurnAddress=s.governanceBurn;wrote=true;}
+          break;
+        }
+      }
+      if(wrote){localStorage.setItem('auron-collections-v1',JSON.stringify(arr));try{if(window.AURON_REBUILD_COLLECTIONS)window.AURON_REBUILD_COLLECTIONS();}catch(e){}}
+      C.minted=chainMinted;C.graduationReady=chainReady;C.graduated=chainGraduated;C.graduatedToken=s.graduatedToken;C.vaultAddress=s.vault;C.vestingAddress=s.vesting;C.airdropAddress=s.airdrop;C.governanceBurnAddress=s.governanceBurn;
+      soldOut=chainReady||chainMinted>=Number(C.supply||0);pct=C.supply?Math.round(chainMinted/C.supply*100):0;
+      if(!chainGraduated&&soldOut){clShowReadyPanel();}
+      if(chainGraduated&&/^0x[0-9a-fA-F]{40}$/.test(String(s.graduatedToken||''))){
+        var refreshKey='auron-graduated-rendered:'+targetContract;
+        if(sessionStorage.getItem(refreshKey)!=='1'){sessionStorage.setItem(refreshKey,'1');location.reload();}
+      }
+    }catch(e){console.warn('[Auron NFT state]',e&&e.message||e);}},400);
+  }
+
+  /* trait filters */
+  var traitDims={};C.items.forEach(function(it){Object.keys(it.traits).forEach(function(k){traitDims[k]=traitDims[k]||{};traitDims[k][it.traits[k]]=(traitDims[k][it.traits[k]]||0)+1;});});
+  var active={};
+  $('traitFilters').innerHTML='<h5>Traits</h5>'+Object.keys(traitDims).map(function(k){
+    return '<details class="cl-tr"><summary>'+k+'</summary>'+Object.keys(traitDims[k]).map(function(v){
+      return '<label class="cl-ck"><input type="checkbox" data-k="'+k+'" data-v="'+v+'"> '+v+' <span class="cl-cnt">'+traitDims[k][v]+'</span></label>';}).join('')+'</details>';}).join('');
+  $('traitFilters').addEventListener('change',function(e){var c=e.target;if(!c.dataset.k)return;active[c.dataset.k]=active[c.dataset.k]||{};active[c.dataset.k][c.dataset.v]=c.checked;renderItems();});
+
+  function filtered(){
+    var q=($('clSearch').value||'').toLowerCase();
+    var mn=parseFloat($('pMin').value),mx=parseFloat($('pMax').value);
+    var list=C.items.filter(function(it){
+      if($('stBuy').checked||$('stList').checked){if(!it.listed)return false;}
+      if(!isNaN(mn)&&+it.price<mn)return false;if(!isNaN(mx)&&+it.price>mx)return false;
+      if(q&&it.name.toLowerCase().indexOf(q)<0)return false;
+      for(var k in active){var vals=Object.keys(active[k]).filter(function(v){return active[k][v];});if(vals.length&&vals.indexOf(it.traits[k])<0)return false;}
+      return true;});
+    var s=$('clSort').value;
+    if(s==='price')list.sort(function(a,b){return a.price-b.price;});
+    else if(s==='priced')list.sort(function(a,b){return b.price-a.price;});
+    else if(s==='rank')list.sort(function(a,b){return a.rank-b.rank;});
+    return list;}
+
+  var tierCol={Common:'#9aa0a8',Rare:'#4ade80',Epic:'#00C805',Legendary:'#B9FF66',Mythic:'#f59e0b'};
+  function renderItems(){
+    var list=filtered();
+    /* V20 logic fix: listing state is injected per item by auron-nft-item-state-v10 after on-chain validation, not by legacy localStorage. */
+    list.sort(function(a,b){return (b.listed?1:0)-(a.listed?1:0) || ((+a.rank||+a.id||0)-(+b.rank||+b.id||0));});
+    $('clGrid').innerHTML=list.map(function(it){
+      var shownTier=(it.tier&& !/revealed|minted/i.test(String(it.tier))) ? (' · '+it.tier) : '';
+      var rawPrice=+it.price||0;
+      var priceTxt=it.listed?(rawPrice.toFixed(6).replace(/0+$/,'').replace(/\.$/,'')+' ETH'):'—';
+      var lastTxt=it.listed?'Buy Now':(it.last||'Mint');
+      return '<a class="nfc '+(it.listed?'is-listed':'')+'" href="/nft-item?c='+encodeURIComponent(C.slug)+'&i='+encodeURIComponent(it.tokenId||it.id)+'">'+
+        '<div class="nfc-img" style="background-color:'+it.bg+';background-image:url(\''+(it.thumb||it.art)+'\')"></div>'+
+        '<div class="nfc-body"><div class="nfc-by">#'+(it.rank||it.id)+shownTier+(it.listed?'<span class="listed-badge">Listed</span>':'')+'</div>'+
+        '<div class="nfc-ttl">'+it.name+'</div>'+
+        '<div class="nfc-foot"><div class="nfc-cell"><span class="lbl">Price</span><span class="val">'+priceTxt+'</span></div>'+
+        '<div class="nfc-cell r"><span class="lbl">Last</span><span class="val">'+lastTxt+'</span></div></div>'+
+        (it.listed?'<div class="nfc-action">Buy Now</div>':'')+'</div>'+
+      '</a>';}).join('')||'<div class="col-empty">No items match your filters.</div>';
+  }
+  function renderCreatorTools(){
+    var old=document.getElementById('clCreatorTools');if(old)old.remove();
+    var oldT=document.getElementById('clCreatorToggle');if(oldT)oldT.remove();
+    var me=((window.AuronWallet&&AuronWallet().address)||'').toLowerCase();
+    var owner=String(C.owner||C.creator||C.by||'').toLowerCase();
+    if(!me||!owner||me!==owner)return;
+    if(!C.items||!C.items.length)return;
+    var host=document.getElementById('clToolbar');if(!host)return;
+    var tog=document.createElement('button');tog.type='button';tog.id='clCreatorToggle';tog.className='cl-creator-toggle';tog.textContent='Creator Tools';
+    host.insertBefore(tog,host.firstChild);
+    var div=document.createElement('div');div.id='clCreatorTools';div.className='cl-creator-tools is-hidden';
+    var floor=(+C.floorNum||+C.price||0.001);
+    div.innerHTML='<div class="cl-ct-head"><span class="cl-ct-title">Creator Tools</span><span class="cl-ct-sub">Only visible to you as the collection creator</span></div>'
+      +'<div class="cl-ct-group">'
+      +'<button type="button" class="cl-ct-btn" id="clEditMediaBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Edit media</button>'
+      +'<button type="button" class="cl-ct-btn" id="clRefreshStateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh on-chain data</button>'
+      +'<button type="button" class="cl-ct-btn" id="clExplorerBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>View on explorer</button>'
+      +'<span id="clBulkStatus" class="cl-ct-sub" style="align-self:center"></span>'
+      +'</div>';
+    host.insertAdjacentElement('afterend',div);
+    tog.onclick=function(){div.classList.toggle('is-hidden');tog.classList.toggle('on');};
+    document.getElementById('clRefreshStateBtn').onclick=function(){location.reload();};document.getElementById('clExplorerBtn').onclick=function(){var a=C.contract||C.collectionAddress;if(a)open('https://robinhoodchain.blockscout.com/address/'+a,'_blank');};document.getElementById('clEditMediaBtn').onclick=function(){clEditMedia();};
+  }
+
+  async function clUploadOne(file){
+    if(!file)return '';
+    if(window.AuronWeb3&&AuronWeb3.uploadImage){var up=await AuronWeb3.uploadImage(file,{maxFull:1920,maxThumb:640,fullQuality:.90,thumbQuality:.84});return up.url||up.thumbUrl||'';}
+    throw new Error('Upload engine unavailable.');
+  }
+  window.clEditMedia=function(){
+    var ov=document.getElementById('clMediaOv');if(!ov){ov=document.createElement('div');ov.id='clMediaOv';ov.className='overlay';document.body.appendChild(ov);}
+    var curLogo=C.logoImage||C.logo||'',curBanner=C.bannerImage||C.banner||'';
+    ov.innerHTML='<div class="modal sm aur-media-modal"><div class="modal-head"><h2 style="font-size:16px">Collection media</h2><button class="icon-btn" id="clMediaX">×</button></div><div class="pad">'
+      +'<div class="aur-media-grid">'
+      +'<label class="aur-media-pick aur-media-logo'+(curLogo?' has-img':'')+'"><span class="mp-prev" id="clLogoPrev" style="'+(curLogo?"background-image:url('"+curLogo+"')":'')+'"></span><span class="mp-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>Logo<br>1:1</span><input type="file" id="clLogoFile" accept="image/*"></label>'
+      +'<label class="aur-media-pick aur-media-banner'+(curBanner?' has-img':'')+'"><span class="mp-prev" id="clBannerPrev" style="'+(curBanner?"background-image:url('"+curBanner+"')":'')+'"></span><span class="mp-hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>Banner · wide</span><input type="file" id="clBannerFile" accept="image/*,video/mp4,video/webm"></label>'
+      +'</div>'
+      +'<p class="aur-media-note">PNG, JPG or WEBP up to 5MB. The banner is shown across the top of your collection page; the logo appears on cards and search.</p>'
+      +'<button class="btn btn-primary" id="clMediaSave" style="width:100%">Save changes</button>'
+      +'<div id="clMediaStatus" class="cl-ct-sub" style="margin-top:10px;text-align:center"></div>'
+      +'</div></div>';
+    ov.classList.add('open');document.getElementById('clMediaX').onclick=function(){ov.classList.remove('open')};
+    ['clLogoFile','clBannerFile'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var prev=document.getElementById(id==='clLogoFile'?'clLogoPrev':'clBannerPrev');var isVid=/^video\//.test(f.type||'');var rd=new FileReader();rd.onload=function(){if(isVid&&id==='clBannerFile'){prev.style.backgroundImage='';prev.innerHTML='<video src="'+rd.result+'" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover"></video>';}else{prev.innerHTML='';prev.style.backgroundImage="url('"+rd.result+"')";}prev.parentElement.classList.add('has-img');};rd.readAsDataURL(f);});});
+    document.getElementById('clMediaSave').onclick=async function(){var st=document.getElementById('clMediaStatus'),btn=this;try{btn.disabled=true;st.textContent='Uploading…';var logoF=document.getElementById('clLogoFile').files[0],banF=document.getElementById('clBannerFile').files[0];var logo=logoF?await clUploadOne(logoF):(C.logoImage||C.logo||'');var banner=banF?await clUploadOne(banF):(C.bannerImage||C.banner||'');st.textContent='Syncing…';await fetch('/api/v20/collection-media',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chainId:4663,collectionAddress:C.contract||C.collectionAddress,imageUrl:logo,bannerUrl:banner,coverUrl:banner})});C.logoImage=C.logo=logo;C.bannerImage=C.banner=C.coverImage=banner;if(banner){var _isV=/\.(mp4|webm|mov)(\?|#|$)/i.test(banner)||/\/nft\/videos\//i.test(banner);if(_isV){$('clBanner').style.backgroundImage='';$('clBanner').innerHTML='<video src="'+banner+'" muted autoplay loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>';}else{$('clBanner').style.backgroundImage='url(\''+banner+'\')';}}if(logo){$('clAvatar').style.backgroundImage='url(\''+logo+'\')';}st.textContent='Saved.';setTimeout(function(){ov.classList.remove('open')},600);}catch(e){btn.disabled=false;st.textContent=e&&e.message||'Save failed.';}};
+  };
+
+  function clMarkAllLazy(){var st=document.getElementById('clBulkStatus');try{(C.items||[]).forEach(function(it){it.lazyMarked=true;});if(st)st.textContent=(C.items||[]).length+' NFTs marked for lazy mint listing.';}catch(e){if(st)st.textContent='Unable to mark NFTs.';}}
+
+  async function clBulkLazyList(){
+    var st=document.getElementById('clBulkStatus');
+    if(st)st.textContent='Opening item listing flow. Each ERC-1155 tokenId must be listed individually on-chain.';
+    return false;
+  }
+  window.clBuy=function(e,id){e.preventDefault();e.stopPropagation();location.href='/nft-item?c='+encodeURIComponent(C.slug)+'&i='+encodeURIComponent(id);};
+
+  /* sweep / buy floor — only for Art (ERC-721) collections that have listed items */
+  var floorList=C.items.filter(function(i){return i.listed;}).sort(function(a,b){return a.price-b.price;});
+  (function(){
+    var sw=$('clSweep');if(!sw)return;
+    if(C.mode!=='B'||!floorList.length){sw.style.display='none';return;}
+    sw.style.display='';
+    $('swRange').max=Math.min(10,floorList.length);
+    function sync(){var n=+$('swRange').value;var picked=floorList.slice(0,n);var tot=picked.reduce(function(s,i){return s+ +i.price;},0);$('swCount').textContent=n+' item'+(n===1?'':'s');$('swTotal').textContent=tot.toFixed(4)+' ETH';return {n:n,picked:picked,tot:tot};}
+    $('swRange').addEventListener('input',sync);
+    $('swBuy').addEventListener('click',function(){
+      var s=sync();
+      var box=document.getElementById('clPane')||document.querySelector('.cl-main');
+      if(box)box.insertAdjacentHTML('afterbegin','<div class="auron-inline-note"><b>Marketplace not active yet.</b><span>Buying listed NFTs will require an on-chain marketplace transaction. No wallet transaction was sent.</span></div>');
+      if(true)return;
+      if(!s.n){AuronDialog({type:'error',title:'Pick an amount',message:'Drag the slider to choose how many floor items to sweep.',fields:['swRange']});return;}
+      var me=((window.AuronWallet&&AuronWallet().address)||'').toLowerCase();
+      if(!me){if(window.connectWallet)connectWallet();return;}
+      var ids={};s.picked.forEach(function(i){ids[i.id]=1;});
+      /* persist: mark swept items as owned by buyer + unlisted */
+      
+      /* trades feed */
+      
+      /* per-item marketplace state so nft-item.html reflects the sale */
+      
+      if(window.AuronNotify)AuronNotify({type:'success',title:'Floor swept',message:'Bought '+s.n+' item'+(s.n===1?'':'s')+' for '+s.tot.toFixed(4)+' ETH.'});
+      setTimeout(function(){location.reload();},400);
+    });
+  })();
+
+  /* tabs */
+    function _mkt(){try{return JSON.parse(localStorage.getItem('auron-nft-market-v1'))||{};}catch(e){return {};}}
+  function _ago(ts){if(!ts)return '—';var d=Date.now()-ts;if(d<6e4)return 'just now';if(d<36e5)return Math.round(d/6e4)+'m ago';if(d<864e5)return Math.round(d/36e5)+'h ago';return Math.round(d/864e5)+'d ago';}
+function renderTab(){
+    var showGrid=tab==='items';
+    $('clGrid').style.display=showGrid?'':'none';$('clPane').style.display=showGrid?'none':'';
+    if(showGrid){renderCreatorTools();renderItems();return;}
+    var html='';
+    if(tab==='about'){html='<div class="cl-about"><p>'+C.desc+'</p><div class="cl-kv"><span>Contract</span><b>'+(/^0x[0-9a-fA-F]{40}$/.test(C.contract||'')?'<a href="https://robinhoodchain.blockscout.com/address/'+C.contract+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+C.contract.slice(0,6)+'…'+C.contract.slice(-4)+'</a>':'Pending deployment')+'</b></div><div class="cl-kv"><span>Standard</span><b>'+(C.mode==='A'?'ERC-1155':'ERC-721')+'</b></div><div class="cl-kv"><span>Chain</span><b>Robinhood</b></div><div class="cl-kv"><span>Creator</span><b>'+C.by+'</b></div></div>';}
+    else if(tab==='holders'){var _hm={};(C.items||[]).forEach(function(it){var st=_mkt()[C.slug+'#'+it.id]||{};var w=String(st.owner||it.owner||'').toLowerCase();if(w)_hm[w]=(_hm[w]||0)+1;});var _hl=Object.keys(_hm).map(function(w){return {w:w,n:_hm[w]};}).sort(function(a,b){return b.n-a.n;}).slice(0,25);html='<div class="cl-tbl"><div class="cl-tr2 h"><span>#</span><span>Wallet</span><span>Held</span><span>% Supply</span></div>'+(_hl.length?_hl.map(function(h,i){return '<div class="cl-tr2"><span>'+(i+1)+'</span><span>'+AD(h.w)+'</span><span>'+h.n+'</span><span>'+((h.n/Math.max(+C.supply||1,1))*100).toFixed(2)+'%</span></div>';}).join(''):'<div class="cl-empty2" style="padding:22px;text-align:center">No holders yet.</div>')+'</div>';}
+    else if(tab==='activity'){var _acts=[];(C.items||[]).forEach(function(it){var st=_mkt()[C.slug+'#'+it.id]||{};(st.activity||[]).forEach(function(a){_acts.push({ev:a.event||'—',item:it.name,price:a.price,from:a.from,ts:+a.ts||0});});});_acts.sort(function(a,b){return b.ts-a.ts;});html='<div class="cl-tbl"><div class="cl-tr2 h"><span>Event</span><span>Item</span><span>Price</span><span>From</span><span>Time</span></div>'+(_acts.length?_acts.slice(0,30).map(function(a){return '<div class="cl-tr2"><span class="cl-ev">'+a.ev+'</span><span>'+a.item+'</span><span>'+(a.price?a.price+' ETH':'—')+'</span><span>'+AD(a.from)+'</span><span>'+_ago(a.ts)+'</span></div>';}).join(''):'<div class="cl-empty2" style="padding:22px;text-align:center">No activity yet. Sales, listings and offers will appear here.</div>')+'</div>';}
+    else if(tab==='offers'){var _ofs=[];(C.items||[]).forEach(function(it){var st=_mkt()[C.slug+'#'+it.id]||{};(st.offers||[]).forEach(function(o){_ofs.push({item:it.name,price:o.price,from:o.from,exp:+o.expires||0});});});_ofs.sort(function(a,b){return (+b.price||0)-(+a.price||0);});html='<div class="cl-tbl"><div class="cl-tr2 h"><span>Item</span><span>Price</span><span>From</span><span>Expires</span></div>'+(_ofs.length?_ofs.slice(0,30).map(function(o){var d=o.exp-Date.now();var ex=d<=0?'expired':(d<864e5?Math.round(d/36e5)+'h':Math.round(d/864e5)+'d');return '<div class="cl-tr2"><span>'+o.item+'</span><span>'+o.price+' ETH</span><span>'+AD(o.from)+'</span><span>'+ex+'</span></div>';}).join(''):'<div class="cl-empty2" style="padding:22px;text-align:center">No offers yet.</div>')+'</div>';}
+    else if(tab==='traits'){html='<div class="cl-traits2">'+Object.keys(traitDims).map(function(k){return '<div class="cl-tcard"><h5>'+k+'</h5>'+Object.keys(traitDims[k]).map(function(v){return '<div class="cl-trow"><span>'+v+'</span><span>'+traitDims[k][v]+' · '+(traitDims[k][v]/C.items.length*100).toFixed(0)+'%</span></div>';}).join('')+'</div>';}).join('')+'</div>';}
+    $('clPane').innerHTML=html;
+    // ROBINHOOD (2026-07-14): merge REAL on-chain marketplace events into the Activity tab.
+    if(tab==='activity'&&window.AuronNFTMarket&&AuronNFTMarket.collectionHistory&&/^0x[0-9a-fA-F]{40}$/.test(C.contract||'')){
+      AuronNFTMarket.collectionHistory(C.contract).then(function(rows){
+        if(!rows||!rows.length||tab!=='activity')return;
+        var h='<div class="cl-tbl"><div class="cl-tr2 h"><span>Event</span><span>Item</span><span>Price</span><span>Wallet</span><span>Time</span></div>'+rows.slice(0,30).map(function(r){
+          return '<div class="cl-tr2"><span class="cl-ev">'+r.event+'</span><span>'+(r.tokenId?('#'+r.tokenId):'—')+'</span><span>'+(r.price?r.price+' ETH':'—')+'</span><span>'+AD(r.from)+'</span><span>'+_ago(r.ts)+'</span></div>';
+        }).join('')+'</div>';
+        $('clPane').innerHTML=h;
+      }).catch(function(){});
+    }
+  }
+  $('clTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$('clTabs').querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');tab=b.dataset.t;renderTab();});
+  ['clSearch','clSort','pMin','pMax','stBuy','stList'].forEach(function(id){var e=$(id);e.addEventListener('input',renderItems);e.addEventListener('change',renderItems);});
+  $('fbtn').addEventListener('click',function(){$('clFilters').classList.toggle('hide');});
+  renderTab();
+})();
+</script>
+<script src="assets/js/core/spa-router.js?v=20260730mainnet2"></script>
+<script type="module" src="assets/js/web3/nft-marketplace.js?v=20260730mainnet2"></script>
+<script src="assets/js/nftfix/auron-nft-item-state-v10.js?v=20260730mainnet2"></script>
+</body>
+</html>

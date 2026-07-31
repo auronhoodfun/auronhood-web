@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+**/.DS_Store
+*.log
+contracts/out/
+contracts/cache/
+*.backup*
